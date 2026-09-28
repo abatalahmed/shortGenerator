@@ -1,6 +1,8 @@
 """Module d'intégration ComfyUI pour shortGenerator.
 
-Génération locale de plans visuels (images ou vidéos) via l'API de ComfyUI.
+Génération locale de plans visuels (images ou vidéos animées) via l'API de ComfyUI.
+- Mode Image : SDXL Lightning en 9:16 (720x1280), ultra-rapide (4 à 8s), animé avec Ken Burns dans FFmpeg.
+- Mode Vidéo : LTX-Video en 9:16 (480x832), génère de vrais clips MP4 animés de 5 secondes natives.
 Zéro quota, zéro rate-limit, 100 % local sur Apple Silicon (Metal/MPS).
 """
 from __future__ import annotations
@@ -17,7 +19,10 @@ import urllib.request
 from pathlib import Path
 
 from .config import (COMFYUI_CFG, COMFYUI_CHECKPOINT_DEFAUT, COMFYUI_DIR,
-                     COMFYUI_HAUTEUR, COMFYUI_LARGEUR, COMFYUI_SORTIES,
+                     COMFYUI_HAUTEUR, COMFYUI_LARGEUR, COMFYUI_LTX_CFG,
+                     COMFYUI_LTX_CHECKPOINT, COMFYUI_LTX_CLIP,
+                     COMFYUI_LTX_FPS, COMFYUI_LTX_FRAMES, COMFYUI_LTX_HAUTEUR,
+                     COMFYUI_LTX_LARGEUR, COMFYUI_LTX_STEPS, COMFYUI_SORTIES,
                      COMFYUI_STEPS, COMFYUI_URL, PROJETS)
 from .utils import Echec, avertir, bip, charger_script, dossier_projet, etape, info
 
@@ -25,6 +30,8 @@ STYLE_DEFAUT = ("high quality, 8k resolution, photorealistic, sharp focus, natur
                 "cinematic composition, detailed textures, masterwork")
 NEGATIF_DEFAUT = ("text, watermark, logo, low quality, blurry, distorted, deformed, "
                   "ugly, bad anatomy, bad hands, cropped, worst quality")
+NEGATIF_VIDEO = ("low quality, worst quality, deformed, distorted, disfigured, motion smear, "
+                 "motion artifacts, fused fingers, bad anatomy, weird hand, ugly, watermark, text")
 
 
 def est_en_ligne(url: str = COMFYUI_URL) -> bool:
@@ -98,7 +105,15 @@ def lister_checkpoints(url: str = COMFYUI_URL) -> list[str]:
     return sorted(ckpts_disque)
 
 
-def construire_workflow(
+def lister_clips(url: str = COMFYUI_URL) -> list[str]:
+    """Retourne les encodeurs de texte disponibles dans models/clip."""
+    dossier_clip = COMFYUI_DIR / "models" / "clip"
+    if dossier_clip.exists():
+        return sorted([f.name for f in dossier_clip.glob("*.safetensors")])
+    return []
+
+
+def construire_workflow_image(
     prompt_positif: str,
     prompt_negatif: str = NEGATIF_DEFAUT,
     checkpoint: str = COMFYUI_CHECKPOINT_DEFAUT,
@@ -109,7 +124,7 @@ def construire_workflow(
     seed: int | None = None,
     prefixe: str = "tokscript",
 ) -> dict:
-    """Construit le graphe de nodes standard ComfyUI (Checkpoint -> KSampler -> VAE Decode -> SaveImage)."""
+    """Graphe standard SDXL Lightning pour images 9:16."""
     if seed is None:
         seed = random.randint(1, 10**14)
 
@@ -176,6 +191,128 @@ def construire_workflow(
     }
 
 
+def construire_workflow_video(
+    prompt_positif: str,
+    prompt_negatif: str = NEGATIF_VIDEO,
+    checkpoint: str = COMFYUI_LTX_CHECKPOINT,
+    clip_name: str = COMFYUI_LTX_CLIP,
+    largeur: int = COMFYUI_LTX_LARGEUR,
+    hauteur: int = COMFYUI_LTX_HAUTEUR,
+    nb_frames: int = COMFYUI_LTX_FRAMES,
+    fps: int = COMFYUI_LTX_FPS,
+    steps: int = COMFYUI_LTX_STEPS,
+    cfg: float = COMFYUI_LTX_CFG,
+    seed: int | None = None,
+    prefixe: str = "tokscript_video",
+) -> dict:
+    """Graphe LTX-Video pour clips vidéo natifs 5 secondes en vertical 9:16."""
+    if seed is None:
+        seed = random.randint(1, 10**14)
+
+    prompt_complet = f"{prompt_positif}, cinematic footage, highly detailed, realistic motion, 4k"
+
+    return {
+        "38": {
+            "class_type": "CLIPLoader",
+            "inputs": {
+                "clip_name": clip_name,
+                "type": "ltxv",
+                "device": "default",
+            }
+        },
+        "44": {
+            "class_type": "CheckpointLoaderSimple",
+            "inputs": {
+                "ckpt_name": checkpoint,
+            }
+        },
+        "6": {
+            "class_type": "CLIPTextEncode",
+            "inputs": {
+                "clip": ["38", 0],
+                "text": prompt_complet,
+            }
+        },
+        "7": {
+            "class_type": "CLIPTextEncode",
+            "inputs": {
+                "clip": ["38", 0],
+                "text": prompt_negatif,
+            }
+        },
+        "69": {
+            "class_type": "LTXVConditioning",
+            "inputs": {
+                "frame_rate": fps,
+                "positive": ["6", 0],
+                "negative": ["7", 0],
+            }
+        },
+        "70": {
+            "class_type": "EmptyLTXVLatentVideo",
+            "inputs": {
+                "batch_size": 1,
+                "height": hauteur,
+                "length": nb_frames,
+                "width": largeur,
+            }
+        },
+        "71": {
+            "class_type": "LTXVScheduler",
+            "inputs": {
+                "base_shift": 0.95,
+                "latent": ["70", 0],
+                "max_shift": 2.05,
+                "steps": steps,
+                "stretch": True,
+                "terminal": 0.1,
+            }
+        },
+        "73": {
+            "class_type": "KSamplerSelect",
+            "inputs": {
+                "sampler_name": "euler",
+            }
+        },
+        "72": {
+            "class_type": "SamplerCustom",
+            "inputs": {
+                "add_noise": True,
+                "cfg": cfg,
+                "latent_image": ["70", 0],
+                "model": ["44", 0],
+                "negative": ["69", 1],
+                "noise_seed": seed,
+                "positive": ["69", 0],
+                "sampler": ["73", 0],
+                "sigmas": ["71", 0],
+            }
+        },
+        "8": {
+            "class_type": "VAEDecode",
+            "inputs": {
+                "samples": ["72", 0],
+                "vae": ["44", 2],
+            }
+        },
+        "78": {
+            "class_type": "CreateVideo",
+            "inputs": {
+                "fps": float(fps),
+                "images": ["8", 0],
+            }
+        },
+        "79": {
+            "class_type": "SaveVideo",
+            "inputs": {
+                "filename_prefix": prefixe,
+                "format": "mp4",
+                "video": ["78", 0],
+            }
+        }
+    }
+
+
 def soumettre_prompt(workflow: dict, url: str = COMFYUI_URL) -> str:
     """Envoie un workflow à l'API ComfyUI et retourne le prompt_id."""
     data = json.dumps({"prompt": workflow}).encode("utf-8")
@@ -193,8 +330,8 @@ def soumettre_prompt(workflow: dict, url: str = COMFYUI_URL) -> str:
         return prompt_id
 
 
-def attendre_rendu(prompt_id: str, url: str = COMFYUI_URL, timeout: int = 300) -> list[str]:
-    """Attend la complétion du prompt dans l'historique ComfyUI et retourne les noms des images."""
+def attendre_rendu(prompt_id: str, url: str = COMFYUI_URL, timeout: int = 600) -> list[str]:
+    """Attend la complétion du prompt dans l'historique ComfyUI et retourne les noms des fichiers produits."""
     t0 = time.time()
     while time.time() - t0 < timeout:
         time.sleep(1.0)
@@ -207,8 +344,10 @@ def attendre_rendu(prompt_id: str, url: str = COMFYUI_URL, timeout: int = 300) -
                     outputs = item.get("outputs", {})
                     fichiers = []
                     for node_id, node_out in outputs.items():
-                        for img in node_out.get("images", []):
-                            fichiers.append(img.get("filename"))
+                        for cle in ("images", "videos", "gifs"):
+                            for obj in node_out.get(cle, []):
+                                if isinstance(obj, dict) and "filename" in obj:
+                                    fichiers.append(obj["filename"])
                     if fichiers:
                         return fichiers
         except Exception:
@@ -217,47 +356,100 @@ def attendre_rendu(prompt_id: str, url: str = COMFYUI_URL, timeout: int = 300) -
     raise Echec(f"Délai d'attente dépassé ({timeout}s) pour le rendu ComfyUI {prompt_id}")
 
 
+def trouver_fichier_sortie(nom_fichier: str) -> Path | None:
+    """Localise le fichier généré dans le dossier output de ComfyUI."""
+    # Recherche directe
+    direct = COMFYUI_SORTIES / nom_fichier
+    if direct.exists():
+        return direct
+
+    # Recherche dans les sous-dossiers (video/, etc.)
+    candidats = list(COMFYUI_SORTIES.rglob(nom_fichier))
+    if candidats:
+        return candidats[0]
+
+    # Recherche par préfixe si le nom complet diffère
+    racine_nom = Path(nom_fichier).stem
+    candidats_proches = list(COMFYUI_SORTIES.rglob(f"{racine_nom}*"))
+    if candidats_proches:
+        return candidats_proches[0]
+
+    return None
+
+
 def generer_beat(
     slug: str,
     beat_id: str,
     prompt_visuel: str,
-    checkpoint: str = COMFYUI_CHECKPOINT_DEFAUT,
-    largeur: int = COMFYUI_LARGEUR,
-    hauteur: int = COMFYUI_HAUTEUR,
-    steps: int = COMFYUI_STEPS,
-    cfg: float = COMFYUI_CFG,
+    mode: str = "image",
+    checkpoint: str | None = None,
+    largeur: int | None = None,
+    hauteur: int | None = None,
+    steps: int | None = None,
+    cfg: float | None = None,
     url: str = COMFYUI_URL,
 ) -> Path:
-    """Génère l'image d'un beat avec ComfyUI et l'enregistre dans projets/<slug>/visuels/<beat_id>.png."""
+    """Génère un visuel (image PNG ou clip vidéo MP4) pour un beat donné."""
     if not est_en_ligne(url):
         lancer_serveur()
 
     projet = dossier_projet(slug)
     visuels = projet / "visuels"
     visuels.mkdir(parents=True, exist_ok=True)
-    cible = visuels / f"{beat_id}.png"
 
-    info(f"[{beat_id}] Génération ComfyUI ({steps} steps, {largeur}x{hauteur})...")
-    prefixe = f"{slug}_{beat_id}"
-    workflow = construire_workflow(
-        prompt_positif=prompt_visuel,
-        checkpoint=checkpoint,
-        largeur=largeur,
-        hauteur=hauteur,
-        steps=steps,
-        cfg=cfg,
-        prefixe=prefixe,
-    )
+    est_video = (mode == "video") or (checkpoint and "ltx" in checkpoint.lower())
 
+    if est_video:
+        ext = ".mp4"
+        checkpoint = checkpoint or COMFYUI_LTX_CHECKPOINT
+        largeur = largeur or COMFYUI_LTX_LARGEUR
+        hauteur = hauteur or COMFYUI_LTX_HAUTEUR
+        steps = steps or COMFYUI_LTX_STEPS
+        cfg = cfg or COMFYUI_LTX_CFG
+        prefixe = f"{slug}_{beat_id}"
+
+        info(f"[{beat_id}] 🎥 Génération du clip vidéo 5s LTX-Video ({steps} pas, {largeur}x{hauteur})...")
+        workflow = construire_workflow_video(
+            prompt_positif=prompt_visuel,
+            checkpoint=checkpoint,
+            largeur=largeur,
+            hauteur=hauteur,
+            steps=steps,
+            cfg=cfg,
+            prefixe=prefixe,
+        )
+    else:
+        ext = ".png"
+        checkpoint = checkpoint or COMFYUI_CHECKPOINT_DEFAUT
+        largeur = largeur or COMFYUI_LARGEUR
+        hauteur = hauteur or COMFYUI_HAUTEUR
+        steps = steps or COMFYUI_STEPS
+        cfg = cfg or COMFYUI_CFG
+        prefixe = f"{slug}_{beat_id}"
+
+        info(f"[{beat_id}] 🖼️ Génération de l'image SDXL Lightning ({steps} pas, {largeur}x{hauteur})...")
+        workflow = construire_workflow_image(
+            prompt_positif=prompt_visuel,
+            checkpoint=checkpoint,
+            largeur=largeur,
+            hauteur=hauteur,
+            steps=steps,
+            cfg=cfg,
+            prefixe=prefixe,
+        )
+
+    cible = visuels / f"{beat_id}{ext}"
     prompt_id = soumettre_prompt(workflow, url=url)
-    fichiers = attendre_rendu(prompt_id, url=url)
+    timeout = 900 if est_video else 300
+    fichiers = attendre_rendu(prompt_id, url=url, timeout=timeout)
 
     if not fichiers:
         raise Echec(f"Aucun fichier généré par ComfyUI pour le beat {beat_id}")
 
     nom_fichier = fichiers[0]
-    source = COMFYUI_SORTIES / nom_fichier
-    if source.exists():
+    source = trouver_fichier_sortie(nom_fichier)
+
+    if source and source.exists():
         shutil.copy2(source, cible)
     else:
         # Téléchargement via l'API view si besoin
@@ -266,21 +458,24 @@ def generer_beat(
             shutil.copyfileobj(resp, f_out)
 
     bip("moisson")  # Bip Pop : plan moissonné !
-    info(f"[{beat_id}] Plan enregistré -> {cible.name}")
+    genre = "Clip vidéo MP4" if est_video else "Image PNG"
+    info(f"[{beat_id}] {genre} enregistré -> {cible.name}")
     return cible
 
 
 def generer_projet(
     slug: str,
+    mode: str = "image",
     checkpoint: str | None = None,
     ecraser: bool = False,
-    largeur: int = COMFYUI_LARGEUR,
-    hauteur: int = COMFYUI_HAUTEUR,
-    steps: int = COMFYUI_STEPS,
-    cfg: float = COMFYUI_CFG,
+    largeur: int | None = None,
+    hauteur: int | None = None,
+    steps: int | None = None,
+    cfg: float | None = None,
     url: str = COMFYUI_URL,
+    beats_cibles: list[str] | None = None,
 ) -> list[Path]:
-    """Génère tous les visuels manquants d'un projet via ComfyUI."""
+    """Génère tous les visuels manquants d'un projet via ComfyUI (mode image ou vidéo)."""
     if not est_en_ligne(url):
         lancer_serveur()
 
@@ -288,12 +483,19 @@ def generer_projet(
     if not ckpts:
         raise Echec("Aucun modèle checkpoint trouvé dans ComfyUI/models/checkpoints")
 
-    if not checkpoint:
-        # Prendre le checkpoint par défaut si présent, sinon le premier trouvé
-        if COMFYUI_CHECKPOINT_DEFAUT in ckpts:
-            checkpoint = COMFYUI_CHECKPOINT_DEFAUT
-        else:
-            checkpoint = ckpts[0]
+    est_video = (mode == "video") or (checkpoint and "ltx" in checkpoint.lower())
+
+    if est_video:
+        if not checkpoint:
+            # Chercher un checkpoint LTX
+            ltx_dispos = [c for c in ckpts if "ltx" in c.lower()]
+            checkpoint = ltx_dispos[0] if ltx_dispos else COMFYUI_LTX_CHECKPOINT
+    else:
+        if not checkpoint:
+            if COMFYUI_CHECKPOINT_DEFAUT in ckpts:
+                checkpoint = COMFYUI_CHECKPOINT_DEFAUT
+            else:
+                checkpoint = ckpts[0]
 
     script = charger_script(slug)
     projet = dossier_projet(slug)
@@ -306,11 +508,16 @@ def generer_projet(
     except Exception:
         prompts_map = {}
 
-    etape(f"Génération ComfyUI — {slug}")
-    info(f"Modèle : {checkpoint} | Cadre : {largeur}x{hauteur} | Pas : {steps}")
+    type_str = "Clips vidéo 5s (LTX-Video)" if est_video else "Images 9:16 (SDXL Lightning)"
+    etape(f"Génération ComfyUI [{type_str}] — {slug}")
+    info(f"Modèle : {checkpoint}")
 
     resultats = []
     beats = script.get("beats", [])
+    if beats_cibles:
+        cibles_set = set(beats_cibles)
+        beats = [b for b in beats if b.get("id") in cibles_set]
+        ecraser = True
 
     for i, beat in enumerate(beats, 1):
         beat_id = beat.get("id")
@@ -324,11 +531,12 @@ def generer_projet(
                          or beat.get("visuel")
                          or beat.get("description")
                          or beat.get("texte", ""))
-        info(f"[{i}/{len(beats)}] Génération du beat {beat_id}...")
+        info(f"[{i}/{len(beats)}] Beat {beat_id}...")
         chemin = generer_beat(
             slug=slug,
             beat_id=beat_id,
             prompt_visuel=prompt_visuel,
+            mode="video" if est_video else "image",
             checkpoint=checkpoint,
             largeur=largeur,
             hauteur=hauteur,
@@ -339,5 +547,5 @@ def generer_projet(
         resultats.append(chemin)
 
     bip("succes")  # Bip Glass : tous les plans sont prêts !
-    info(f"Tous les plans de {slug} sont générés avec succès ({len(resultats)} plans).")
+    info(f"Tous les plans de {slug} sont prêts ({len(resultats)} plans).")
     return resultats

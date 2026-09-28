@@ -137,3 +137,14 @@ COMFYUI_LARGEUR = 720
 COMFYUI_HAUTEUR = 1280
 COMFYUI_STEPS = 6
 COMFYUI_CFG = 2.0
+
+# LTX-Video (clips vidéo animés natifs 5 secondes en 9:16)
+COMFYUI_LTX_CHECKPOINT = "ltx-video-2b-v0.9.1.safetensors"
+COMFYUI_LTX_CLIP = "t5xxl_fp8_e4m3fn.safetensors"
+COMFYUI_LTX_LARGEUR = 480
+COMFYUI_LTX_HAUTEUR = 832
+COMFYUI_LTX_FRAMES = 121    # ~5.04 secondes à 24 fps ((15 * 8) + 1)
+COMFYUI_LTX_FPS = 24
+COMFYUI_LTX_STEPS = 25
+COMFYUI_LTX_CFG = 3.0
+

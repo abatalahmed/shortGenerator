@@ -218,15 +218,27 @@ Pour vous permettre de travailler sur autre chose pendant qu'une tâche longue s
 
 Un bouton dans l'interface web permet de tester et activer/désactiver les bips d'un clic.
 
-### 5. Génération locale ultra-rapide avec ComfyUI (Apple Silicon)
+### 5. Génération locale avec ComfyUI (Images SDXL Lightning & Clips Vidéo LTX-Video)
 
 Pour vous affranchir totalement des limitations et blocages de requêtes en ligne :
-- **100 % Local & Gratuit** : Tourne directement sur votre Mac M1/M2/M3/M4 via l'accélération matérielle Metal (MPS).
-- **Zéro Rate Limit** : Aucune pause forcée, aucune clé API, nombre illimité de générations.
-- **Vitesse exceptionnelle** : Avec un modèle comme SDXL Lightning, chaque visuel 9:16 est généré en **4 à 8 secondes seulement** sur Mac M4.
+- **100 % Local & Gratuit** : Tourne directement sur votre Mac (Apple Silicon M1/M2/M3/M4) via l'accélération matérielle Metal (MPS).
+- **Zéro Rate Limit** : Aucune pause forcée, aucune clé API payante, nombre illimité de générations.
+- **Deux modes au choix** :
+  - 🖼️ **Mode Image (SDXL Lightning)** : Génère des images ultra-haute qualité 9:16 (720x1280) en **4 à 8 secondes seulement**, animées avec effet cinématographique dynamique (Ken Burns) lors du montage FFmpeg.
+  - 🎬 **Mode Vidéo (LTX-Video)** : Génère de **vrais clips vidéo animés natifs de 5 secondes** (121 images à 24 fps, résolution 480x832 adaptée au format vertical 9:16) en format MP4.
 - **Intégration transparente** :
-  - En ligne de commande : `python tok.py comfyui <slug>` ou `python tok.py generer <slug> --site comfyui`.
-  - Dans l'interface Web : Sélectionnez simplement `ComfyUI (Local Apple Silicon)` dans la liste déroulante des studios et cliquez sur **« Générer les plans manquants »**.
+  - **En ligne de commande** :
+    ```bash
+    # Mode Image par défaut (ultra-rapide) :
+    python tok.py comfyui <slug>
+    
+    # Mode Clips Vidéo animés LTX-Video (5 secondes) :
+    python tok.py comfyui <slug> --video
+    ```
+  - **Dans l'interface Web** :
+    1. Sélectionnez `ComfyUI (Local Apple Silicon)` dans la liste déroulante des studios.
+    2. Choisissez votre mode dans le menu apparu : `🖼️ Images 9:16 (SDXL Lightning)` ou `🎬 Clips vidéo 5s (LTX-Video)`.
+    3. Cliquez sur **« Générer les plans manquants »** ou sur le bouton **« ⚡ »** d'un beat spécifique.
   - Si ComfyUI n'est pas encore lancé, `tokscript` démarre automatiquement le serveur local en arrière-plan.
 
 ---

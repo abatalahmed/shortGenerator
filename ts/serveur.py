@@ -606,14 +606,18 @@ class Handler(BaseHTTPRequestHandler):
                 site = d.get("site") or "vibes"
                 beats = d.get("beats") or None
                 if site == "comfyui":
+                    mode = d.get("mode") or ("video" if d.get("video") else "image")
+                    ecraser = bool(d.get("ecraser")) or (beats is not None)
                     def generer_comfy():
                         return comfyui.generer_projet(
                             slug,
+                            mode=mode,
                             checkpoint=d.get("checkpoint") or None,
-                            ecraser=bool(d.get("ecraser"))
+                            ecraser=ecraser,
+                            beats_cibles=beats,
                         )
                     return self._json({"tache": lancer(
-                        f"génération ComfyUI · {slug}", generer_comfy, slug)})
+                        f"génération ComfyUI ({mode}) · {slug}", generer_comfy, slug)})
 
                 def generer_puis_attribuer():
                     # D'abord placer ce qui existe déjà : une génération

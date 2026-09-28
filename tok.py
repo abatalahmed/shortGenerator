@@ -166,7 +166,8 @@ def cmd_connexion(a):
 def cmd_generer(a):
     """Étape 3bis : générer les plans sur un site sans API, via Chrome piloté, ou ComfyUI."""
     if a.site in ("comfy", "comfyui"):
-        comfyui.generer_projet(a.slug, checkpoint=getattr(a, "checkpoint", None), ecraser=getattr(a, "ecraser", False))
+        mode = "video" if getattr(a, "video", False) else "image"
+        comfyui.generer_projet(a.slug, mode=mode, checkpoint=getattr(a, "checkpoint", None), ecraser=getattr(a, "ecraser", False))
         return
     projet = dossier_projet(a.slug)
     script = charger_script(a.slug)
@@ -206,7 +207,8 @@ def cmd_generer(a):
 
 def cmd_comfyui(a):
     """Génération locale des plans visuels via ComfyUI (zéro quota, 100% local sur Apple Silicon)."""
-    comfyui.generer_projet(a.slug, checkpoint=a.checkpoint or None, ecraser=a.ecraser)
+    mode = "video" if getattr(a, "video", False) else "image"
+    comfyui.generer_projet(a.slug, mode=mode, checkpoint=a.checkpoint or None, ecraser=a.ecraser)
 
 
 def cmd_attribuer(a):
@@ -570,11 +572,13 @@ def main():
     ge.add_argument("--inspecter", action="store_true",
                     help="ouvrir le site et lister ses champs, pour régler les sélecteurs")
     ge.add_argument("--checkpoint", default="", help="modèle checkpoint pour ComfyUI")
+    ge.add_argument("--video", action="store_true", help="générer de vrais clips vidéo MP4 (LTX-Video) avec ComfyUI")
     ge.add_argument("--ecraser", action="store_true", help="écraser les plans déjà existants")
     ge.set_defaults(func=cmd_generer)
 
     cf = sub.add_parser("comfyui", help="génère les plans avec ComfyUI en local sur Apple Silicon (zéro quota)")
     cf.add_argument("slug")
+    cf.add_argument("--video", action="store_true", help="générer de vrais clips vidéo MP4 5s avec LTX-Video au lieu d'images")
     cf.add_argument("--checkpoint", default="", help="nom du checkpoint dans ComfyUI")
     cf.add_argument("--ecraser", action="store_true", help="écraser les plans existants")
     cf.set_defaults(func=cmd_comfyui)

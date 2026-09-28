@@ -410,6 +410,10 @@ function rendre() {
 
       <div class="rangee" style="align-items:center;gap:8px;flex-wrap:wrap">
         <select id="site-gen" style="width:auto"></select>
+        <select id="comfy-mode" style="width:auto;display:none;background:#18202f;border-color:#3b82f6;color:#93c5fd" title="Type de génération ComfyUI">
+          <option value="image">🖼️ Images 9:16 (SDXL Lightning — ~15s)</option>
+          <option value="video">🎬 Clips vidéo 5s (LTX-Video — ~1-2 min)</option>
+        </select>
         <button class="mini" id="btn-tester-studio" title="Vérifier la connexion et le quota du studio">Tester l'accès</button>
         <span id="badge-studio" class="badge" style="cursor:help" title="Statut du studio">…</span>
         <button class="mini" id="btn-navigateur">Ouvrir le navigateur</button>
@@ -617,7 +621,7 @@ function rendre() {
   if (btnTester) btnTester.onclick = () => verifierStudio(false);
   $("#btn-variantes").onclick = () =>
     lancerTache(`/api/projets/${courant}/variantes`, "Génération des plans",
-                { site: $("#site-gen").value });
+                { site: $("#site-gen").value, mode: $("#comfy-mode") ? $("#comfy-mode").value : "image" });
   $("#btn-attribuer").onclick = () =>
     lancerTache(`/api/projets/${courant}/attribuer`, "Attribution des plans", {});
   $("#principal").querySelectorAll("[data-choix]").forEach(b => b.onclick = async () => {
@@ -809,7 +813,7 @@ async function actionBeat(action, beat, bouton) {
       rendre(); chargerListe();
     } else if (action === "generer") {
       await lancerTache(`/api/projets/${courant}/variantes`, `Génération · ${beat}`,
-                        { site: $("#site-gen").value, beats: [beat] });
+                        { site: $("#site-gen").value, mode: $("#comfy-mode") ? $("#comfy-mode").value : "image", beats: [beat] });
     } else if (action === "rec") {
       await basculerMicro(beat, bouton);
     }
@@ -1049,6 +1053,10 @@ async function verifierStudio(silencieux = false) {
   const btnNav = $("#btn-navigateur");
   if (!badge || !select) return;
   const site = select.value || "comfyui";
+  const comfyMode = $("#comfy-mode");
+  if (comfyMode) {
+    comfyMode.style.display = (site === "comfyui") ? "inline-block" : "none";
+  }
   if (btnNav) {
     btnNav.textContent = (site === "comfyui") ? "Ouvrir ComfyUI" : "Ouvrir le navigateur";
   }
