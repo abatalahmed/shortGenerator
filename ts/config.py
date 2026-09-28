@@ -127,3 +127,13 @@ MOTS_PAR_SECONDE = 3.4
 DUREE_CIBLE_S = 35
 SEUIL_RELANCES_S = 60      # au-delà, l'écriture passe en format long
 DUREE_MAX_BEAT_S = 8       # un beat plus long que ça, c'est un plan qui traîne
+
+# ComfyUI (génération locale d'images et vidéos sur Apple Silicon)
+COMFYUI_URL = "http://127.0.0.1:8188"
+COMFYUI_DIR = Path.home() / "outils" / "ComfyUI"
+COMFYUI_SORTIES = COMFYUI_DIR / "output"
+COMFYUI_CHECKPOINT_DEFAUT = "DreamShaperXL_Lightning-SFW.safetensors"
+COMFYUI_LARGEUR = 720
+COMFYUI_HAUTEUR = 1280
+COMFYUI_STEPS = 6
+COMFYUI_CFG = 2.0

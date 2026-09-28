@@ -9,7 +9,8 @@ Le pipeline automatise l'ensemble des tâches mécaniques — recherche de sujet
 ## ⚡ Points forts
 
 - **0 clé API payante requise** : L'écriture et la structuration s'appuient directement sur vos CLI locaux (**Antigravity CLI** `agy` ou **Claude CLI** `claude`).
-- **Génération vidéo assistée ou autonome (Chrome piloté)** : Automatisation pour Vibes.ai, Google Flow, Veo, etc., via un profil Chrome dédié et persistant.
+- **Génération locale ComfyUI (0 quota, 100 % local)** : Support natif de ComfyUI sur Apple Silicon (Metal/MPS). Génère des visuels 9:16 en 4 à 8 secondes par image sans ouvrir Chrome et sans aucune limite de requêtes.
+- **Génération vidéo assistée ou autonome (Chrome piloté)** : Alternative via automatisation web pour Vibes.ai, Google Flow, Veo, etc., via un profil Chrome dédié et persistant.
 - **Isolation multi-projets Vibes.ai** : Chaque vidéo générée sur Vibes est créée dans son propre projet isolé (`Projet <slug> - <horodatage>`) afin d'éviter tout mélange de clips.
 - **Gestion intelligente des quotas & Rate Limiting** : Détection bilingue proactive des blocages (*"Trop de demandes"*, *"Veuillez patienter"*, HTTP 429) avec temporisation automatique (pause de 4 minutes), compte à rebours toutes les 15 s et alerte visuelle.
 - **Retours sonores système (macOS)** : Bips sonores discrets via `afplay` pour vous avertir sans regarder l'écran (`Glass` sur succès, `Pop` sur clip moissonné, `Basso` sur rate limit, `Sosumi` sur erreur).
@@ -150,7 +151,8 @@ python tok.py monter <slug>               # 5. Montage, recadrage 9:16, sous-tit
 | `tournage` | `python tok.py tournage <slug>` | Génère la fiche détaillée de tournage avec cadrages et replis matériels. |
 | `plans` | `python tok.py plans <slug>` | Exporte la liste des prompts prêts à coller dans `plans_a_generer.md`. |
 | `navigateur`| `python tok.py navigateur [--site vibes\|flow]` | Lance Google Chrome avec le port de débogage et le profil persistant `~/.tokscript/chrome`. |
-| `generer` | `python tok.py generer <slug> [--site vibes] [--auto]` | Pilote Chrome pour soumettre les prompts, attendre le rendu et moissonner les vidéos dans `visuels/`. |
+| `generer` | `python tok.py generer <slug> [--site vibes\|comfyui] [--auto]` | Pilote Chrome pour soumettre les prompts, attendre le rendu et moissonner les vidéos dans `visuels/`. |
+| `comfyui` | `python tok.py comfyui <slug> [--checkpoint ...] [--ecraser]` | Génère tous les plans manquants en local avec ComfyUI sur Apple Silicon (0 quota). |
 | `connexion` | `python tok.py connexion [--site vibes]` | Vérifie si la session Chrome est active et si l'utilisateur est bien connecté au studio. |
 | `attribuer` | `python tok.py attribuer <slug>` | Analyse par vision IA la planche des variantes générées et attribue le meilleur plan à chaque beat. |
 | `traduire` | `python tok.py traduire <slug> [--langue en]` | Traduit le script et génère les sous-titres bilingues ou la voix anglaise. |
@@ -215,6 +217,17 @@ Pour vous permettre de travailler sur autre chose pendant qu'une tâche longue s
 - 🚨 **Sosumi** : Erreur bloquante ou incident nécessitant une intervention.
 
 Un bouton dans l'interface web permet de tester et activer/désactiver les bips d'un clic.
+
+### 5. Génération locale ultra-rapide avec ComfyUI (Apple Silicon)
+
+Pour vous affranchir totalement des limitations et blocages de requêtes en ligne :
+- **100 % Local & Gratuit** : Tourne directement sur votre Mac M1/M2/M3/M4 via l'accélération matérielle Metal (MPS).
+- **Zéro Rate Limit** : Aucune pause forcée, aucune clé API, nombre illimité de générations.
+- **Vitesse exceptionnelle** : Avec un modèle comme SDXL Lightning, chaque visuel 9:16 est généré en **4 à 8 secondes seulement** sur Mac M4.
+- **Intégration transparente** :
+  - En ligne de commande : `python tok.py comfyui <slug>` ou `python tok.py generer <slug> --site comfyui`.
+  - Dans l'interface Web : Sélectionnez simplement `ComfyUI (Local Apple Silicon)` dans la liste déroulante des studios et cliquez sur **« Générer les plans manquants »**.
+  - Si ComfyUI n'est pas encore lancé, `tokscript` démarre automatiquement le serveur local en arrière-plan.
 
 ---
 

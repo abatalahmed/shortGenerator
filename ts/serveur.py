@@ -22,7 +22,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 
-from . import (assemble, attribution, chant, formats, generation, idees,
+from . import (assemble, attribution, chant, comfyui, formats, generation, idees,
                navigateur, precision, publish, reglages, script_gen, taches,
                tournage, traduction, transcript, visuals, voice)
 from .config import (CADRE_DEFAUT, CADRES, DUREE_CIBLE_S, EFFORT_CLI, MOTEUR_VOIX,
@@ -413,10 +413,19 @@ class Handler(BaseHTTPRequestHandler):
                 etat["bloque"] = (etat.get("motif") == "quota")
                 return self._json(etat)
             if chemin == "/api/sites":
-                return self._json([
+                liste = [
+                    {"cle": "comfyui", "nom": "ComfyUI (Local Apple Silicon — 0 quota)", "port": 8188, "pret": True},
+                ]
+                liste.extend([
                     {"cle": c, "nom": v.get("nom", c), "port": v.get("port"),
                      "pret": bool(v.get("invite") and v.get("envoyer"))}
                     for c, v in generation.sites().items() if not c.startswith("_")])
+                return self._json(liste)
+            if chemin == "/api/comfyui/statut":
+                return self._json({
+                    "en_ligne": comfyui.est_en_ligne(),
+                    "checkpoints": comfyui.lister_checkpoints(),
+                })
             if chemin == "/api/moteur":
                 return self._json({
                     "moteur": reglages.moteur(),
@@ -518,6 +527,13 @@ class Handler(BaseHTTPRequestHandler):
                 bip(genre)
                 return self._json({"ok": True, "genre": genre})
 
+            if chemin == "/api/comfyui/demarrer":
+                comfyui.lancer_serveur()
+                return self._json({
+                    "en_ligne": comfyui.est_en_ligne(),
+                    "checkpoints": comfyui.lister_checkpoints(),
+                })
+
             if chemin == "/api/moteur":
                 d = self._corps_json()
                 return self._json({"moteur": reglages.definir_moteur(d.get("moteur", ""))})
@@ -589,6 +605,16 @@ class Handler(BaseHTTPRequestHandler):
                 d = self._corps_json()
                 site = d.get("site") or "vibes"
                 beats = d.get("beats") or None
+                if site == "comfyui":
+                    def generer_comfy():
+                        return comfyui.generer_projet(
+                            slug,
+                            checkpoint=d.get("checkpoint") or None,
+                            ecraser=bool(d.get("ecraser"))
+                        )
+                    return self._json({"tache": lancer(
+                        f"génération ComfyUI · {slug}", generer_comfy, slug)})
+
                 def generer_puis_attribuer():
                     # D'abord placer ce qui existe déjà : une génération
                     # interrompue laisse des variantes exploitables.

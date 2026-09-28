@@ -88,5 +88,8 @@
   "format": "standard",
   "slug": "l-immortalite-du-miel-expliquee",
   "sujet": "Le miel ne périme jamais, même après des siècles",
-  "cree_le": "2026-09-28"
+  "cree_le": "2026-09-28",
+  "studios": {
+    "vibes": "https://vibes.ai/projects/dda52138-ad60-4a55-9f74-a15722ff21ac"
+  }
 }

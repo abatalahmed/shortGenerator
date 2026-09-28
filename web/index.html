@@ -580,9 +580,23 @@ function rendre() {
   }
 
   $("#btn-navigateur").onclick = async () => {
+    const site = $("#site-gen") ? $("#site-gen").value : "vibes";
     const btn = $("#btn-navigateur");
     const texteOrig = btn.textContent;
     btn.disabled = true;
+    if (site === "comfyui") {
+      btn.textContent = "⏳ Démarrage de ComfyUI...";
+      try {
+        await api("/api/comfyui/demarrer", { method: "POST" });
+        window.open("http://127.0.0.1:8188", "_blank");
+        await verifierStudio(false);
+      } catch (err) { alert(err.message); }
+      finally {
+        btn.disabled = false;
+        btn.textContent = "Ouvrir ComfyUI";
+      }
+      return;
+    }
     btn.textContent = "⏳ Chargement...";
     try {
       const rep = await api("/api/navigateur", {
@@ -1032,8 +1046,42 @@ async function verifierStudio(silencieux = false) {
   const badge = $("#badge-studio");
   const alerte = $("#alerte-studio-bloque");
   const select = $("#site-gen");
+  const btnNav = $("#btn-navigateur");
   if (!badge || !select) return;
-  const site = select.value || "vibes";
+  const site = select.value || "comfyui";
+  if (btnNav) {
+    btnNav.textContent = (site === "comfyui") ? "Ouvrir ComfyUI" : "Ouvrir le navigateur";
+  }
+  if (site === "comfyui") {
+    if (!silencieux) {
+      badge.className = "badge";
+      badge.textContent = "⏳ Test…";
+    }
+    try {
+      const res = await api("/api/comfyui/statut");
+      if (res.en_ligne) {
+        badge.className = "badge ok";
+        badge.style.background = "#064e3b";
+        badge.style.color = "#a7f3d0";
+        badge.style.borderColor = "#10b981";
+        const nCkpts = (res.checkpoints || []).length;
+        badge.textContent = `🟢 ComfyUI Prêt (${nCkpts} modèle${nCkpts > 1 ? "s" : ""})`;
+        badge.title = `ComfyUI actif sur 127.0.0.1:8188. Modèles : ${(res.checkpoints || []).join(', ') || 'aucun'}`;
+        if (alerte) alerte.style.display = "none";
+      } else {
+        badge.className = "badge";
+        badge.style.background = "#1c212a";
+        badge.style.color = "#94a3b8";
+        badge.style.borderColor = "#334155";
+        badge.textContent = "⚪ ComfyUI inactif";
+        badge.title = "ComfyUI n'est pas encore démarré. Cliquez sur Ouvrir ComfyUI ou lancez une génération pour le démarrer.";
+        if (alerte) alerte.style.display = "none";
+      }
+    } catch (err) {
+      badge.textContent = "⚪ ComfyUI inactif";
+    }
+    return;
+  }
   const urlProjet = ($("#studio-url") ? $("#studio-url").value : "") || (etat?.studios?.[site] || "");
   if (!silencieux) {
     badge.className = "badge";

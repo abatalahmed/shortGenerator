@@ -23,7 +23,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from ts import (assemble, attribution, formats, generation, idees, precision,
+from ts import (assemble, attribution, comfyui, formats, generation, idees, precision,
                 publish, script_gen, serveur, tournage, traduction, transcript, verif,
                 visuals, voice)
 from ts.config import (CADRES, DUREE_CIBLE_S, EFFORT_CLI, MOTEUR_VOIX,
@@ -164,7 +164,10 @@ def cmd_connexion(a):
 
 
 def cmd_generer(a):
-    """Étape 3bis : générer les plans sur un site sans API, via Chrome piloté."""
+    """Étape 3bis : générer les plans sur un site sans API, via Chrome piloté, ou ComfyUI."""
+    if a.site in ("comfy", "comfyui"):
+        comfyui.generer_projet(a.slug, checkpoint=getattr(a, "checkpoint", None), ecraser=getattr(a, "ecraser", False))
+        return
     projet = dossier_projet(a.slug)
     script = charger_script(a.slug)
     if a.inspecter:
@@ -199,6 +202,11 @@ def cmd_generer(a):
         choix = attribution.attribuer(projet, charger_script(a.slug))
         info(f"{len(choix)} plans attribués")
     info(f"Contrôle :  python tok.py verifier {a.slug}")
+
+
+def cmd_comfyui(a):
+    """Génération locale des plans visuels via ComfyUI (zéro quota, 100% local sur Apple Silicon)."""
+    comfyui.generer_projet(a.slug, checkpoint=a.checkpoint or None, ecraser=a.ecraser)
 
 
 def cmd_attribuer(a):
@@ -561,7 +569,15 @@ def main():
                     help="travailler sur une copie du profil — la session Google ne suit pas")
     ge.add_argument("--inspecter", action="store_true",
                     help="ouvrir le site et lister ses champs, pour régler les sélecteurs")
+    ge.add_argument("--checkpoint", default="", help="modèle checkpoint pour ComfyUI")
+    ge.add_argument("--ecraser", action="store_true", help="écraser les plans déjà existants")
     ge.set_defaults(func=cmd_generer)
+
+    cf = sub.add_parser("comfyui", help="génère les plans avec ComfyUI en local sur Apple Silicon (zéro quota)")
+    cf.add_argument("slug")
+    cf.add_argument("--checkpoint", default="", help="nom du checkpoint dans ComfyUI")
+    cf.add_argument("--ecraser", action="store_true", help="écraser les plans existants")
+    cf.set_defaults(func=cmd_comfyui)
 
     at = sub.add_parser("attribuer", help="choisit le bon plan pour chaque beat, en les regardant")
     at.add_argument("slug")

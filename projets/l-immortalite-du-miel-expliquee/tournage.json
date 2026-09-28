@@ -1,0 +1,105 @@
+{
+  "materiel": [
+    "Un bocal ou pot de miel liquide ambré",
+    "Une cuillère à soupe métallique ou cuillère à miel en bois",
+    "Un ramequin en grès ou petit pot opaque en terre cuite",
+    "Une pincée de farine ou fécule (pour simuler la poussière millénaire)",
+    "Un aliment abîmé ou flétri du réfrigérateur (quart de pomme, vieux pain ou baie fripée)",
+    "Une assiette blanche unie",
+    "Un flacon de pharmacie d'eau oxygénée",
+    "Une lampe de bureau ou la lampe torche d'un second téléphone (rétroéclairage)"
+  ],
+  "reglages": [
+    "Format vertical 9:16 en 4K 30 fps (ou 60 fps pour ralentir les filets de miel)",
+    "Verrouillage de l'exposition et de la mise au point (AE/AF Lock) sur la cuillère de miel",
+    "Lampe d'appoint placée derrière ou de trois-quarts dos au pot pour faire briller la texture dorée",
+    "Objectif nettoyé au tissu microfibre pour éviter tout flou lumineux sur les reflets ambrés"
+  ],
+  "plan_cle": "hook : c'est le plan tactile et sensoriel qui prouve visuellement la fluidité et l'appétence du miel dès les deux premières secondes, retenant immédiatement le spectateur.",
+  "plans": [
+    {
+      "id": "hook",
+      "cadrage": "Plan serré en plongée à 45 degrés sur une table en bois rustique. Le pot en terre cuite sombre occupe le centre de l'image.",
+      "action": "Une main entre dans le champ, retire un couvercle poussiéreux improvisé, plonge une cuillère en métal et extrait un filet de miel doré épais et fumant sous la lumière.",
+      "astuce": "Saupoudre une infime pincée de farine sur le contour du pot pour évoquer la fouille antique, et place une lampe juste derrière le pot pour rendre le miel translucide.",
+      "repli": "Plan très serré sur un pot de miel transparent standard où la cuillère tourne et soulève une vague dorée lumineuse.",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "ancient clay jar honey dripping",
+        "golden honey spoon slow motion",
+        "archaeological relic pottery opening"
+      ],
+      "prompt_ia": "Plan macro vertical en plongée à quarante-cinq degrés sur une vieille jarre en argile poreuse posée sur de la terre sèche. Une main d'adulte soulève un opercule en terre cuite fissurée. À l'intérieur, du miel doré liquide capte un rai de lumière latérale chaude et forme un ruban sirupeux et visqueux à la surface, atmosphère sombre et mystérieuse."
+    },
+    {
+      "id": "b1",
+      "cadrage": "Plan poitrine ou vue subjective (POV) devant un mur neutre ou un coin de table sombre.",
+      "action": "La main trempe un doigt dans le pot poussiéreux, porte une goutte de miel à la bouche, ferme les yeux et hoche la tête avec satisfaction.",
+      "astuce": "Garde un jeu d'acteur sobre : le contraste entre l'aspect vieux/poussiéreux du pot et la dégustation immédiate crée tout l'impact narratif.",
+      "repli": "Gros plan sur la cuillère qui repose intacte sur un papier jauni ou une serviette en lin.",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "archaeologist tasting artifact honey",
+        "egyptian tomb excavated jars",
+        "vintage clay pot food preservation"
+      ],
+      "prompt_ia": "Plan moyen vertical au format 9:16 dans une chambre funéraire égyptienne aux parois de calcaire gravées de hiéroglyphes. Un archéologue en chemise beige poussiéreuse utilise une spatule en bois pour prélever une pâte ambrée brillante dans une grande jarre d'argile scellée intacte, éclairage à la lampe torche halogène crue."
+    },
+    {
+      "id": "r1",
+      "cadrage": "Plan zénithal (vue du dessus) sur une assiette blanche posée sur le plan de travail de la cuisine.",
+      "action": "À gauche de l'assiette, un aliment fripé ou moisi (croûte de pain sèche, quartier de pomme bruni). À droite, une cuillère verse une goutte de miel immaculée, translucide et fraîche.",
+      "astuce": "Place le téléphone sur un verre haut ou une boîte de conserve pour avoir un vrai plan du dessus stable sans trembler.",
+      "repli": "Filmer successivement en gros plan le fruit abîmé, puis le miel parfait, et alterner au montage.",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "rotting food mold time lapse",
+        "spoiled bread mold close up",
+        "honey drop macro studio"
+      ],
+      "prompt_ia": "Plan zénithal vertical divisé naturellement sur une planche en marbre blanc. À gauche, un morceau de pain sec recouvert de moisissure duveteuse verte et grise. À droite, une flaque épaisse de miel doré pur et limpide sans aucune impureté, lumière du jour douce et nette zénithale."
+    },
+    {
+      "id": "b2",
+      "cadrage": "Gros plan macro sur la cuillère métallique tenue horizontalement au-dessus du pot.",
+      "action": "La cuillère verse le miel très lentement : le filet est extrêmement dense, s'étire sans se rompre et s'enroule sur lui-même en rubans serrés, matérialisant l'absence totale d'eau liquide.",
+      "astuce": "Mets le pot de miel 10 minutes au frais avant de tourner pour augmenter sa viscosité et obtenir un ruban parfait qui ne coule pas trop vite.",
+      "repli": "Verser une goutte d'eau sur la surface du miel pour montrer qu'elle reste en surface sans se mélanger facilement.",
+      "difficulte": "moyen",
+      "mots_cles_stock": [
+        "osmosis bacteria cellular dehydration",
+        "microscopic sugar crystals thick liquid",
+        "viscous honey flow macro"
+      ],
+      "prompt_ia": "Vue microscopique 3D réaliste et scientifique. Une membrane bactérienne ovale translucide se rétracte et se déshydrate sous une pression osmotique extrême, entourée de sphères denses et dorées de molécules de fructose et de glucose concentrées, teintes sombres et reflets ambrés biomédicaux."
+    },
+    {
+      "id": "reveal",
+      "cadrage": "Plan serré de face sur le plan de travail.",
+      "action": "La main pose côte à côte un flacon brun de peroxyde d'hydrogène (eau oxygénée) de pharmacie et le pot de miel, puis verse une goutte de miel qui scintille.",
+      "astuce": "Oriente l'étiquette du flacon d'eau oxygénée vers la caméra sans cacher le mot avec les doigts pour que le cerveau fasse l'association instantanément.",
+      "repli": "Tenir le flacon de pharmacie d'une main et la cuillère de miel de l'autre face caméra.",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "honey bee macro honeycomb nectar",
+        "hydrogen peroxide laboratory bottle",
+        "bee producing honey close up"
+      ],
+      "prompt_ia": "Plan macro extrême vertical sur une abeille ouvrière posée sur un alvéole de cire géométrique rempli de nectar doré. De fines micro-bulles d'oxygène gazeux s'échappent doucement du liquide translucide sous une réaction enzymatique visible, éclairage studio doux et détaillé sur les poils de l'abeille."
+    },
+    {
+      "id": "cta",
+      "cadrage": "Plan taille, caméra posée dans un placard ouvert ou sur une étagère de cuisine à hauteur des yeux.",
+      "action": "Le créateur ouvre la porte du placard, sort un vieux pot de miel oublié tout au fond, regarde l'étiquette sous le pot avec un sourire complice, puis pointe l'objectif du doigt en parlant.",
+      "astuce": "Mets le téléphone directement à l'intérieur du placard avant de tourner : ouvrir la porte crée une entrée de lumière naturelle et un point de vue dynamique immersif.",
+      "repli": "Face caméra classique dans la cuisine avec le pot de miel à la main.",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "person opening kitchen pantry shelf",
+        "looking at jar expiration date",
+        "vlogger talking directly to phone camera"
+      ],
+      "prompt_ia": "Plan moyen vertical en vue subjective depuis l'intérieur d'un placard de cuisine en bois. Une personne souriante ouvre les deux battants, attrape un vieux bocal de verre de miel cristallisé relégué au fond d'une étagère, l'examine avec curiosité et regarde vers la caméra, lumière chaleureuse domestique."
+    }
+  ]
+}
