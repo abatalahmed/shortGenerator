@@ -1,0 +1,168 @@
+{
+  "materiel": [
+    "Génération 3D intégrale, aucun matériel physique requis."
+  ],
+  "reglages": [
+    "Format vertical 9:16",
+    "Fréquence 30 fps",
+    "Éclairage studio virtuel doux",
+    "Profondeur de champ cinématique"
+  ],
+  "plan_cle": "reveal : c'est le moment d'impact cognitif où le mécanisme contre-intuitif du capteur est expliqué et résolu.",
+  "plans": [
+    {
+      "id": "hook",
+      "cadrage": "Plan moyen vertical 9:16, caméra fixe à hauteur des yeux devant un évier de cuisine moderne.",
+      "action": "L'apprenti tient une assiette blanche sale au-dessus de l'évier, commence à ouvrir le robinet chromé, puis fige son geste net et regarde directement l'objectif d'un air interpellé.",
+      "astuce": "Garder une posture très nette à l'arrêt du geste pour marquer l'interruption.",
+      "repli": "L'apprenti regarde fixement le jet d'eau couler sur l'assiette sans bouger.",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "person rinsing dish sink",
+        "stop rinsing plate kitchen",
+        "kitchen sink running tap"
+      ],
+      "prompt_ia": "Cadrage vertical 9:16, plan moyen fixe à hauteur des yeux. Dans une cuisine lumineuse, l'apprenti tient une assiette en porcelaine blanche tachée au-dessus d'un évier en inox. Il approche l'assiette du robinet chromé où coule un filet d'eau, puis s'arrête brusquement, le bras suspendu en plein geste, et tourne la tête pour fixer l'objectif d'un air surpris et alerte. Lumière du jour douce venant de côté, arrière-plan flou montrant des éléments de cuisine contemporains."
+    },
+    {
+      "id": "b1",
+      "cadrage": "Plan américain vertical 9:16, angle légèrement en plongée vers la porte ouverte d'un lave-vaisselle encastré.",
+      "action": "Le maître s'approche calmement, pose une main sur la porte entrouverte du lave-vaisselle en inox brossé et esquisse un sourire entendu face caméra en pointant la machine.",
+      "astuce": "Mettre en valeur le panier supérieur du lave-vaisselle pour contextualiser immédiatement.",
+      "repli": "Le maître désigne simplement la porte fermée du lave-vaisselle.",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "opening dishwasher kitchen",
+        "modern dishwasher loading",
+        "kitchen appliance demonstration"
+      ],
+      "prompt_ia": "Cadrage vertical 9:16, plan américain en légère plongée. Dans une cuisine moderne, le maître s'approche d'un lave-vaisselle encastré en inox brossé. Il pose la main sur la poignée supérieure, entrouvre la porte métallique laissant entrevoir le rail du panier intérieur, et esquisse un sourire bienveillant et complice vers l'objectif. Lumière zénithale douce mettant en valeur les reflets métalliques de l'appareil."
+    },
+    {
+      "id": "r1",
+      "cadrage": "Gros plan vertical 9:16 centré sur une assiette tenue à deux mains à hauteur de poitrine.",
+      "action": "L'apprenti brandit à deux mains une assiette creuse blanche couverte de traces de sauce tomate séchée et de résidus collants, en fronçant les sourcils avec inquiétude.",
+      "astuce": "Accentuer la texture granuleuse et sèche de la saleté pour rendre l'argument crédible.",
+      "repli": "L'apprenti pose l'assiette tachée sur le plan de travail et la pointe du doigt.",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "dirty plate dried sauce",
+        "food stains porcelain plate",
+        "messy dishes food residue"
+      ],
+      "prompt_ia": "Cadrage vertical 9:16, gros plan serré. L'apprenti tient à deux mains, face caméra, une assiette creuse en céramique blanche recouverte d'épaisses traces de sauce tomate rouge séchée et de croûtes alimentaires incrustées. En arrière-plan à mi-distance, le visage de l'apprenti affiche une moue sceptique et inquiète. Éclairage frontal franc faisant ressortir la texture mate et rugueuse de la sauce séchée."
+    },
+    {
+      "id": "b2",
+      "cadrage": "Plan rapproché vertical 9:16 centré sur la main au premier plan avec une faible profondeur de champ.",
+      "action": "Le maître tient délicatement entre son pouce et son index une pastille pour lave-vaisselle bicolore avec sa bille rouge au centre, et désigne la surface active de son autre index.",
+      "astuce": "Bien isoler la pastille avec un arrière-plan très doux pour valoriser ses compartiments chimiques.",
+      "repli": "La pastille repose au creux de la paume ouverte du maître.",
+      "difficulte": "moyen",
+      "mots_cles_stock": [
+        "holding dishwasher tablet",
+        "detergent pod close up",
+        "cleaning detergent tablet"
+      ],
+      "prompt_ia": "Cadrage vertical 9:16, plan rapproché avec netteté chirurgicale sur les mains. Le maître tient entre le pouce et l'index une pastille de lave-vaisselle moderne compacte, divisée en compartiments de poudre blanche et gel bleu translucide avec une bille rouge en relief au centre. De son autre main, le maître pointe du doigt la bille active. En arrière-plan flou, le maître regarde l'objet avec assurance. Éclairage net et précis mettant en valeur les textures granuleuses et gélifiées de la pastille."
+    },
+    {
+      "id": "r2",
+      "cadrage": "Plan moyen vertical 9:16 montrant les deux personnages dans l'espace cuisine.",
+      "action": "L'apprenti tourne la pastille entre ses doigts avec une expression incrédule, puis abaisse les yeux vers une assiette propre posée sur le plan de travail, visiblement perplexe.",
+      "astuce": "Marquer un temps d'arrêt entre le regard sur la pastille et le regard sur l'assiette.",
+      "repli": "L'apprenti regarde fixement l'assiette propre en haussant les épaules.",
+      "difficulte": "moyen",
+      "mots_cles_stock": [
+        "confused person inspecting object",
+        "dishwashing tablet doubt",
+        "thinking about clean dishes"
+      ],
+      "prompt_ia": "Cadrage vertical 9:16, plan moyen. Dans la cuisine, l'apprenti se tient près d'un comptoir en quartz clair où est posée une assiette blanche parfaitement immaculée. Il tient une pastille de détergent sous ses yeux, l'incline pour l'observer d'un air dubitatif, puis reporte son regard perplexe vers l'assiette brillante et vide de saleté. À côté, le maître observe la réaction avec calme. Lumière diurne naturelle et équilibrée."
+    },
+    {
+      "id": "b3",
+      "cadrage": "Gros plan vertical 9:16 à hauteur de torse, lumière rasante traversant le verre.",
+      "action": "Le maître soulève un verre à pied transparent vers la lumière du jour : le verre présente un voile blanchâtre terne, micro-rayé et dépoli par la corrosion chimique.",
+      "astuce": "La lumière doit traverser le verre pour que l'opacité laiteuse se détache nettement sur le décor.",
+      "repli": "Le maître pose le verre terne sur le plan de travail à côté d'un verre parfaitement clair.",
+      "difficulte": "moyen",
+      "mots_cles_stock": [
+        "cloudy etched drinking glass",
+        "damaged cloudy wine glass",
+        "dishwasher etched glassware"
+      ],
+      "prompt_ia": "Cadrage vertical 9:16, gros plan. Le maître élève d'une main un verre à eau en verre transparent à contre-jour. La surface du verre est terne, striée de micro-rayures et recouverte d'un film blanchâtre dépoli causé par la corrosion prématurée, contrastant avec la transparence normale du verre. Le maître observe la dégradation d'un air d'avertissement. Éclairage latéral rasant accentuant le voile laiteux et la perte de brillance."
+    },
+    {
+      "id": "r3",
+      "cadrage": "Plan en plongée vertical 9:16 cadrant l'intérieur du lave-vaisselle ouvert.",
+      "action": "L'apprenti se penche au-dessus de la cuve ouverte et pointe avec insistance le filtre cylindrique en grille métallique situé au centre de la cuve inférieure.",
+      "astuce": "Garder la caméra stable en plongée à 45 degrés pour voir distinctement le tamis.",
+      "repli": "L'apprenti tient le filtre métallique démonté dans sa main.",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "dishwasher interior filter",
+        "pointing at appliance filter",
+        "dishwasher maintenance metal mesh"
+      ],
+      "prompt_ia": "Cadrage vertical 9:16, plongée à 45 degrés vers la cuve en acier inoxydable d'un lave-vaisselle grand ouvert. L'apprenti est penché en avant et pointe du doigt le filtre métallique micro-perforé cylindrique encastré au fond de la cuve. La cuve métallique est propre avec ses rails gris clair. Lumière intérieure froide et reflets métalliques précis sur le tamis d'évacuation."
+    },
+    {
+      "id": "b4",
+      "cadrage": "Plan rapproché vertical 9:16 sur le fond de la cuve du lave-vaisselle.",
+      "action": "Le maître fait tourner d'une chiquenaude le bras d'aspersion gris inférieur, puis pointe du doigt la petite lentille sombre du capteur optique de turbidité sur la paroi de la cuve.",
+      "astuce": "Montrer le mouvement fluide du bras d'arrosage avant de stabiliser sur la lentille du capteur.",
+      "repli": "Le maître pointe directement le capteur sans toucher au bras d'aspersion.",
+      "difficulte": "moyen",
+      "mots_cles_stock": [
+        "dishwasher spray arm rotating",
+        "appliance sensor technology",
+        "inside dishwasher mechanism"
+      ],
+      "prompt_ia": "Cadrage vertical 9:16, plan rapproché à l'intérieur de la cuve du lave-vaisselle. Le maître fait pivoter doucement le bras de lavage inférieur en plastique gris à deux pales, puis oriente son index vers un petit capteur optique circulaire noir intégré dans la paroi inférieure de la cuve inox. Le maître regarde la caméra d'un geste explicatif et précis. Éclairage ponctuel mettant en valeur le composant technique et les buses d'aspersion."
+    },
+    {
+      "id": "r4",
+      "cadrage": "Plan serré vertical 9:16 sur le visage et le buste de l'apprenti.",
+      "action": "L'apprenti sursaute légèrement, écarquille les yeux en connectant les idées, ouvre la bouche avec surprise en levant un doigt comme s'il venait d'avoir une révélation.",
+      "astuce": "Exagérer subtilement la surprise visuelle pour marquer le point de bascule de la narration.",
+      "repli": "L'apprenti hoche la tête rapidement avec une expression de stupéfaction.",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "young man sudden realization",
+        "eureka moment shocked face",
+        "surprised expression reaction"
+      ],
+      "prompt_ia": "Cadrage vertical 9:16, plan serré sur l'apprenti. Dans la cuisine moderne, l'apprenti a les yeux grands ouverts, les sourcils hauts et la bouche entrouverte dans une expression de prise de conscience soudaine. Il lève l'index droit d'un geste spontané face au maître qui se tient à la lisière du cadre. Lumière vive et dynamique soulignant les expressions du visage sur un arrière-plan doux."
+    },
+    {
+      "id": "reveal",
+      "cadrage": "Plan américain vertical 9:16 cadrant le maître debout devant le lave-vaisselle.",
+      "action": "Le maître repousse fermement la porte du lave-vaisselle qui se referme d'un clic net, croise les bras et acquiesce d'un air victorieux face caméra avec une conviction totale.",
+      "astuce": "Un claquement visuel franc de la porte donne tout le rythme conclusif au reveal.",
+      "repli": "Le maître referme la porte et appuie simplement sur le bouton de démarrage.",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "closing dishwasher door firmly",
+        "confident presentation kitchen",
+        "appliance shut successful closure"
+      ],
+      "prompt_ia": "Cadrage vertical 9:16, plan américain. Le maître se tient debout devant le lave-vaisselle en inox. D'un mouvement net de la paume, il referme la porte métallique de l'appareil qui s'enclenche parfaitement. Il se redresse aussitôt, croise les bras et regarde l'objectif avec un hochement de tête affirmatif et victorieux, prouvant son propos. Ambiance de cuisine lumineuse, éclairage net et ombres douces."
+    },
+    {
+      "id": "cta",
+      "cadrage": "Plan moyen vertical 9:16 réunissant le maître et l'apprenti côte à côte.",
+      "action": "L'apprenti gratte brièvement une assiette avec une fourchette en inox pour faire tomber les miettes dans une poubelle, la range directement sans rinçage dans le panier du lave-vaisselle, puis regarde la caméra avec le maître en souriant d'un air complice.",
+      "astuce": "L'action fourchette/assiette doit être ultra lisible et rapide avant l'adresse finale.",
+      "repli": "L'apprenti range l'assiette raclée dans le panier et salue de la main.",
+      "difficulte": "moyen",
+      "mots_cles_stock": [
+        "scraping plate fork bin",
+        "loading dirty plate dishwasher",
+        "two presenters kitchen camera"
+      ],
+      "prompt_ia": "Cadrage vertical 9:16, plan moyen. Dans la cuisine contemporaine, l'apprenti utilise une fourchette métallique pour racler rapidement les restes d'une assiette vers une poubelle de tri, puis dépose immédiatement l'assiette non rincée dans le panier inférieur du lave-vaisselle. À ses côtés, le maître esquisse un sourire encourageant. Les deux personnages se tournent ensemble face caméra avec une attitude accueillante et engageante. Lumière chaude et accueillante de fin de journée."
+    }
+  ]
+}

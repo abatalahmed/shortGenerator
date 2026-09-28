@@ -1,0 +1,129 @@
+{
+  "titre": "Le sens caché d'Aram sam sam",
+  "angle": "jamais-explique",
+  "accroche_ecran": "LE SECRET D'ARAM SAM SAM",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "locuteur": "narrateur",
+      "texte": "On t'a menti : Aram sam sam n'est pas inventé.",
+      "texte_ecran": "PAS DU SIMPLE CHARABIA",
+      "visuel": "Plan serré sur le narrateur, regard caméra franc, fond sombre avec des ondes sonores animées.",
+      "texte_en": ""
+    },
+    {
+      "id": "b1",
+      "role": "retention",
+      "locuteur": "narrateur",
+      "texte": "Tu as forcément déjà dansé sur ce refrain à l'école ou en colonie sans comprendre un seul mot prononcé.",
+      "texte_ecran": "SOUVENIR DE COUR DE RÉCRÉ",
+      "visuel": "Extrait nostalgique au ralenti d'enfants en récréation qui tapent sur leurs genoux en rythme.",
+      "texte_en": ""
+    },
+    {
+      "id": "b2",
+      "role": "retention",
+      "locuteur": "narrateur",
+      "texte": "Pour la majorité des gens, cette mélodie répétitive reste un simple charabia absurde imaginé pour amuser les enfants.",
+      "texte_ecran": "UNE PURE SUITE INVENTÉE",
+      "visuel": "Graphique montrant des points d'interrogation animés au-dessus de paroles stylisées et chaotiques.",
+      "texte_en": ""
+    },
+    {
+      "id": "r1",
+      "role": "relance",
+      "locuteur": "narrateur",
+      "texte": "Pourtant, ce titre cumule des milliards de vues sur les plateformes sans que personne n'interroge son passé.",
+      "texte_ecran": "UN CARTON MONDIAL MYSTÉRIEUX",
+      "visuel": "Compteur d'écoutes virtuelles qui s'emballe avec des drapeaux du monde entier qui défilent en boucle.",
+      "texte_en": ""
+    },
+    {
+      "id": "b3",
+      "role": "retention",
+      "locuteur": "narrateur",
+      "texte": "Ce n'est ni une invention de colonie de vacances, ni un piège commercial créé par un studio américain.",
+      "texte_ecran": "AUCUN DÉLIRE DE DESSIN ANIMÉ",
+      "visuel": "Carton rouge animé barrant des logos de chaînes de dessins animés modernes.",
+      "texte_en": ""
+    },
+    {
+      "id": "b4",
+      "role": "retention",
+      "locuteur": "narrateur",
+      "texte": "Cette ritournelle provient en réalité du folklore traditionnel du Maroc, transmise oralement depuis des décennies de cour en cour.",
+      "texte_ecran": "TRADITION POPULAIRE DU MAROC",
+      "visuel": "Carte stylisée du Maroc qui s'illumine en doré avec des archives visuelles de jeux collectifs.",
+      "texte_en": ""
+    },
+    {
+      "id": "r2",
+      "role": "relance",
+      "locuteur": "narrateur",
+      "texte": "Et quand tu écoutes attentivement les paroles dans la langue d'origine, chaque geste prend subitement un sens évident.",
+      "texte_ecran": "LE SENS CACHÉ RÉVÉLÉ",
+      "visuel": "Zoom dynamique sur le texte phonétique qui se décompose mot par mot en surbrillance dorée.",
+      "texte_en": ""
+    },
+    {
+      "id": "b5",
+      "role": "retention",
+      "locuteur": "narrateur",
+      "texte": "La formule gouli gouli vient tout droit de l'arabe dialectal marocain et signifie littéralement dis-moi, répété en boucle.",
+      "texte_ecran": "DIS-MOI EN ARABE MAROCAIN",
+      "visuel": "Typographie animée affichant le mot gouli suivi d'une bulle de dialogue indiquant la traduction française.",
+      "texte_en": ""
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "locuteur": "narrateur",
+      "texte": "Le passage a rafiq veut dire ô mon camarade, transformant la chanson en un jeu d'adresse où l'on interpelle son ami.",
+      "texte_ecran": "Ô MON CHER COMPAGNON",
+      "visuel": "Plan montrant deux enfants complices se lançant un défi rythmique en tapant dans leurs mains.",
+      "texte_en": ""
+    },
+    {
+      "id": "cta",
+      "role": "cta",
+      "locuteur": "narrateur",
+      "texte": "Tu te touchais le front ou tu tapais par terre sur arafi quand tu étais petit ? Je décortique une énigme populaire chaque semaine.",
+      "texte_ecran": "QUEL GESTE FAISAIS-TU",
+      "visuel": "Le narrateur pointe l'écran avec deux pictogrammes représentant les deux gestes historiques opposés.",
+      "texte_en": ""
+    }
+  ],
+  "_note_structure": "les rôles et leur nombre suivent la structure imposée plus haut",
+  "legende": "Tu as chanté Aram sam sam pendant des années sans savoir qu'il s'agit d'une vraie chanson traditionnelle marocaine. Voici ce que signifient réellement ces paroles cultes.",
+  "hashtags": [
+    "#aramsamsam",
+    "#comptine",
+    "#culturegenerale",
+    "#anecdote",
+    "#enfance"
+  ],
+  "seo": {
+    "titre_publication": "Aram sam sam signification : le vrai sens de la chanson",
+    "mot_cle_principal": "aram sam sam signification",
+    "requetes": [
+      "aram sam sam signification",
+      "que veut dire aram sam sam",
+      "origine chanson aram sam sam",
+      "paroles aram sam sam arabe",
+      "histoire de la comptine aram sam sam"
+    ],
+    "description": "Découvre la véritable aram sam sam signification que tout le monde prenait pour du simple charabia d'école. Cette célèbre comptine pour enfants cache en réalité des phrases du dialecte marocain. Une histoire fascinante sur l'origine insoupçonnée de ce tube mondial.",
+    "texte_couverture": "LE VRAI SENS D'ARAM"
+  },
+  "a_verifier": [
+    "L'utilisation et la graphie de gouli (dis-moi) en arabe marocain (darija)",
+    "L'origine marocaine du chant traditionnel documenté au XXe siècle",
+    "L'association de a rafiq avec l'interpellation ô mon compagnon"
+  ],
+  "duree_cible_s": 55,
+  "format": "standard",
+  "slug": "le-sens-cache-d-aram-sam-sam",
+  "sujet": "aram samsam",
+  "cree_le": "2026-09-27"
+}

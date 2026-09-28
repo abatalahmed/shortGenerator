@@ -1,0 +1,107 @@
+{
+  "materiel": [
+    "smartphone",
+    "trépied ou pile de livres",
+    "une fenêtre avec lumière du jour",
+    "un déguisement/mascotte ou peluche à ailes",
+    "une fleur (vraie ou en papier/plastique)",
+    "un fil de pêche ou baguette pour faire \"voler\" le papillon",
+    "papier de couleur (rouge, jaune, bleu) pour un papillon en carton articulé",
+    "carton pour cocon",
+    "feutre pour dessiner un bouton d'abonnement à l'écran (ou ajout au montage)"
+  ],
+  "reglages": [
+    "résolution 4K si possible pour pouvoir recadrer/stabiliser en post",
+    "cadrage vertical 9:16 verrouillé",
+    "mise au point et exposition verrouillées (AE/AF Lock) pour éviter les sautes de lumière",
+    "60 im/s pour ralentir les mouvements d'ailes au montage",
+    "grille d'affichage activée pour cadrer la mascotte/l'enfant au tiers"
+  ],
+  "plan_cle": "b2, car c'est le seul plan qui exige un décor extérieur (ciel bleu) et un mouvement fluide du papillon — s'il coince, toute la vidéo perd son beat le plus visuel.",
+  "plans": [
+    {
+      "id": "hook",
+      "cadrage": "Téléphone à hauteur de poitrine, la mascotte au centre, un bras levé vers le ciel ou vers le haut du cadre",
+      "action": "La mascotte pointe vers le haut ; un papillon en papier attaché à un fil traverse le cadre de gauche à droite juste devant l'objectif",
+      "astuce": "Fixe le fil de pêche à une baguette hors champ et fais-le passer vite devant la caméra pour un effet de vol crédible",
+      "repli": "Si le fil est galère, tiens juste le papillon en papier à la main et fais-le \"voler\" en bougeant le bras devant la mascotte",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "colorful butterfly flying",
+        "mascot pointing sky",
+        "kids indoor pointing up"
+      ],
+      "prompt_ia": "Une mascotte en peluche colorée, vue de face en intérieur lumineux, lève un bras et pointe vers le haut ; un papillon aux ailes orange et bleu vif traverse le cadre en volant de gauche à droite juste devant la caméra, vol léger et papillonnant, lumière naturelle douce de jour, plan fixe vertical, arrière-plan flou d'un salon"
+    },
+    {
+      "id": "b1",
+      "cadrage": "Téléphone posé sur trépied face à une table, cocon en carton posé au centre, fleur posée à 20cm sur le côté",
+      "action": "Le cocon en carton s'entrouvre doucement (main hors champ qui tire un fil ou l'ouvre), le papillon en papier articulé en sort et \"vole\" par petits sauts jusqu'à se poser sur la fleur",
+      "astuce": "Filme en deux temps : d'abord l'ouverture du cocon en gros plan, puis le papillon posé sur la fleur en gros plan — le montage crée l'illusion du vol",
+      "repli": "Dessine directement le cocon et le papillon sur une feuille et anime-les en stop-motion image par image avec le téléphone",
+      "difficulte": "moyen",
+      "mots_cles_stock": [
+        "butterfly emerging cocoon",
+        "butterfly landing flower macro",
+        "paper craft butterfly"
+      ],
+      "prompt_ia": "Gros plan macro sur un cocon en carton brun posé sur une table en bois, qui s'ouvre lentement en deux parties révélant un papillon en papier aux couleurs vives replié à l'intérieur ; le papillon déploie ses ailes en papier orange, jaune et bleu, puis se pose sur une fleur rose posée juste à côté, lumière de jour douce venant de la fenêtre, caméra fixe légèrement plongeante"
+    },
+    {
+      "id": "r1",
+      "cadrage": "Plan large, enfant assis ou debout au centre du cadre, espace visible autour de lui pour le papillon",
+      "action": "L'enfant tape des mains en rythme face caméra, pendant qu'un papillon en papier suspendu à un fil virevolte autour de sa tête",
+      "astuce": "Fais tenir le fil par un adulte hors champ sur un manche à balai pour un mouvement circulaire fluide autour de l'enfant",
+      "repli": "Enlève le papillon et garde juste l'enfant qui tape des mains et sourit en suivant des yeux un point imaginaire au-dessus de lui",
+      "difficulte": "moyen",
+      "mots_cles_stock": [
+        "child clapping hands happy",
+        "butterfly flying around child",
+        "kid dancing indoor"
+      ],
+      "prompt_ia": "Un enfant de face, plan large en intérieur lumineux, tape des mains en rythme et sourit ; un papillon en papier orange et bleu suspendu virevolte en cercle autour de sa tête, mouvement de vol léger et saccadé, lumière naturelle de jour, caméra fixe verticale, arrière-plan simple de salon"
+    },
+    {
+      "id": "b2",
+      "cadrage": "Téléphone tenu à bout de bras, orienté vers le ciel dégagé, léger mouvement de bas en haut",
+      "action": "Le papillon en papier sur fil monte et descend devant l'objectif avec le ciel bleu en fond, puis gros plan rapide sur ses ailes colorées",
+      "astuce": "Filme tôt le matin ou fin d'après-midi pour un ciel bleu net sans contre-jour, et tiens le fil à bout de bras au-dessus de toi",
+      "repli": "Filme le papillon en papier posé sur une vitre avec le ciel en arrière-plan flou, et bouge juste le téléphone pour simuler le mouvement",
+      "difficulte": "difficile",
+      "mots_cles_stock": [
+        "butterfly flying blue sky",
+        "colorful butterfly wings close up",
+        "butterfly sunlight vibrant colors"
+      ],
+      "prompt_ia": "Un papillon aux ailes rouge, jaune et bleu vif vole dans un ciel bleu clair et dégagé, montant puis descendant en douceur, vu en contre-plongée depuis le sol ; puis gros plan serré sur ses ailes qui scintillent au soleil, lumière naturelle vive de plein jour, mouvement de caméra fluide de bas en haut, plan vertical extérieur"
+    },
+    {
+      "id": "reveal",
+      "cadrage": "Identique au plan r1 : plan large, mascotte et enfant côte à côte au centre",
+      "action": "La mascotte et l'enfant tapent des mains ensemble en rythme, tous les deux face caméra",
+      "astuce": "Réutilise l'arrière-plan et la lumière du plan r1 pour un montage cohérent, tourne les deux plans à la suite le même jour",
+      "repli": "Si la mascotte n'est pas disponible, filme juste l'enfant qui tape des mains deux fois plus fort en souriant davantage",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "kid and mascot clapping together",
+        "child mascot dancing indoor",
+        "happy clapping duo"
+      ],
+      "prompt_ia": "Une mascotte en peluche colorée et un enfant, côte à côte de face en intérieur lumineux, tapent des mains ensemble en rythme et sourient à la caméra, mouvement synchronisé et joyeux, lumière naturelle douce de jour, plan fixe vertical, arrière-plan simple de salon"
+    },
+    {
+      "id": "cta",
+      "cadrage": "Gros plan sur la mascotte, cadrée épaules-tête, centrée avec espace vide sur le côté pour l'incrustation du bouton",
+      "action": "La mascotte fait un clin d'œil appuyé face caméra puis reste immobile un instant pour laisser la place à l'animation du bouton ajoutée au montage",
+      "astuce": "Laisse 1 seconde de plan fixe et silencieux à la fin pour insérer facilement le bouton d'abonnement animé en post-production",
+      "repli": "Remplace le clin d'œil par un signe de la main amical si le clin d'œil est difficile à jouer avec le costume",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "mascot winking camera",
+        "friendly character close up",
+        "subscribe button animation overlay"
+      ],
+      "prompt_ia": "Gros plan sur une mascotte en peluche colorée, cadrée épaules et tête, de face en intérieur lumineux, qui fait un clin d'œil appuyé vers la caméra puis reste immobile en souriant, espace vide net sur le côté droit du cadre, lumière naturelle douce, plan fixe vertical, sans aucun texte ni incrustation"
+    }
+  ]
+}

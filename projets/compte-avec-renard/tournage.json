@@ -1,0 +1,107 @@
+{
+  "materiel": [
+    "Téléphone",
+    "Une petite peluche ou marionnette renard (ou dessin/jouet renard)",
+    "Trépied ou pile de livres pour poser le téléphone",
+    "Quelques feuilles d'automne ou papier froissé",
+    "Un panier ou petit bol",
+    "4-5 petites pommes (ou fruits en plastique/boules oranges)",
+    "2-3 peluches animaux supplémentaires",
+    "Lampe de bureau ou fenêtre pour la lumière",
+    "Un enfant ou un adulte volontaire pour danser"
+  ],
+  "reglages": [
+    "Filmer en 4K si possible pour pouvoir recadrer en post",
+    "Verrouiller la mise au point/exposition (appui long sur le sujet) pour éviter les sautes de lumière",
+    "Activer la grille pour centrer le renard",
+    "Format vertical 9:16, stabilisation activée",
+    "Désactiver le flash auto, utiliser une lumière continue (fenêtre ou lampe)"
+  ],
+  "plan_cle": "r1, car c'est le refrain qui doit donner envie de danser et d'imiter le geste — s'il est mou, le concept 'Compte avec Renard' ne prend pas",
+  "plans": [
+    {
+      "id": "hook",
+      "cadrage": "Téléphone posé sur un trépied ou une pile de livres, à hauteur du renard, cadre serré sur la tête et le haut du corps de la peluche",
+      "action": "Tu tiens la peluche renard et agites une de ses pattes vers la caméra comme un signe de bonjour, en la faisant légèrement rebondir",
+      "astuce": "Fais bouger toute la peluche d'un léger mouvement de bas en haut en même temps que la patte, ça donne l'impression qu'elle parle",
+      "repli": "Filme juste la peluche posée fixe sur une étagère, avec toi hors champ qui secoues sa patte à la main",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "cute fox puppet waving",
+        "plush fox toy greeting",
+        "orange fox character hello"
+      ],
+      "prompt_ia": "Une peluche renard orange et blanche aux grands yeux, filmée en gros plan face caméra sur fond flou de salon chaleureux, agite joyeusement sa patte avant droite vers l'objectif comme pour dire bonjour, léger rebond du corps, lumière douce de fenêtre latérale, aucune autre présence à l'écran"
+    },
+    {
+      "id": "b1",
+      "cadrage": "Téléphone à hauteur du sol, cadre large montrant le renard debout devant un arbre de Noël ou un sapin en pot, feuilles d'automne éparpillées au sol",
+      "action": "Tu fais sautiller la peluche renard sur les feuilles et lever une de ses pattes à chaque nombre cité, comme si elle comptait",
+      "astuce": "Pose les feuilles à l'avance en petit tas, secoue-les avec ta main libre hors champ pour donner du mouvement pendant les sauts",
+      "repli": "Remplace le sapin par une simple plante verte ou un poster d'arbre en fond, garde juste le renard et les feuilles au sol",
+      "difficulte": "moyen",
+      "mots_cles_stock": [
+        "fox jumping autumn leaves",
+        "small pine tree indoor decor",
+        "fox counting paws playful"
+      ],
+      "prompt_ia": "Une peluche renard orange, vue en plan large de face, sautille par petits bonds sur un tapis de feuilles d'automne brunes et orangées éparpillées au sol, un petit sapin en pot se dresse juste derrière elle, elle lève une patte avant à chaque saut comme pour compter, caméra fixe à hauteur du sol, lumière naturelle douce, décor intérieur chaleureux, aucun enfant ni personnage humain visible"
+    },
+    {
+      "id": "r1",
+      "cadrage": "Téléphone en pied, plan large montrant tout le corps d'un enfant (ou adulte) débout au centre, la peluche renard posée ou tenue à côté de lui",
+      "action": "L'enfant tape des mains deux fois puis tourne sur lui-même en riant, la peluche renard est secouée/tournée en rythme à côté pour mimer le même geste",
+      "astuce": "Recule le téléphone au maximum contre un mur pour capter tout le mouvement de rotation sans sortir du cadre",
+      "repli": "Filme uniquement les mains qui tapent en gros plan puis coupe sur la peluche qui tourne posée sur une chaise pivotante",
+      "difficulte": "moyen",
+      "mots_cles_stock": [
+        "child clapping hands spinning",
+        "kid dancing living room fun",
+        "happy child turning around laughing"
+      ],
+      "prompt_ia": "Un jeune enfant debout au centre d'un salon lumineux, vu en plan large et fixe, tape des mains deux fois puis tourne sur lui-même en riant, une peluche renard orange posée au sol juste à côté semble tourner elle aussi, ambiance joyeuse, lumière naturelle de jour, aucune autre personne dans le cadre"
+    },
+    {
+      "id": "b2",
+      "cadrage": "Téléphone légèrement en plongée sur une table basse ou un tapis, cadre sur un panier vide et un espace autour pour poser les objets",
+      "action": "Une main pose une à une quatre petites pommes dans le panier, puis fait apparaître un à un plusieurs peluches animaux à côté du renard qui les observe",
+      "astuce": "Filme en plusieurs prises courtes (une pomme à la fois) puis accélère légèrement au montage pour donner un effet dynamique",
+      "repli": "Utilise des boules oranges ou des balles à la place des pommes, et une seule peluche supplémentaire au lieu de plusieurs",
+      "difficulte": "moyen",
+      "mots_cles_stock": [
+        "hand placing apples basket",
+        "toy animals lined up together",
+        "fox with fruit basket counting"
+      ],
+      "prompt_ia": "Vue en légère plongée sur un panier en osier posé sur un tapis, une main humaine dépose délicatement quatre petites pommes rouges une par une à l'intérieur, une peluche renard orange assise juste à côté du panier observe la scène, puis deux ou trois peluches d'animaux (lapin, ours, canard) sont posées une par une autour du panier comme si elles arrivaient, lumière douce de jour, aucun texte à l'écran"
+    },
+    {
+      "id": "reveal",
+      "cadrage": "Téléphone reculé au maximum en pied, plan large pour inclure plusieurs personnes debout côte à côte",
+      "action": "Le même enfant que dans r1 tape des mains et tourne, rejoint cette fois par un ou deux autres membres de la famille qui font le même geste en riant",
+      "astuce": "Répète simplement la prise de r1 avec plus de monde dans le cadre, même rythme de tape de mains pour garder la cohérence au montage",
+      "repli": "Si personne d'autre n'est disponible, filme le même enfant deux fois à des endroits différents du cadre et superpose les deux prises au montage, ou ajoute juste la peluche renard qui 'danse' à côté",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "family dancing together clapping",
+        "group of people spinning fun",
+        "kids and parent dancing indoors"
+      ],
+      "prompt_ia": "Plan large et fixe d'un salon lumineux où un enfant et un adulte debout côte à côte tapent des mains deux fois puis tournent sur eux-mêmes en riant ensemble, ambiance familiale joyeuse, lumière naturelle de jour, aucune peluche ni texte visible, aucune autre personne dans le cadre"
+    },
+    {
+      "id": "cta",
+      "cadrage": "Téléphone à hauteur du renard, cadre serré buste puis léger mouvement vers le bas de l'écran pour suggérer la zone commentaires",
+      "action": "La peluche renard, tenue face caméra, pointe une patte vers l'objectif puis tu inclines légèrement le téléphone vers le bas comme si le renard désignait les commentaires, grand sourire cousu de la peluche bien visible",
+      "astuce": "Termine le mouvement de bascule doucement et tiens 1 seconde fixe en bas de cadre pour laisser la place à l'autocollant 'commentaires' au montage",
+      "repli": "Garde le plan totalement fixe sur le renard qui pointe la caméra, sans bascule, et ajoute une flèche animée vers le bas au montage",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "fox puppet pointing camera",
+        "plush toy pointing down smiling",
+        "cute mascot inviting comment"
+      ],
+      "prompt_ia": "Une peluche renard orange et blanche tenue face caméra en gros plan sur fond flou de salon, pointe une de ses pattes avant droite vers l'objectif avec un grand sourire cousu, puis la caméra bascule doucement vers le bas comme pour désigner un point sous l'image, lumière douce et chaleureuse, aucun texte incrusté, aucune autre présence à l'écran"
+    }
+  ]
+}

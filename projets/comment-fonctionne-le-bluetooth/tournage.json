@@ -1,0 +1,173 @@
+{
+  "materiel": [
+    "Smartphone principal (caméra)",
+    "Paire d'écouteurs sans fil avec leur boîtier",
+    "Un vieux câble de chargeur USB ou filaire",
+    "Deux tasses ou verres identiques",
+    "Une casquette ou veste (pour différencier Maître et Apprenti)",
+    "Une pile de livres ou une tasse lourde pour caler le téléphone"
+  ],
+  "reglages": [
+    "Format vertical 9:16 en 1080p à 30 ips (ou 60 ips pour les gestes vifs)",
+    "Verrouillage impératif de l'exposition et de la mise au point (appui long AE/AF Lock sur le visage)",
+    "Nettoyage minutieux de la lentille avant de démarrer",
+    "Activation de la grille de composition 3x3 pour garder les yeux sur la ligne supérieure"
+  ],
+  "plan_cle": "b4, car c'est le moment charnière où la métaphore de la synchronisation rend la technologie immédiatement visuelle et compréhensible sans CGI complexe",
+  "plans": [
+    {
+      "id": "hook",
+      "cadrage": "Plan poitrine, téléphone calé à hauteur des yeux contre un livre sur une table, angle légèrement vers la gauche. On voit l'apprenti avec son smartphone dans une main et le boîtier d'écouteurs ouvert dans l'autre.",
+      "action": "L'apprenti regarde fixement son boîtier d'écouteurs, puis tourne la tête brusquement vers la caméra avec des yeux écarquillés de stupéfaction en posant sa question.",
+      "astuce": "Exagère la rupture de regard : regarde d'abord fixement l'objet pendant une demi-seconde avant de fixer la lentille, cela ancre la curiosité dès la première seconde.",
+      "repli": "Gros plan direct sur la main ouvrant le boîtier d'écouteurs face caméra avec le visage flou en arrière-plan.",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "shocked young man holding smartphone wireless earbuds",
+        "opening true wireless earbuds case close up",
+        "surprised reaction tech user face camera vertical"
+      ],
+      "prompt_ia": "Plan poitrine vertical 9:16 en caméra subjective, un jeune homme dans son salon tenant un smartphone noir et un boîtier d'écouteurs sans fil blanc ouvert, expression de surprise intense avec sourcils levés vers l'objectif. Lumière naturelle douce venant d'une fenêtre latérale, faible profondeur de champ avec étagères floues en arrière-plan, rendu vidéo réaliste smartphone."
+    },
+    {
+      "id": "b1",
+      "cadrage": "Plan poitrine, téléphone décalé cette fois pour filmer l'autre côté (angle vers la droite). Le maître porte une casquette ou une veste différente pour marquer le personnage.",
+      "action": "Le maître hoche la tête avec un demi-sourire rassurant, insère posément un écouteur dans son oreille tout en esquissant une vague fluide horizontale avec sa main libre.",
+      "astuce": "Pour incarner le maître, baisse légèrement le rythme de ta voix et détends les épaules : le contraste d'énergie avec l'apprenti structure tout le sketch.",
+      "repli": "Plan de coupe montrant simplement la main qui glisse l'écouteur dans l'oreille en gros plan.",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "person listening to wireless earbuds crowded subway",
+        "serene commuter enjoying music inside train",
+        "putting wireless earphone in ear close up"
+      ],
+      "prompt_ia": "Plan moyen vertical 9:16, intérieur d'une rame de métro bondée aux fenêtres sombres. Une personne détendue porte un écouteur sans fil noir à l'oreille, souriant paisiblement les yeux mi-clos au milieu d'une foule floue et agitée. Éclairage néon froid zénithal, reflets de lumières urbaines sur les vitres, atmosphère cinématographique réaliste."
+    },
+    {
+      "id": "r1",
+      "cadrage": "Plan rapproché taille sur l'apprenti (sans casquette), téléphone posé à mi-hauteur.",
+      "action": "L'apprenti tire fermement sur un câble USB blanc tenu entre ses deux mains pour former une ligne parfaitement droite et rigide dans le champ, en fronçant les sourcils d'incompréhension.",
+      "astuce": "Tends le câble bien en travers de l'objectif : l'objet physique au premier plan remplace avantageusement n'importe quel effet numérique de 'ligne droite'.",
+      "repli": "Tracer simplement une ligne horizontale tranchante dans l'air avec l'index pointé.",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "pulling straight white usb cable hands close up",
+        "confused tech reviewer holding wire looking at camera",
+        "hands stretching taut cable concept"
+      ],
+      "prompt_ia": "Gros plan vertical 9:16, deux mains tendent horizontalement un câble de chargeur blanc épais et rigide en travers du cadre, devant un jeune homme sceptique dont le visage reste visible en arrière-plan flou. Éclairage contrasté de lampe de bureau créant une ombre nette sur la table en bois."
+    },
+    {
+      "id": "b2",
+      "cadrage": "Plongée zénithale (top-down) sur la table : le téléphone est posé à plat au bord d'une étagère ou incliné vers le bas tenu à deux mains.",
+      "action": "Sur la table, deux livres forment un couloir étroit. La main du maître pousse simultanément deux tasses ou petites voitures jouets dans ce couloir jusqu'à ce qu'elles se bloquent l'une contre l'autre.",
+      "astuce": "Fais claquer légèrement les deux objets au moment du blocage pour donner un impact sonore naturel qui renforce l'idée de bouchon.",
+      "repli": "Le maître écarte grand les bras face caméra en faisant une mimique d'embouteillage inextricable.",
+      "difficulte": "moyen",
+      "mots_cles_stock": [
+        "massive highway traffic jam top down drone",
+        "cars gridlock congestion aerial view night",
+        "congested bottleneck road heavy vehicles slow motion"
+      ],
+      "prompt_ia": "Vue aérienne zénithale verticale 9:16 d'une autoroute urbaine saturée à la tombée de la nuit. Des dizaines de voitures et camions sont bloqués pare-chocs contre pare-chocs sur une seule voie étroite, phares avant blancs et feux arrière rouges allumés créant une traînée lumineuse dense et immobile, ambiance brumeuse et chaotique sans aucun feu de signalisation."
+    },
+    {
+      "id": "r2",
+      "cadrage": "Plan poitrine sur l'apprenti, cadré serré pour maximiser l'impact du geste.",
+      "action": "L'apprenti lève les deux mains poings fermés des deux côtés de sa tête et les projette l'un contre l'autre au centre du cadre avec un bruit de bouche comique, avant de reculer la tête sous le choc.",
+      "astuce": "Arrête le contact des poings pile au centre de la poitrine pour ne pas masquer ton expression faciale qui vend la collision.",
+      "repli": "Faire s'entrechoquer deux tasses vides face caméra avec un bruit sec.",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "two fists smashing together collision gesture",
+        "dramatic fist bump crash slow motion",
+        "abstract signal collision data crash interference"
+      ],
+      "prompt_ia": "Plan moyen vertical 9:16 abstrait et sombre, deux sphères énergétiques translucides, l'une bleu électrique et l'autre orange incandescent, entrant en collision frontale violente au centre de l'image. Éclats de particules de lumière, ondes de choc circulaires sur fond noir mat texturé, éclairage volumétrique dramatique."
+    },
+    {
+      "id": "b3",
+      "cadrage": "Plan large dans la cuisine ou le salon, téléphone posé sur le plan de travail ou une commode.",
+      "action": "Le maître se tient au centre : il pointe rapidement du doigt son smartphone posé sur un meuble, puis sa box internet, puis désigne le four à micro-ondes en arrière-plan avec un air entendu.",
+      "astuce": "Garde chaque geste de pointage net et tenu une demi-seconde complète pour que le spectateur ait le temps d'identifier chaque appareil électroménager.",
+      "repli": "Rester assis et faire défiler les photos du micro-ondes et du routeur sur un second téléphone montré à l'écran.",
+      "difficulte": "moyen",
+      "mots_cles_stock": [
+        "modern kitchen counter with microwave and smartphone",
+        "wi-fi router blinking lights electronic devices home",
+        "pointing to domestic smart home appliances"
+      ],
+      "prompt_ia": "Plan d'ensemble vertical 9:16 dans une cuisine moderne. Au premier plan sur un comptoir en marbre sombre reposent un smartphone posé debout et une box internet noire aux voyants LED verts clignotants. Au second plan, un four à micro-ondes en inox brossé est bien visible sous un éclairage doux de bandeaux LED sous meuble."
+    },
+    {
+      "id": "r3",
+      "cadrage": "Gros plan sur la tête de l'apprenti, cadrage légèrement plongeant pour accentuer le doute.",
+      "action": "L'apprenti colle ses deux paumes contre ses écouteurs/oreilles, secoue la tête d'un air désemparé et regarde de droite à gauche comme s'il cherchait d'où provient un son confus.",
+      "astuce": "Ne plaque pas les mains trop fort sur les écouteurs pour éviter de faire tomber un intra-auriculaire en plein tournage.",
+      "repli": "Retirer un écouteur et le regarder de très près en fronçant les sourcils comme s'il était cassé.",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "person holding ears confused overwhelmed noise",
+        "overwhelmed tech consumer touching headphones gesture",
+        "close up puzzled face wearing audio earphones"
+      ],
+      "prompt_ia": "Gros plan vertical 9:16, un jeune homme portant des écouteurs intra-auriculaires noirs plaque ses deux mains sur ses oreilles avec une moue d'incompréhension totale. Fond d'appartement sombre et tamisé avec un léger halo lumineux bleu derrière la tête, style cinématique intime."
+    },
+    {
+      "id": "b4",
+      "cadrage": "Gros plan sur la table en bois : smartphone posé à plat et boîtier d'écouteurs placé juste à côté à 2 cm.",
+      "action": "La main du maître entre dans le cadre et ouvre le clapet du boîtier d'écouteurs. La petite LED du boîtier s'allume en vert pendant que l'autre main tapote délicatement le dos du smartphone.",
+      "astuce": "Approche une petite lampe d'appoint ou la lampe de poche d'un autre téléphone pour créer un joli reflet brillant sur le plastique des écouteurs.",
+      "repli": "Le maître face caméra mime une partition musicale imaginaire avec ses deux index qui montent et descendent en rythme.",
+      "difficulte": "moyen",
+      "mots_cles_stock": [
+        "pairing wireless earbuds to smartphone close up",
+        "opening earbud charging case on wooden desk",
+        "hands connecting bluetooth accessories mobile phone"
+      ],
+      "prompt_ia": "Très gros plan vertical 9:16 sur une table en bois rustique. Une main masculine ouvre le couvercle d'un boîtier d'écouteurs sans fil blanc immaculé placé à côté d'un smartphone noir aux bords arrondis. Une minuscule LED verte sur le boîtier s'illumine avec netteté, reflets d'une lampe de bureau chaude sur les surfaces laquées."
+    },
+    {
+      "id": "r4",
+      "cadrage": "Plan poitrine sur l'apprenti, cadré face caméra avec un léger angle dynamique.",
+      "action": "L'expression de l'apprenti se métamorphose : son visage s'éclaire, il hoche vigoureusement la tête de haut en bas et pointe son index vers le haut comme s'il venait d'avoir une révélation soudaine.",
+      "astuce": "Marque une micro-respiration la bouche entrouverte avant de hocher la tête : ce déclic physique rend l'épiphanie ultra-crédible à l'écran.",
+      "repli": "Un simple hochement de tête rapide accompagné d'un large sourire complice face caméra.",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "eureka moment young man realizing solution happy",
+        "nodding enthusiastically understanding concept face camera",
+        "student having breakthrough idea expressive gesture"
+      ],
+      "prompt_ia": "Plan poitrine vertical 9:16, un jeune homme expressif a une illumination soudaine, les yeux écarquillés d'enthousiasme et un sourire radieux, hochant la tête avec énergie en pointant le doigt en l'air. Lumière douce de face avec un contre-jour chaud détachant sa silhouette sur un fond de bibliothèque floue."
+    },
+    {
+      "id": "reveal",
+      "cadrage": "Plan rapproché poitrine sur le maître, téléphone légèrement en contre-plongée (posé à hauteur de poitrine) pour donner de l'autorité au propos.",
+      "action": "Le maître claque des doigts avec énergie et précision face à la caméra, puis pointe fermement l'objectif avec un regard perçant et un grand sourire confiant.",
+      "astuce": "Rapproche ta main claquant des doigts vers la caméra sans masquer ton visage : le mouvement vers l'avant donne un coup de fouet rythmique idéal pour la fin d'explication.",
+      "repli": "Faire pivoter ses deux index en alternance rapide de haut en bas pour illustrer les sauts de fréquence.",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "confident man snapping fingers pointing at viewer",
+        "finger snap decisive gesture confident presenter",
+        "charismatic mentor explaining technology enthusiastically"
+      ],
+      "prompt_ia": "Plan rapproché vertical 9:16 en légère contre-plongée, un homme d'une trentaine d'années charismatique et barbu claque des doigts avec vivacité devant le torse avant de pointer l'objectif d'un index assuré. Sourire confiant, éclairage trois points soigné avec lumière dorée sculptant le visage, fond uni gris anthracite élégant."
+    },
+    {
+      "id": "cta",
+      "cadrage": "Plan moyen face caméra, téléphone à hauteur des yeux. L'apprenti tient son téléphone déverrouillé orienté vers la caméra.",
+      "action": "L'apprenti montre brièvement l'écran de son propre téléphone affichant la liste des appareils Bluetooth connectés, puis baisse l'appareil et pointe du pouce vers le bas pour inciter à commenter.",
+      "astuce": "Baisse la luminosité de l'écran du smartphone présenté à 40 % pour éviter qu'il n'apparaisse comme un carré blanc surexposé dans l'objectif de la caméra.",
+      "repli": "Faire le geste classique de taper sur un clavier imaginaire avec les deux pouces face caméra en souriant.",
+      "difficulte": "moyen",
+      "mots_cles_stock": [
+        "showing smartphone screen settings to camera creator",
+        "content creator pointing down call to action smile",
+        "vlogger asking question holding phone vertical video"
+      ],
+      "prompt_ia": "Plan moyen vertical 9:16, un créateur de contenu jeune et souriant regarde directement l'objectif en tendant vers l'avant un smartphone dont l'écran sombre affiche une liste de réglages système sans logo textuel lisible, avant de pointer le bas de l'écran avec le pouce dans un geste amical. Ambiance de studio maison chaleureux avec guirlande lumineuse floue en fond."
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "titre": "Comment fonctionne le Bluetooth",
+  "angle": "jamais-explique",
+  "accroche_ecran": "LE BLUETOOTH SAUTE TOUT LE TEMPS",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "locuteur": "apprenti",
+      "texte": "Maître, savais-tu que ton Bluetooth saute mille fois par seconde ?",
+      "texte_ecran": "LE GRAND SAUT",
+      "visuel": "L'apprenti tient son smartphone et ses écouteurs sans fil avec un regard stupéfait face caméra.",
+      "variante": "hook_1.mp4"
+    },
+    {
+      "id": "b1",
+      "role": "retention",
+      "locuteur": "maitre",
+      "texte": "C'est parfaitement exact, et c'est l'unique raison pour laquelle ta musique ne coupe jamais dans une rame de métro bondée.",
+      "texte_ecran": "MUSIQUE SANS COUPURE",
+      "visuel": "Le maître sourit calmement en mimant un flux d'air fluide de la main.",
+      "variante": "b1_0.mp4"
+    },
+    {
+      "id": "r1",
+      "role": "relance",
+      "locuteur": "apprenti",
+      "texte": "Mais pourquoi faire des bonds pareils, au lieu d'envoyer le son en ligne droite comme un bête câble invisible ?",
+      "texte_ecran": "POURQUOI SAUTER ?",
+      "visuel": "L'apprenti trace une ligne droite tendue dans les airs avec son index.",
+      "variante": "r1_1.mp4"
+    },
+    {
+      "id": "b2",
+      "role": "retention",
+      "locuteur": "maitre",
+      "texte": "Imagine une grande autoroute où des centaines de conducteurs essaient de rouler sur la même voie unique sans aucun feu.",
+      "texte_ecran": "AUTOROUTE SANS FEU",
+      "visuel": "Le maître écarte les bras pour représenter un embouteillage immense et chaotique.",
+      "variante": "b2_0.mp4"
+    },
+    {
+      "id": "r2",
+      "role": "relance",
+      "locuteur": "apprenti",
+      "texte": "Si tout le monde roule au même endroit, les ondes de nos téléphones se percutent et le son s'écrase complètement ?",
+      "texte_ecran": "COLLISION D'ONDES",
+      "visuel": "L'apprenti entrechoque ses deux poings pour imiter un violent carambolage.",
+      "variante": "r2_1.mp4"
+    },
+    {
+      "id": "b3",
+      "role": "retention",
+      "locuteur": "maitre",
+      "texte": "C'est ça, car les téléphones, les connexions internet sans fil et même les fours à micro-ondes occupent tous la même fréquence invisible.",
+      "texte_ecran": "TOUS ENSEMBLE",
+      "visuel": "Le maître désigne tour à tour plusieurs objets du quotidien disposés autour de lui.",
+      "variante": "b3_0.mp4"
+    },
+    {
+      "id": "r3",
+      "role": "relance",
+      "locuteur": "apprenti",
+      "texte": "Alors comment mon casque réussit à capter la bonne chanson au milieu de tout ce vacarme sans se mélanger ?",
+      "texte_ecran": "LE BON SIGNAL",
+      "visuel": "L'apprenti plaque les mains sur ses oreilles avec une expression confuse.",
+      "variante": "r3_1.mp4"
+    },
+    {
+      "id": "b4",
+      "role": "retention",
+      "locuteur": "maitre",
+      "texte": "Dès la connexion, ton téléphone et ton casque se mettent d'accord sur une partition secrète contenant des dizaines de canaux différents.",
+      "texte_ecran": "ACCORD SECRET",
+      "visuel": "Le maître mime deux danseurs qui se coordonnent au millimètre.",
+      "variante": "b4_0.mp4"
+    },
+    {
+      "id": "r4",
+      "role": "relance",
+      "locuteur": "apprenti",
+      "texte": "Une partition partagée ? C'est grâce à ça qu'ils changent de fréquence sans jamais se perdre ?",
+      "texte_ecran": "EN PARFAITE SYNCHRO",
+      "visuel": "L'apprenti acquiesce vivement, les yeux grands ouverts en comprenant l'astuce.",
+      "variante": "r4_0.mp4"
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "locuteur": "maitre",
+      "texte": "Exactement : ils sautent de canal ensemble seize cents fois par seconde, esquivant les bouchons et les bruits avant qu'ils n'arrivent.",
+      "texte_ecran": "ESQUIVE PARFAITE",
+      "visuel": "Le maître claque des doigts avec vivacité en pointant le spectateur avec assurance.",
+      "variante": "reveal_0.mp4"
+    },
+    {
+      "id": "cta",
+      "role": "cta",
+      "locuteur": "apprenti",
+      "texte": "Combien d'appareils as-tu connectés en Bluetooth sur ton téléphone en ce moment ? On décortique la tech du quotidien chaque semaine.",
+      "texte_ecran": "ET TOI ?",
+      "visuel": "L'apprenti regarde directement la caméra avec un sourire complice en tendant le bras.",
+      "variante": "cta_3.mp4"
+    }
+  ],
+  "legende": "Tes écouteurs sans fil sautent 1600 fois par seconde sans que tu t'en rendes compte. Voici comment le Bluetooth évite les bouchons d'ondes.",
+  "hashtags": [
+    "#bluetooth",
+    "#technologie",
+    "#astucetech",
+    "#vulgarisation"
+  ],
+  "seo": {
+    "titre_publication": "Comment fonctionne le Bluetooth en vrai ?",
+    "mot_cle_principal": "comment fonctionne le bluetooth",
+    "requetes": [
+      "comment fonctionne le bluetooth",
+      "pourquoi le bluetooth ne coupe pas",
+      "c'est quoi le bluetooth explication simple",
+      "fonctionnement bluetooth ecouteurs sans fil"
+    ],
+    "description": "Découvre comment fonctionne le Bluetooth entre ton téléphone et tes écouteurs sans fil pour éviter les interférences. Même au milieu de centaines d'ondes invisibles, tes appareils changent de fréquence en permanence pour garder un son parfait. Une explication simple des objets connectés du quotidien.",
+    "texte_couverture": "LE SECRET DU BLUETOOTH"
+  },
+  "a_verifier": [
+    "La technologie Bluetooth standard utilise le saut de fréquence adaptatif (FHSS) à une cadence nominale de 1600 sauts par seconde sur 79 canaux radio distincts dans la bande 2,4 GHz."
+  ],
+  "duree_cible_s": 60,
+  "format": "tech-duo",
+  "slug": "comment-fonctionne-le-bluetooth",
+  "sujet": "How does Bluetooth actually work?",
+  "cree_le": "2026-09-25",
+  "studios": {
+    "vibes": "https://vibes.ai/projects/607252bb-aaa4-48c8-8d54-c42e77a1cd1a"
+  }
+}

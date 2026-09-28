@@ -1,0 +1,101 @@
+{
+  "titre": "1, 2, 3 dans le jardin de Renard",
+  "titre_en": "1, 2, 3 in Fox's Garden",
+  "angle": "anecdote",
+  "accroche_ecran": "1, 2, 3 JARDIN DE RENARD",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "locuteur": "mascotte",
+      "texte": "Un, deux, trois, dans le jardin, le jardin de Renard malin !",
+      "texte_ecran": "1, 2, 3 JARDIN",
+      "texte_en": "One, two, three, in the garden, in clever Fox's garden!",
+      "visuel": "La mascotte renard sourit et ouvre une petite barrière de jardin en bois, plan large et coloré.",
+      "variante": "hook_1.mp4"
+    },
+    {
+      "id": "b1",
+      "role": "retention",
+      "locuteur": "mascotte",
+      "texte": "Un lapin sous un chou rond, deux escargots sur le gazon, trois carottes dans le panier, Renard content vient jouer.",
+      "texte_ecran": "TROIS CAROTTES",
+      "texte_en": "One rabbit under a round cabbage, two snails upon the lawn, three carrots in the basket, happy Fox comes out to play.",
+      "visuel": "Gros plans successifs : un lapin sous un chou, deux escargots, trois carottes dans un panier tenu par le renard.",
+      "variante": "b1_1.mp4"
+    },
+    {
+      "id": "r1",
+      "role": "retention",
+      "locuteur": "enfant",
+      "texte": "Un, deux, trois, tape des mains, dans le jardin de Renard, viens !",
+      "texte_ecran": "TAPE DES MAINS",
+      "texte_en": "One, two, three, clap your hands, come into Fox's garden land!",
+      "visuel": "L'enfant tape des mains face caméra, le renard tape des mains aussi à ses côtés.",
+      "variante": "r1_2.mp4"
+    },
+    {
+      "id": "b2",
+      "role": "retention",
+      "locuteur": "mascotte",
+      "texte": "Le renard arrose les fleurs, il chante et siffle des heures, la pluie tombe doucement, le jardin pousse gentiment.",
+      "texte_ecran": "LE JARDIN POUSSE",
+      "texte_en": "Fox waters all the flowers, whistling through the sunny hours, soft rain falls down gently, and the garden grows happily.",
+      "visuel": "Le renard arrose des fleurs avec un petit arrosoir, puis une pluie légère fait pousser les plantes en accéléré.",
+      "variante": "b2_3.mp4"
+    },
+    {
+      "id": "r2",
+      "role": "retention",
+      "locuteur": "enfant",
+      "texte": "Un, deux, trois, tape des mains, dans le jardin de Renard, viens !",
+      "texte_ecran": "TAPE DES MAINS",
+      "texte_en": "One, two, three, clap your hands, come into Fox's garden land!",
+      "visuel": "Même plan que le premier refrain : l'enfant et le renard tapent des mains ensemble, plus d'énergie.",
+      "variante": "r2_0.mp4"
+    },
+    {
+      "id": "cta",
+      "role": "cta",
+      "locuteur": "mascotte",
+      "texte": "Chante le refrain, c'est parti, écris-le vite ici !",
+      "texte_ecran": "CHANTE EN COMMENTAIRE",
+      "texte_en": "Sing the chorus, here we go, write it in comments below!",
+      "visuel": "Le renard pointe vers la zone de commentaires, cœur animé et sous-titres français/anglais en bas de l'écran.",
+      "variante": "cta_5.mp4"
+    }
+  ],
+  "_note_structure": "les rôles et leur nombre suivent la structure imposée plus haut",
+  "legende": "Une petite chanson pour compter jusqu'à 3 avec Renard et son jardin plein de surprises 🦊🥕 Vidéo créée avec l'aide de l'IA.",
+  "hashtags": [
+    "#LearnFrench",
+    "#ComptineFrançaise",
+    "#ChansonEnfant",
+    "#FrenchForKids",
+    "#apprendrelefrancais"
+  ],
+  "seo": {
+    "titre_publication": "🎶 1, 2, 3 dans le jardin de Renard | 1, 2, 3 in Fox's Garden | French for Kids and Adults",
+    "mot_cle_principal": "chanson pour compter en français pour enfants",
+    "requetes": [
+      "chanson pour apprendre à compter en français",
+      "comptine 1 2 3 en français pour enfants",
+      "chanson française facile pour débutants",
+      "apprendre les chiffres en français chanson",
+      "comptine renard jardin français"
+    ],
+    "description": "Une petite chanson pour compter jusqu'à 3 avec Renard et son jardin plein de surprises 🦊🥕\n\nChante le refrain, c'est parti, écris-le vite ici !\nEnregistre la vidéo pour la remontrer, et partage-la à un parent qui apprend le français.\nVidéo créée avec l'aide de l'IA.",
+    "texte_couverture": "1, 2, 3 AVEC RENARD"
+  },
+  "a_verifier": [
+    "Vérifier que la présentation des renards comme jardiniers reste cohérente avec leur régime alimentaire réel (omnivore, mangeant parfois racines et légumes), même si la scène est une fiction pour enfants."
+  ],
+  "duree_cible_s": 50,
+  "format": "kids-chanson",
+  "slug": "1-2-3-dans-le-jardin-de-renard",
+  "sujet": "1, 2, 3 dans le jardin de Renard\" | \"1, 2, 3 in Fox's Garden",
+  "cree_le": "2026-09-26",
+  "studios": {
+    "vibes": "https://vibes.ai/projects/43b0d2f6-a203-41ea-9901-fafc6e4870dd"
+  }
+}

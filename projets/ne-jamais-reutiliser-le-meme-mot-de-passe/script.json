@@ -1,0 +1,148 @@
+{
+  "titre": "Ne jamais réutiliser le même mot de passe",
+  "angle": "pourquoi",
+  "accroche_ecran": "UN SEUL MOT DE PASSE ?",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "locuteur": "apprenti",
+      "texte": "Maître, savais-tu qu'un mot de passe unique ouvre toutes nos portes ?",
+      "texte_ecran": "DANGER IMMÉDIAT SUR TES COMPTES",
+      "visuel": "L'apprenti montre l'écran d'un smartphone illuminé d'une alerte de sécurité rouge.",
+      "texte_en": "",
+      "variante": "hook_0.mp4"
+    },
+    {
+      "id": "b1",
+      "role": "retention",
+      "locuteur": "maitre",
+      "texte": "C'est la pire habitude. Tu donnes la même clé en cuivre à ta maison, ta voiture et ta boîte aux lettres.",
+      "texte_ecran": "UNE SEULE CLÉ PARTOUT",
+      "visuel": "Le maître présente une unique clé en métal posée au creux de sa paume.",
+      "texte_en": "",
+      "variante": "b1_2.mp4"
+    },
+    {
+      "id": "r1",
+      "role": "relance",
+      "locuteur": "apprenti",
+      "texte": "Mais aucun voleur n'ira forcer la serrure de ma boîte aux lettres sans valeur !",
+      "texte_ecran": "AUCUN INTÉRÊT POUR EUX",
+      "visuel": "L'apprenti hausse les épaules avec un sourire sceptique.",
+      "texte_en": "",
+      "variante": "r1_2.mp4"
+    },
+    {
+      "id": "b2",
+      "role": "retention",
+      "locuteur": "maitre",
+      "texte": "Détrompe-toi. Les pirates n'attaquent jamais ta banque en premier, ils ciblent un petit forum de cuisine mal protégé.",
+      "texte_ecran": "LA PORTE LA PLUS FAIBLE",
+      "visuel": "Gros plan sur un cadenas rouillé qui cède sous une simple pesée.",
+      "texte_en": "",
+      "variante": "b2_0.mp4"
+    },
+    {
+      "id": "r2",
+      "role": "relance",
+      "locuteur": "apprenti",
+      "texte": "Ils volent mon code sur ce forum pour tenter de cambrioler ma banque ensuite ?",
+      "texte_ecran": "ATTAQUE EN CASCADE",
+      "visuel": "L'apprenti regarde son écran, soudain inquiet, les yeux écarquillés.",
+      "texte_en": "",
+      "variante": "r2_1.mp4"
+    },
+    {
+      "id": "b3",
+      "role": "retention",
+      "locuteur": "maitre",
+      "texte": "Exactement. Un logiciel teste ton identifiant et cette clé volée sur dix mille sites connus en quelques secondes.",
+      "texte_ecran": "ROBOTS PIRATES EN ACTION",
+      "visuel": "Animation rythmée de plusieurs portes virtuelles qui se déverrouillent l'une après l'autre.",
+      "texte_en": "",
+      "variante": "b3_1.mp4"
+    },
+    {
+      "id": "r3",
+      "role": "relance",
+      "locuteur": "apprenti",
+      "texte": "Mais notre cerveau ne peut pas mémoriser cinquante codes compliqués de seize caractères différents !",
+      "texte_ecran": "MÉMOIRE HUMAINE IMPOSSIBLE",
+      "visuel": "L'apprenti prend sa tête entre ses mains, dépassé par un nuage de symboles.",
+      "texte_en": "",
+      "variante": "r3_0.mp4"
+    },
+    {
+      "id": "b4",
+      "role": "retention",
+      "locuteur": "maitre",
+      "texte": "Tu n'as pas besoin de retenir tous ces codes secrets, tu as seulement besoin d'un coffre numérique fiable.",
+      "texte_ecran": "LE COFFRE NUMÉRIQUE",
+      "visuel": "Le maître esquisse de ses mains le contour d'un coffre blindé miniature.",
+      "texte_en": "",
+      "variante": "b4_3.mp4"
+    },
+    {
+      "id": "r4",
+      "role": "relance",
+      "locuteur": "apprenti",
+      "texte": "Comment ce coffre peut-il me protéger sur Internet sans que je retienne chaque code ?",
+      "texte_ecran": "COMMENT ÇA MARCHE",
+      "visuel": "L'apprenti s'approche, attentif et curieux de découvrir la méthode.",
+      "texte_en": "",
+      "variante": "r4_1.mp4"
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "locuteur": "maitre",
+      "texte": "Un gestionnaire génère et saisit des mots de passe uniques partout, et toi, tu ne retiens qu'une seule phrase secrète.",
+      "texte_ecran": "UN GESTIONNAIRE FAIT TOUT",
+      "visuel": "Le coffre blindé s'ouvre pour distribuer des clés différentes à chaque serrure.",
+      "texte_en": "",
+      "variante": "reveal_0.mp4"
+    },
+    {
+      "id": "cta",
+      "role": "cta",
+      "locuteur": "apprenti",
+      "texte": "Tu utilises le même mot de passe sur combien de sites différents ? On décortique chaque semaine les pièges de ton téléphone pour sécuriser ton quotidien.",
+      "texte_ecran": "COMBIEN DE SITES CONCERNÉS",
+      "visuel": "L'apprenti pointe la zone des commentaires avec un regard complice.",
+      "texte_en": "",
+      "variante": "cta_0.mp4"
+    }
+  ],
+  "_note_structure": "les rôles et leur nombre suivent la structure imposée plus haut",
+  "legende": "Une fuite sur un site oublié suffit pour compromettre tous tes comptes en cascade. Voici la règle d'or pour te protéger définitivement.",
+  "hashtags": [
+    "#cybersecurite",
+    "#motdepasse",
+    "#astucetech"
+  ],
+  "seo": {
+    "titre_publication": "Pourquoi garder le même mot de passe partout est dangereux",
+    "mot_cle_principal": "même mot de passe partout",
+    "requetes": [
+      "est-ce grave d'avoir le même mot de passe partout",
+      "pourquoi ne pas utiliser le même mot de passe",
+      "comment retenir tous ses mots de passe",
+      "comment sécuriser ses comptes sans tout oublier"
+    ],
+    "description": "Avoir le même mot de passe partout met en péril tous vos comptes dès qu'un petit site fuit. Découvrez comment fonctionne l'attaque par rebond et la solution simple pour ne plus rien mémoriser. Protégez votre vie numérique en deux minutes.",
+    "texte_couverture": "MÊME MOT DE PASSE PARTOUT"
+  },
+  "a_verifier": [
+    "L'attaque par bourrage d'identifiants (credential stuffing) teste automatiquement des listes d'identifiants fuités sur une multitude d'autres plateformes.",
+    "Un gestionnaire de mots de passe chiffre la base de données localement à l'aide d'un mot de passe maître que l'utilisateur est le seul à détenir."
+  ],
+  "duree_cible_s": 60,
+  "format": "tech-duo",
+  "slug": "ne-jamais-reutiliser-le-meme-mot-de-passe",
+  "sujet": "Don't use the same password everywhere",
+  "cree_le": "2026-09-26",
+  "studios": {
+    "vibes": "https://vibes.ai/projects/d1ffcf63-ecf6-4d71-9d80-4723ac2795e4"
+  }
+}

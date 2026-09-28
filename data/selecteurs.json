@@ -1,0 +1,53 @@
+{
+  "_lisezmoi": "Sélecteurs CSS et réglages de chaque site de génération. Chaque site a son profil Chrome et son port de débogage : on peut donc garder les deux navigateurs ouverts en même temps et alterner. `python tok.py generer <slug> --inspecter --site <nom>` liste les champs d'une page pour corriger un sélecteur.",
+  "flow": {
+    "nom": "Google Flow",
+    "url": "https://flow.google.com/",
+    "invite": "div.ProseMirror",
+    "envoyer": "button[aria-label='Lancer la génération']",
+    "video_prete": "video",
+    "source_video": "video",
+    "delai_generation": 900,
+    "profil": "chrome-flow",
+    "port": 9223,
+    "marqueur_generation": "Génération",
+    "marqueurs_attente": [
+      "Arrêter"
+    ],
+    "boutons_validation": [
+      "Approuver",
+      "Refuser"
+    ],
+    "recolte": "images",
+    "extension": ".jpg",
+    "nouveau_projet": "New project",
+    "motif_projet": "/project/"
+  },
+  "vibes": {
+    "nom": "Vibes (Meta)",
+    "url": "https://vibes.ai/",
+    "invite": "div[aria-multiline='true']",
+    "envoyer": "button[aria-label='Générer']",
+    "video_prete": "video",
+    "source_video": "video",
+    "delai_generation": 900,
+    "profil": "chrome",
+    "port": 9222,
+    "marqueur_generation": "Génération en cours",
+    "marqueurs_attente": [
+      "Génération en cours"
+    ],
+    "recolte": "video",
+    "extension": ".mp4",
+    "nouveau_projet": "Créer",
+    "motif_projet": "/projects/",
+    "detection": "cartes",
+    "carte": "section > div[style]:last-child div.group",
+    "bouton_envoi": "[data-analytics-id='send_message']",
+    "blocage": {
+      "messages_page": ["too many requests", "trop de requêtes", "rate limit", "rate_limit_exceeded", "429"],
+      "elements_erreur": "div.pos_absolute svg:has(path[d^='M18.88 11.882'])",
+      "attente_secondes": 240
+    }
+  }
+}

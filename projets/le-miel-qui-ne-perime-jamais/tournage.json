@@ -1,0 +1,125 @@
+{
+  "materiel": [
+    "aucun matériel de tournage requis (production en image de synthèse)"
+  ],
+  "reglages": [
+    "non applicable — plans générés par IA",
+    "non applicable",
+    "non applicable"
+  ],
+  "plan_cle": "reveal — c'est le plan qui doit vendre visuellement l'idée centrale (pot scellé, aucune vie possible dedans), donc sa lisibilité prime sur tous les autres",
+  "plans": [
+    {
+      "id": "hook",
+      "cadrage": "plan rapproché en légère plongée sur un plateau de pierre, pot de miel doré à gauche et jarre égyptienne en terre cuite à droite",
+      "action": "la caméra glisse lentement de la jarre vers le pot de miel, comme pour comparer les deux objets dans la même lumière",
+      "astuce": "garder les deux objets à la même hauteur dans le cadre pour que la comparaison soit immédiate",
+      "repli": "plan fixe unique centré sur le pot de miel seul, jarre floue en arrière-plan",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "ancient egyptian jar",
+        "honey jar golden",
+        "archaeology tomb artifact"
+      ],
+      "prompt_ia": "Aucun personnage. Gros plan en légère plongée sur une table de pierre dans une chambre funéraire égyptienne : à droite un pot de miel en verre rempli de miel doré épais, à gauche une jarre en terre cuite ancienne scellée à la cire, fissurée par endroits. Lumière chaude et tamisée de torche, ombres profondes sur les murs de pierre gravés. Caméra fixe qui effectue un lent travelling latéral de la jarre vers le pot de miel. Profondeur de champ marquée, arrière-plan flou. Aucun texte, aucun symbole écrit visible."
+    },
+    {
+      "id": "b1",
+      "cadrage": "zoom lent avant sur un pot en terre cuite posé au sol d'une chambre funéraire, éclairage rasant",
+      "action": "la caméra avance doucement vers le pot scellé, révélant le cachet de cire intact sur son ouverture",
+      "astuce": "faire durer le mouvement de zoom sur toute la longueur du plan pour créer une tension de découverte",
+      "repli": "plan fixe serré sur le cachet de cire, sans mouvement de caméra",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "sealed clay pot",
+        "archaeological excavation",
+        "ancient wax seal"
+      ],
+      "prompt_ia": "Aucun personnage. Plan rapproché d'un pot en terre cuite ancien posé sur le sol sablonneux d'une chambre funéraire égyptienne, son ouverture scellée par un bouchon de cire craquelée et de la poussière accumulée sur les parois. Lumière rasante et dorée venant d'une torche hors champ, faisceau de poussière en suspension dans l'air. Caméra qui effectue un lent zoom avant vers le cachet de cire. Fond flou de mur de pierre gravé. Aucun texte, aucune inscription lisible."
+    },
+    {
+      "id": "r1",
+      "cadrage": "cadre divisé horizontalement : moitié haute une tranche de pain sur une planche de cuisine, moitié basse un pot de miel ouvert",
+      "action": "dans la moitié haute des taches de moisissure verte apparaissent progressivement sur le pain, tandis que dans la moitié basse le miel reste parfaitement lisse et immobile",
+      "astuce": "garder un fond neutre identique des deux côtés pour que le contraste vienne uniquement des deux matières",
+      "repli": "deux plans successifs au lieu d'un split screen : pain moisi puis pot de miel intact",
+      "difficulte": "moyen",
+      "mots_cles_stock": [
+        "moldy bread close up",
+        "honey jar texture",
+        "food comparison split screen"
+      ],
+      "prompt_ia": "Aucun personnage. Image divisée en deux moitiés horizontales sur fond de planche en bois clair : en haut une tranche de pain couverte de taches de moisissure verte et duveteuse, en bas un pot de verre ouvert rempli de miel doré lisse et brillant. Lumière de cuisine douce et uniforme venant du dessus. Caméra fixe, cadrage vertical strict, légère profondeur de champ sur les bords. Aucun texte, aucune ligne de séparation graphique visible autre que la limite naturelle entre les deux surfaces."
+    },
+    {
+      "id": "b2",
+      "cadrage": "gros plan sur une éponge de cuisine posée sur une table en bois, quelques gouttes d'eau suspendues au-dessus",
+      "action": "des gouttes d'eau tombent lentement vers l'éponge sèche et rebondissent ou glissent sur sa surface sans être absorbées",
+      "astuce": "montrer clairement que l'éponge garde sa texture sèche et craquelée pendant tout le plan",
+      "repli": "plan fixe sur l'éponge sèche seule, sans les gouttes en mouvement",
+      "difficulte": "moyen",
+      "mots_cles_stock": [
+        "dry sponge macro",
+        "water droplet falling",
+        "kitchen sponge texture"
+      ],
+      "prompt_ia": "Aucun personnage. Gros plan macro sur une éponge de cuisine jaune et sèche, texture craquelée et rugueuse, posée sur une table en bois clair. Des gouttes d'eau transparentes tombent depuis le haut du cadre et perlent à la surface de l'éponge sans y pénétrer. Lumière naturelle douce venant d'une fenêtre latérale. Caméra fixe légèrement en plongée, faible profondeur de champ centrée sur l'éponge. Aucun texte, aucune flèche ni symbole graphique."
+    },
+    {
+      "id": "b3",
+      "cadrage": "très gros plan sur un filet de miel qui coule d'une cuillère en bois au-dessus d'un pot ouvert",
+      "action": "le miel s'écoule lentement en un ruban épais et continu, formant une spirale visqueuse au fond du pot",
+      "astuce": "ralentir mentalement le rythme du plan pour bien montrer l'épaisseur et la lenteur de la texture",
+      "repli": "plan fixe sur le pot de miel avec juste un reflet de lumière sur la surface, sans écoulement",
+      "difficulte": "moyen",
+      "mots_cles_stock": [
+        "honey dripping slow motion",
+        "honey texture macro",
+        "wooden honey dipper"
+      ],
+      "prompt_ia": "Aucun personnage. Très gros plan macro sur un filet de miel doré et épais qui coule lentement d'une cuillère à miel en bois vers un pot en verre rempli de miel, formant une spirale visqueuse à l'impact. Lumière chaude et dorée venant de côté, faisant briller la texture translucide du miel. Caméra fixe, très faible profondeur de champ, arrière-plan flou beige clair. Aucun texte, aucun élément graphique surimposé."
+    },
+    {
+      "id": "b4",
+      "cadrage": "gros plan stylisé sur une bactérie ronde et texturée posée sur une surface dorée et visqueuse de miel",
+      "action": "la bactérie se ratatine et se rétracte progressivement au contact de la surface, comme aspirée et desséchée",
+      "astuce": "faire rester la bactérie au centre du cadre pendant toute la transformation pour que l'action soit lisible",
+      "repli": "gros plan simple sur la surface du miel qui frémit légèrement, sans bactérie visible",
+      "difficulte": "difficile",
+      "mots_cles_stock": [
+        "microorganism animation macro",
+        "cell shriveling",
+        "honey surface macro"
+      ],
+      "prompt_ia": "Aucun personnage. Gros plan stylisé en rendu 3D d'une bactérie ronde et translucide de couleur bleu turquoise, posée sur une surface épaisse et dorée de miel visqueux. Au fil du plan, la bactérie se ratatine, se ride et se rétracte progressivement, comme vidée de son eau et desséchée sur place. Lumière douce et chaude venant du dessus, reflets brillants sur le miel. Caméra fixe, cadrage macro centré, fond flou doré. Aucun texte, aucune légende."
+    },
+    {
+      "id": "reveal",
+      "cadrage": "plan large centré sur un pot de miel fermé posé seul sur une table en bois, lumière dorée enveloppante",
+      "action": "le pot reste parfaitement immobile pendant que la lumière dorée pulse doucement autour de lui, comme un halo de protection",
+      "astuce": "laisser le pot totalement immobile et centré : c'est l'image de conclusion, elle doit respirer sans mouvement de caméra brusque",
+      "repli": "plan fixe simple sur le pot de miel fermé, sans effet de halo lumineux",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "sealed honey jar glowing",
+        "honey jar golden light",
+        "closed jar still life"
+      ],
+      "prompt_ia": "Aucun personnage. Plan large et centré sur un pot de miel en verre fermé par un couvercle métallique, rempli de miel doré épais, posé seul sur une table en bois clair. Une lumière dorée douce et chaude enveloppe le pot d'un halo lumineux subtil et pulsant lentement. Fond neutre flou dans des tons beige et vert doux. Caméra parfaitement fixe, cadrage symétrique, profondeur de champ marquée. Aucun texte, aucun symbole, aucune inscription."
+    },
+    {
+      "id": "cta",
+      "cadrage": "plan à mi-hauteur sur l'apprenti debout devant un placard de cuisine ouvert, un pot de miel à la main",
+      "action": "l'apprenti sort le pot de miel du placard, l'examine de près puis sourit en le regardant, complice avec la caméra",
+      "astuce": "garder le placard partiellement dans le cadre pour ancrer la scène dans un décor domestique reconnaissable",
+      "repli": "plan fixe sur l'apprenti tenant simplement le pot de miel devant lui, sans mouvement d'ouverture de placard",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "person holding honey jar",
+        "kitchen cupboard pantry",
+        "smiling looking at jar"
+      ],
+      "prompt_ia": "L'apprenti est présent, seul. Plan à mi-hauteur dans une cuisine chaleureuse : l'apprenti se tient devant un placard en bois ouvert rempli de bocaux, tenant à la main un pot de miel en verre. Il tourne légèrement le pot entre ses doigts, l'examine, puis lève les yeux vers la caméra avec un sourire complice. Lumière naturelle douce venant d'une fenêtre proche, ambiance chaleureuse de cuisine familiale. Caméra fixe à hauteur de poitrine, légère profondeur de champ sur le placard en arrière-plan. Aucun texte, aucune étiquette lisible sur les bocaux."
+    }
+  ]
+}

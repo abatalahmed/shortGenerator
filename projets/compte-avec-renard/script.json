@@ -1,0 +1,101 @@
+{
+  "titre": "Compte avec Renard",
+  "titre_en": "Count with Fox",
+  "angle": "jamais-explique",
+  "accroche_ecran": "COMPTE AVEC RENARD",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "locuteur": "mascotte",
+      "texte": "Coucou les amis, bonjour !",
+      "texte_ecran": "BONJOUR",
+      "texte_en": "Hi friends, hello there! (title: Count with Fox, said next line)",
+      "visuel": "Renard apparaît en gros plan, agite la patte face caméra",
+      "variante": "hook_1.mp4"
+    },
+    {
+      "id": "b1",
+      "role": "retention",
+      "locuteur": "mascotte",
+      "texte": "Un renard sous le grand sapin, deux oreilles, un p'tit malin, trois petits sauts dans les feuilles, il compte fort, il nous accueille.",
+      "texte_ecran": "UN, DEUX, TROIS",
+      "texte_en": "One fox under the fir tree, two ears, a clever little guy, three small jumps in the leaves, he counts loud and says hi.",
+      "visuel": "Renard lève une patte à chaque chiffre, sautille sur des feuilles animées",
+      "variante": "b1_6.mp4"
+    },
+    {
+      "id": "r1",
+      "role": "relance",
+      "locuteur": "enfant",
+      "texte": "Compte avec Renard, tape des mains, on tourne en rond, on rit tout le temps !",
+      "texte_ecran": "TAPE DES MAINS",
+      "texte_en": "Count with Fox, clap your hands, we spin around, laughing all day!",
+      "visuel": "Un enfant tape des mains et tourne sur lui-même, Renard fait pareil à côté",
+      "variante": "r1_2.mp4"
+    },
+    {
+      "id": "b2",
+      "role": "retention",
+      "locuteur": "mascotte",
+      "texte": "Quatre pommes dans son panier, cinq copains sont arrivés, un, deux, trois, quatre et cinq déjà, bravo à toi, tu comptes déjà !",
+      "texte_ecran": "QUATRE, CINQ",
+      "texte_en": "Four apples in his little cart, five friends have joined the fun, one two three four and five already, well done, you're counting too!",
+      "visuel": "Renard remplit un panier de pommes, des amis animaux arrivent un à un",
+      "variante": "b2_0.mp4"
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "locuteur": "enfant",
+      "texte": "Compte avec Renard, tape des mains, on tourne en rond, on rit tout le temps !",
+      "texte_ecran": "TAPE DES MAINS",
+      "texte_en": "Count with Fox, clap your hands, we spin around, laughing all day!",
+      "visuel": "Même geste répété, plus d'enfants rejoignent la danse à l'écran",
+      "variante": "reveal_3.mp4"
+    },
+    {
+      "id": "cta",
+      "role": "cta",
+      "locuteur": "mascotte",
+      "texte": "Chante le refrain avec moi, dis-le en commentaire, pour moi !",
+      "texte_ecran": "À TOI DE CHANTER",
+      "texte_en": "Sing the chorus along with me, write it in the comments for me!",
+      "visuel": "Renard pointe la caméra puis la zone commentaires avec un grand sourire",
+      "variante": "cta_2.mp4"
+    }
+  ],
+  "_note_structure": "les rôles et leur nombre suivent la structure imposée plus haut",
+  "legende": "Renard t'apprend à compter de 1 à 5 en chantant ! Tape des mains et compte avec nous 🦊🔢 Vidéo créée avec l'aide de l'IA.",
+  "hashtags": [
+    "#LearnFrench",
+    "#ComptineFrançaise",
+    "#ChansonEnfant",
+    "#FrenchForKids",
+    "#apprendrelefrancais"
+  ],
+  "seo": {
+    "titre_publication": "🎶 Compte avec Renard | Count with Fox | French for Kids and Adults",
+    "mot_cle_principal": "chanson pour apprendre à compter en français",
+    "requetes": [
+      "chanson pour compter en français enfants",
+      "apprendre les chiffres en français",
+      "comptine pour compter 1 à 5",
+      "chanson française pour apprendre à compter",
+      "compter en français pour débutants"
+    ],
+    "description": "Renard t'apprend à compter de 1 à 5 en chantant ! Tape des mains et compte avec nous 🦊🔢\n\nChante le refrain avec moi, dis-le en commentaire, pour moi !\nEnregistre la vidéo pour la remontrer, et partage-la à un parent qui apprend le français.\nVidéo créée avec l'aide de l'IA.",
+    "texte_couverture": "COMPTE AVEC RENARD"
+  },
+  "a_verifier": [
+    "Vérifier qu'aucune mélodie ou parole existante n'a été reprise, même modifiée."
+  ],
+  "duree_cible_s": 50,
+  "format": "kids-chanson",
+  "slug": "compte-avec-renard",
+  "sujet": "Coucou les amis ! Viens compter avec Renard !",
+  "cree_le": "2026-09-26",
+  "studios": {
+    "vibes": "https://vibes.ai/projects/2845ce7f-7ebb-44ea-a3c7-55b25178d5b1"
+  }
+}

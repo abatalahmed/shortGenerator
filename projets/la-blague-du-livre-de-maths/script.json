@@ -1,0 +1,80 @@
+{
+  "titre": "La blague du livre de maths",
+  "titre_en": "The math book joke",
+  "angle": "pourquoi",
+  "accroche_ecran": "DEVINETTE DU JOUR !",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "locuteur": "enfant",
+      "texte": "Dis, pourquoi est-ce que le livre de mathématiques est toujours aussi triste ?",
+      "texte_ecran": "LE LIVRE TRISTE ?",
+      "texte_en": "Hey, why is the math book always so sad?",
+      "visuel": "L'enfant tient un gros manuel de maths ouvert et interroge la mascotte d'un air curieux.",
+      "variante": "hook_0.mp4"
+    },
+    {
+      "id": "b1",
+      "role": "retention",
+      "locuteur": "mascotte",
+      "texte": "Je ne sais pas du tout... Il a perdu ses pages ou il déteste le calcul ?",
+      "texte_ecran": "AUCUNE IDÉE !",
+      "texte_en": "I really don't know... Did it lose its pages or hate calculating?",
+      "visuel": "La mascotte se gratte la tête avec une loupe, l'air perplexe et pensive.",
+      "variante": "b1_0.mp4"
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "locuteur": "enfant",
+      "texte": "Mais non, c'est tout simplement parce qu'il a beaucoup trop de problèmes !",
+      "texte_ecran": "TROP DE PROBLÈMES",
+      "texte_en": "Because it has way too many problems! (\"problème\" = math exercise & trouble)",
+      "visuel": "L'enfant montre une page d'exercices en éclatant de rire devant la mascotte.",
+      "variante": "reveal_3.mp4"
+    },
+    {
+      "id": "cta",
+      "role": "cta",
+      "locuteur": "mascotte",
+      "texte": "Elle est terrible ! Tu connais une blague encore plus drôle ? Écris-la vite en commentaire !",
+      "texte_ecran": "À TON TOUR",
+      "texte_en": "That's terrible! Do you know an even funnier joke? Drop it in the comments!",
+      "visuel": "La mascotte rigole en se tenant le ventre, puis pointe du doigt l'espace commentaire.",
+      "variante": "cta_0.mp4"
+    }
+  ],
+  "_note_structure": "les rôles et leur nombre suivent la structure imposée plus haut",
+  "legende": "Une petite devinette pour apprendre le français en s'amusant ! Partage ta meilleure blague dans les commentaires. Vidéo créée avec l'aide de l'IA.",
+  "hashtags": [
+    "#LearnFrench",
+    "#BlagueEnfant",
+    "#FrenchHumor",
+    "#kidsoftiktok",
+    "#blaguefrancaise"
+  ],
+  "seo": {
+    "titre_publication": "😄 La blague du livre de maths | The math book joke | French for Kids and Adults",
+    "mot_cle_principal": "blague courte en français",
+    "requetes": [
+      "blague courte en français pour enfant",
+      "devinette simple en français",
+      "blague facile apprendre le français",
+      "blague pourquoi le livre de maths est triste"
+    ],
+    "description": "Une petite devinette pour apprendre le français en s'amusant ! Partage ta meilleure blague dans les commentaires.\n\nElle est terrible ! Tu connais une blague encore plus drôle ? Écris-la vite en commentaire !\nEnregistre la vidéo pour la remontrer, et partage-la à un parent qui apprend le français.\nVidéo créée avec l'aide de l'IA.",
+    "texte_couverture": "DEVINETTE FACILE EN FRANÇAIS"
+  },
+  "a_verifier": [
+    "Le terme français « problème » s'utilise à la fois pour un énoncé mathématique à résoudre et pour une difficulté de la vie quotidienne."
+  ],
+  "duree_cible_s": 20,
+  "format": "kids-blague",
+  "slug": "la-blague-du-livre-de-maths",
+  "sujet": "\"Pourquoi le livre de maths est triste ? — Parce qu'il a trop de problèmes !\"",
+  "cree_le": "2026-09-26",
+  "studios": {
+    "vibes": "https://vibes.ai/projects/3fccbb95-7c89-4859-8bb0-2ddbfe9f7e44"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "titre": "Les mots du petit-déjeuner",
+  "titre_en": "Breakfast Words in French",
+  "angle": "le-sais-tu",
+  "accroche_ecran": "LE PETIT-DÉJEUNER EN FRANÇAIS",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "locuteur": "mascotte",
+      "texte": "Coucou ! Viens vite dans la cuisine préparer un bon petit-déjeuner français !",
+      "texte_ecran": "LE PETIT DÉJEUNER",
+      "texte_en": "Hello! Come into the kitchen quickly to make a good French breakfast!",
+      "visuel": "La mascotte fait un signe chaleureux de la main dans une cuisine lumineuse devant une table en bois."
+    },
+    {
+      "id": "b1",
+      "role": "retention",
+      "locuteur": "mascotte",
+      "texte": "D'abord, voici le pain ! Répète après moi : le pain. Je coupe une délicieuse tranche de pain frais et doré.",
+      "texte_ecran": "LE PAIN",
+      "texte_en": "First, here is the bread! Repeat after me: the bread. I slice a delicious piece of fresh golden bread.",
+      "visuel": "La mascotte montre une baguette croustillante et en coupe une belle tranche épaisse sur une planche."
+    },
+    {
+      "id": "b2",
+      "role": "retention",
+      "locuteur": "mascotte",
+      "texte": "Ensuite, nous avons le beurre. Répète avec moi : le beurre. J'étale du beurre doux sur cette belle tranche de pain.",
+      "texte_ecran": "LE BEURRE",
+      "texte_en": "Next, we have the butter. Repeat with me: the butter. I spread sweet butter on this lovely slice of bread.",
+      "visuel": "La mascotte prend une motte de beurre frais et l'étale avec soin sur la tranche de pain."
+    },
+    {
+      "id": "b3",
+      "role": "retention",
+      "locuteur": "mascotte",
+      "texte": "Regarde, voilà la confiture ! À toi : la confiture. J'ajoute une cuillère de confiture de fraises très sucrée par-dessus.",
+      "texte_ecran": "LA CONFITURE",
+      "texte_en": "Look, here is the jam! Your turn: the jam. I add a spoonful of sweet strawberry jam on top.",
+      "visuel": "La mascotte ouvre un bocal en verre et dépose une cuillère brillante de confiture rouge sur le beurre."
+    },
+    {
+      "id": "b4",
+      "role": "retention",
+      "locuteur": "mascotte",
+      "texte": "Et pour finir, voici le lait. Répète encore : le lait ! Je verse du lait bien chaud dans notre grand bol.",
+      "texte_ecran": "LE LAIT",
+      "texte_en": "And finally, here is the milk. Repeat once more: the milk! I pour nice hot milk into our big bowl.",
+      "visuel": "La mascotte verse délicatement du lait fumant depuis une carafe blanche dans un bol coloré."
+    },
+    {
+      "id": "r1",
+      "role": "relance",
+      "locuteur": "enfant",
+      "texte": "Miam, c'est super bon ! Regarde, je trempe mon pain avec le beurre directement dans mon bol de lait !",
+      "texte_ecran": "BON APPÉTIT",
+      "texte_en": "Yum, this is so good! Look, I'm dipping my buttered bread right into my bowl of milk!",
+      "visuel": "L'enfant sourit joyeusement, tient sa tartine dorée à deux mains et la plonge doucement dans le bol."
+    },
+    {
+      "id": "cta",
+      "role": "cta",
+      "locuteur": "mascotte",
+      "texte": "Quel régal ! Et toi, quel est ton mot préféré pour le petit-déjeuner dans ta langue ? Dis-le-nous vite en commentaire !",
+      "texte_ecran": "ET CHEZ TOI ?",
+      "texte_en": "What a treat! And you, what is your favorite breakfast word in your language? Tell us in the comments!",
+      "visuel": "La mascotte s'approche en souriant et pointe du doigt vers le bas de l'écran pour inviter à commenter."
+    }
+  ],
+  "legende": "Prépare un délicieux petit-déjeuner avec nous et apprends 4 mots indispensables en français ! Quel aliment aimes-tu manger le matin ? Vidéo créée avec l'aide de l'IA.",
+  "hashtags": [
+    "#LearnFrench",
+    "#FrenchVocabulary",
+    "#languagelearning",
+    "#kidsoftiktok",
+    "#francaisdebutant"
+  ],
+  "seo": {
+    "titre_publication": "🔤 Les mots du petit-déjeuner | Breakfast Words in French | French for Kids and Adults",
+    "mot_cle_principal": "vocabulaire petit dejeuner francais",
+    "requetes": [
+      "vocabulaire petit dejeuner francais",
+      "apprendre le francais debutant petit dejeuner",
+      "mots du petit dejeuner en francais pour enfants",
+      "francais facile routine du matin"
+    ],
+    "description": "Prépare un délicieux petit-déjeuner avec nous et apprends 4 mots indispensables en français ! Quel aliment aimes-tu manger le matin ?\n\nQuel régal ! Et toi, quel est ton mot préféré pour le petit-déjeuner dans ta langue ? Dis-le-nous vite en commentaire !\nEnregistre la vidéo pour la remontrer, et partage-la à un parent qui apprend le français.\nVidéo créée avec l'aide de l'IA.",
+    "texte_couverture": "LE PETIT-DÉJEUNER EN FRANÇAIS"
+  },
+  "a_verifier": [
+    "En France, la tartine beurrée trempée dans un bol de lait chaud ou de chocolat chaud est une habitude traditionnelle reconnue du petit-déjeuner familial."
+  ],
+  "duree_cible_s": 40,
+  "format": "kids-vocabulaire",
+  "slug": "les-mots-du-petit-dejeuner",
+  "sujet": "les mots du petit-déjeuner",
+  "cree_le": "2026-09-25"
+}

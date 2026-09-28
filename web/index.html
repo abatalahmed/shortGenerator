@@ -1,0 +1,1365 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tokscript</title>
+<style>
+  :root{
+    --fond:#0e1014; --panneau:#161a21; --panneau2:#1c212a; --bord:#272e3a;
+    --texte:#e7ebf2; --doux:#8e99ab; --accent:#ffd60a; --ok:#3ddc84; --rouge:#ff5b5b;
+    --rayon:10px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fond);color:var(--texte);
+    font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+  a{color:var(--accent)}
+  button{font:inherit;color:var(--texte);background:var(--panneau2);border:1px solid var(--bord);
+    border-radius:8px;padding:7px 12px;cursor:pointer}
+  button:hover:not(:disabled){border-color:#3c4757;background:#232a35}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button.primaire{background:var(--accent);color:#1a1400;border-color:var(--accent);font-weight:600}
+  button.primaire:hover:not(:disabled){background:#ffe14d;border-color:#ffe14d}
+  button.rec{color:var(--rouge);border-color:#4a2a2a}
+  button.rec.actif{background:var(--rouge);color:#fff;border-color:var(--rouge)}
+  button.mini{padding:4px 9px;font-size:13px}
+  input,textarea,select{font:inherit;color:var(--texte);background:#12151b;border:1px solid var(--bord);
+    border-radius:8px;padding:8px 10px;width:100%}
+  textarea{resize:vertical;line-height:1.45}
+  input:focus,textarea:focus,select:focus{outline:2px solid #3a4557;outline-offset:-1px}
+  label{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--doux);margin:0 0 5px}
+
+  .appli{display:grid;grid-template-columns:290px 1fr;min-height:100vh}
+  aside{background:var(--panneau);border-right:1px solid var(--bord);padding:18px;
+    display:flex;flex-direction:column;gap:16px}
+  .marque{font-weight:700;letter-spacing:-.02em;font-size:19px}
+  .marque span{color:var(--doux);font-weight:400;font-size:13px;display:block;letter-spacing:0}
+  details summary{cursor:pointer;color:var(--doux);font-size:12.5px;margin-top:12px;
+    list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"▸ ";color:var(--doux)}
+  details[open] summary::before{content:"▾ "}
+  details[open] summary{margin-bottom:9px}
+  .aide{color:var(--doux);font-size:12px;margin:8px 0}
+  .aide code{background:#12151b;padding:1px 4px;border-radius:4px}
+  .etapes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+  .etape{font-size:12px;padding:4px 11px;border-radius:99px;border:1px solid var(--bord);
+    color:var(--doux);background:var(--panneau)}
+  .etape.fait{color:var(--ok);border-color:#1f4a33}
+  .etape.suivant{color:#1a1400;background:var(--accent);border-color:var(--accent);font-weight:600}
+  .idee{border:1px solid var(--bord);border-radius:8px;padding:9px 11px;margin-bottom:7px;
+    background:var(--panneau2)}
+  .idee b{font-size:13.5px;display:block;margin-bottom:3px}
+  .idee i{color:var(--doux);font-style:normal;font-size:12.5px;display:block;margin-bottom:6px}
+  .puce{font-size:11px}
+  .puce.facile{color:var(--ok)} .puce.moyen{color:var(--accent)} .puce.difficile{color:var(--doux)}
+  .projets{display:flex;flex-direction:column;gap:6px;overflow:auto}
+  .projet{text-align:left;padding:9px 11px;border-radius:8px;border:1px solid transparent;
+    background:none;display:block;width:100%}
+  .projet:hover{background:var(--panneau2)}
+  .projet.actif{background:var(--panneau2);border-color:#3a4557}
+  .projet b{display:block;font-weight:600;font-size:14px}
+  .projet small{color:var(--doux);font-size:12px}
+
+  main{padding:26px 30px 70px;max-width:1080px}
+  h1{font-size:25px;margin:0 0 4px;letter-spacing:-.02em}
+  .sous{color:var(--doux);font-size:13px;margin-bottom:20px}
+  .carte{background:var(--panneau);border:1px solid var(--bord);border-radius:var(--rayon);
+    padding:16px;margin-bottom:14px}
+  .rangee{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .grille{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+  .beat-tete{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+  .etiq{font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;
+    border-radius:99px;background:#232a35;color:var(--doux);border:1px solid var(--bord)}
+  .etiq.hook{color:var(--accent);border-color:#5a4d12}
+  .etiq.chute{color:#7fd0ff;border-color:#20455c}
+  .etiq.cta{color:#c8a2ff;border-color:#40305c}
+  .etiq.reveal{color:#7fd0ff;border-color:#20455c}
+  .etiq.retention{color:var(--doux)}
+  .bandeau{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .bandeau h1{margin:0}
+  .langue{font-size:11px;padding:2px 7px;border-radius:99px;background:#20455c;
+    border:1px solid #2d6180;color:#7fd0ff;font-weight:600;letter-spacing:.03em}
+  .format{font-size:12px;padding:3px 9px;border-radius:99px;background:#232a35;
+    border:1px solid var(--bord);color:var(--doux)}
+  .compte{color:var(--doux);font-size:12px;margin-left:auto;white-space:nowrap}
+  .beat-tete{position:sticky;top:0;background:var(--panneau);padding:2px 0 9px;z-index:2}
+  .badge{font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid var(--bord);color:var(--doux)}
+  .badge.ok{color:var(--ok);border-color:#1f4a33}
+  .badge.alerte{color:var(--accent);border-color:#5a4d12;background:#241f05}
+  .variantes{display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:6px;
+    scrollbar-width:thin}
+  .variantes::-webkit-scrollbar{height:7px}
+  .variantes::-webkit-scrollbar-thumb{background:#2c3442;border-radius:9px}
+  .variante{flex:0 0 auto}
+  .variante{border:1px solid var(--bord);border-radius:8px;padding:5px;background:#0e1014}
+  .variante video{width:92px;height:164px;object-fit:cover;border-radius:5px;display:block;
+    background:#000}
+  .variante button{width:100%;margin-top:5px;padding:3px 6px;font-size:12px}
+  .variante.retenue{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok) inset}
+  .variante.retenue button{color:var(--ok)}
+  #barre-taches{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;
+    gap:10px;align-items:center;padding:8px 14px;font-size:13px;
+    background:#7a4b00;color:#fff;box-shadow:0 1px 6px rgba(0,0,0,.3);transition:background .3s}
+  #barre-taches.bloque{background:#881337;box-shadow:0 1px 12px rgba(225,29,72,.45);animation:pulse-bloque 2s infinite ease-in-out}
+  #barre-taches.bloque button{background:#fff;color:#881337}
+  @keyframes pulse-bloque{0%,100%{background:#881337}50%{background:#9f1239}}
+  #barre-taches button{background:#fff;color:#7a4b00;border:none;border-radius:6px;
+    padding:4px 12px;font-size:12px;font-weight:600;cursor:pointer}
+  .banniere-blocage{background:rgba(225,29,72,.15);border:1px solid #e11d48;border-radius:8px;
+    padding:10px 14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;color:#fecdd3;font-size:13px}
+  .banniere-blocage b{color:#fff}
+  .jl-bloque{color:#fda4af;font-weight:700;background:rgba(225,29,72,.18);padding:1px 5px;border-radius:4px;display:inline-block}
+  .jl-erreur{color:#f87171}
+  .jl-alerte{color:#fbbf24}
+  .jl-beat{color:#60a5fa;font-weight:600}
+  .jl-succes{color:#34d399}
+  .onglet{opacity:.55}
+  .onglet.actif{opacity:1;border-color:var(--accent);font-weight:600}
+  .vignette{width:54px;height:96px;object-fit:cover;border-radius:6px;border:1px solid var(--bord);
+    background:#0a0c10}
+  .journal{background:#0a0c10;border:1px solid var(--bord);border-radius:8px;padding:11px 13px;
+    font:12.5px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;color:#b9c3d3;
+    max-height:220px;overflow:auto;white-space:pre-wrap}
+  .vide{color:var(--doux);text-align:center;padding:70px 20px}
+  video{width:100%;max-width:300px;border-radius:10px;border:1px solid var(--bord);display:block}
+  .liste-verif{margin:8px 0 0;padding-left:18px;color:var(--doux);font-size:13.5px}
+  .barre{position:sticky;bottom:0;background:linear-gradient(transparent,var(--fond) 22px);
+    padding-top:22px;margin-top:6px}
+  @media(max-width:820px){.appli{grid-template-columns:1fr}.grille{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="barre-taches" hidden></div>
+<div class="appli">
+  <aside>
+    <div class="marque" style="display:flex;align-items:center;justify-content:space-between">
+      <div>tokscript<span>culture générale · 9:16</span></div>
+      <button id="btn-son" class="mini" style="font-size:11px;padding:2px 7px;cursor:pointer" title="Bips sonores actifs (cliquez pour tester succès, étape, blocage)">🔔 Bips actifs</button>
+    </div>
+
+    <div class="carte" style="margin:0 0 9px;padding:11px 13px">
+      <label for="moteur" style="margin:0 0 5px">CLI d'écriture</label>
+      <select id="moteur"></select>
+      <p class="aide" style="margin:6px 0 0" id="aide-moteur">
+        Vaut pour toute la chaîne : script, idées, plans, attribution, traduction.</p>
+    </div>
+
+    <details class="carte" style="margin:0;padding:13px" open>
+      <summary style="margin-top:0">Nouveau sujet</summary>
+      <textarea id="sujet" rows="2" placeholder="pourquoi le ciel est bleu"></textarea>
+      <div style="height:9px"></div>
+      <select id="format"></select>
+      <div style="height:9px"></div>
+      <div class="rangee">
+        <button class="primaire" id="btn-creer" style="flex:1">Écrire le script</button>
+        <button class="mini" id="btn-suggerer" title="Des sujets pour ce format">Des idées ?</button>
+      </div>
+
+      <details id="reglages">
+        <summary>Réglages</summary>
+        <label for="duree">Durée</label>
+        <select id="duree">
+          <option value="20">20 s — très court</option>
+          <option value="25">25 s — comptine</option>
+          <option value="40">40 s — court</option>
+          <option value="35">35 s — format court</option>
+          <option value="55">55 s — récit</option>
+          <option value="60">60 s — développé</option>
+          <option value="75">75 s — conte</option>
+          <option value="90">90 s — format long, avec relances</option>
+          <option value="120">2 min — format long</option>
+          <option value="180">3 min — format long</option>
+        </select>
+        <div style="height:9px"></div>
+        <label for="cta">Ce que tu demandes au spectateur</label>
+        <select id="cta">
+          <option value="">au choix du modèle (selon le format)</option>
+          <option value="commentaire">un commentaire</option>
+          <option value="abonnement">un abonnement</option>
+          <option value="like">un like</option>
+          <option value="partage">un partage</option>
+          <option value="enregistrement">enregistrer la vidéo</option>
+        </select>
+        <p class="aide" style="margin:6px 0 0">
+          Une seule action : en empiler plusieurs n'en obtient aucune.</p>
+        <div style="height:9px"></div>
+        <label for="notes">Contraintes ou précisions</label>
+        <textarea id="notes" rows="2"
+          placeholder="ex. parle de l'hiver, cite un chiffre, évite le mot « algorithme »"></textarea>
+        <div style="height:9px"></div>
+        <label for="cadre">Format d'image</label>
+        <select id="cadre">
+          <option value="9:16">9:16 — vertical (TikTok, Reels, Shorts)</option>
+          <option value="16:9">16:9 — horizontal (YouTube)</option>
+          <option value="1:1">1:1 — carré</option>
+        </select>
+        <p class="aide" style="margin:6px 0 0">
+          Le cadre décide aussi de la façon dont les plans sont générés : un projet
+          16:9 réclame des images horizontales, il ne recadre pas du vertical.</p>
+        <div style="height:9px"></div>
+        <label for="angle">Angle</label>
+        <select id="angle">
+          <option value="">au choix du modèle</option>
+          <option value="le-sais-tu">le sais-tu</option>
+          <option value="mythe-ou-realite">mythe ou réalité</option>
+          <option value="pourquoi">pourquoi ça marche comme ça</option>
+          <option value="jamais-explique">jamais expliqué à l'école</option>
+          <option value="anecdote">anecdote</option>
+        </select>
+        <div style="height:9px"></div>
+        <label for="modele">Moteur et modèle</label>
+        <select id="modele">
+          <option value="">Selon le CLI choisi ci-dessus</option>
+          <optgroup label="CLI Antigravity (agy)">
+            <option value="gemini-3.8-flash-medium">gemini-3.8-flash-medium (rapide &amp; recommandé)</option>
+            <option value="gemini-3.8-flash-high">gemini-3.8-flash-high (réflexion élevée)</option>
+            <option value="claude-sonnet-4-6">claude-sonnet-4-6</option>
+            <option value="claude-opus-4-6-thinking">claude-opus-4-6-thinking</option>
+          </optgroup>
+          <optgroup label="CLI Claude (abonnement)">
+            <option value="claude:sonnet">sonnet — équilibré</option>
+            <option value="claude:opus">opus — écriture la plus soignée</option>
+            <option value="claude:haiku">haiku — le plus rapide</option>
+          </optgroup>
+        </select>
+        <p class="aide" style="margin:6px 0 0">
+          Un modèle nommé ici impose son CLI pour cette écriture seulement.</p>
+        <div style="height:9px"></div>
+        <button class="mini" id="btn-vide" style="width:100%">Gabarit vide, sans appel</button>
+      </details>
+
+      <div style="height:9px"></div>
+      <details>
+        <summary style="margin-top:0">Depuis un transcript</summary>
+        <p class="aide" style="margin:8px 0">
+          Les faits sont relevés, le script est réécrit à neuf dans le format choisi.</p>
+        <button class="mini" id="btn-transcript" style="width:100%">Choisir un fichier…</button>
+        <div style="height:8px"></div>
+        <textarea id="transcript-texte" rows="3"
+                  placeholder="ou colle le transcript ici"></textarea>
+        <div style="height:8px"></div>
+        <button class="mini" id="btn-transcript-texte" style="width:100%">
+          Écrire depuis ce texte</button>
+      </details>
+
+      <details id="manuel">
+        <summary>Mode manuel — sans appel</summary>
+        <p class="aide">Copie le prompt, colle-le dans ton invite <code>agy</code>,
+           puis ramène la réponse ici.</p>
+        <button class="mini" id="btn-prompt" style="width:100%">Copier le prompt</button>
+        <div style="height:8px"></div>
+        <textarea id="reponse" rows="3" placeholder="colle ici la réponse d'agy"></textarea>
+        <div style="height:8px"></div>
+        <button class="mini" id="btn-reponse" style="width:100%">Créer depuis la réponse</button>
+        <div id="etat-manuel" class="aide"></div>
+      </details>
+    </details>
+
+    <details class="carte" style="margin:0;padding:13px" id="idees-ouvertes">
+      <summary style="margin-top:0">Idées de sujets</summary>
+      <label for="theme">Thème</label>
+      <input id="theme" placeholder="thème — optique, corps humain, histoire…">
+      <div style="height:9px"></div>
+      <div class="rangee">
+        <button id="btn-idees" style="flex:1">Proposer 8 sujets</button>
+        <button class="mini" id="btn-idees-prompt" title="Prompt à coller, sans appel">↗</button>
+      </div>
+      <div id="liste-idees" style="margin-top:11px"></div>
+    </details>
+
+    <div class="projets" id="projets"></div>
+  </aside>
+
+  <main id="principal"><div class="vide">Choisis un projet, ou lance un nouveau sujet.</div></main>
+</div>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+let courant = null, etat = null, tacheEnCours = null, enregistreur = null, beatEnCours = null;
+
+async function api(route, options = {}) {
+  const r = await fetch(route, options);
+  const donnees = await r.json().catch(() => ({ erreur: "réponse illisible" }));
+  if (!r.ok) throw new Error(donnees.erreur || r.statusText);
+  return donnees;
+}
+
+const echapper = t => (t ?? "").replace(/[&<>"]/g, c =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// ── liste des projets ────────────────────────────────────────────────
+async function chargerListe() {
+  const projets = await api("/api/projets");
+  $("#projets").innerHTML = projets.length ? projets.map(p => `
+    <button class="projet ${p.slug === courant ? "actif" : ""}" data-slug="${p.slug}">
+      <b>${p.langue !== "fr-FR" ? `<span class="langue">${p.langue.slice(0, 2).toUpperCase()}</span> ` : ""}${echapper(p.titre)}</b>
+      <small>${p.monte ? "monté · " : ""}voix ${p.voix}/${p.beats}</small>
+    </button>`).join("") : `<div style="color:var(--doux);font-size:13px">Aucun projet.</div>`;
+  $("#projets").querySelectorAll(".projet").forEach(b =>
+    b.onclick = () => ouvrir(b.dataset.slug));
+}
+
+async function ouvrir(slug) {
+  courant = slug;
+  etat = await api(`/api/projets/${slug}`);
+  rendre();
+  chargerListe();
+}
+
+// ── vue projet ───────────────────────────────────────────────────────
+function rendre() {
+  const e = etat;
+  mettreTitreParDefaut();
+  $("#principal").innerHTML = `
+    <div class="bandeau">
+      <h1>${echapper(e.titre)}</h1>
+      ${e.format_nom ? `<span class="format">${echapper(e.format_nom)}</span>` : ""}
+      ${e.langue !== "fr-FR" ? `<span class="langue">${e.langue}</span>` : ""}
+    </div>
+    ${e.traduit_de ? `<div class="sous" style="margin-bottom:6px">
+       version ${e.langue} de <a href="#" data-ouvrir="${e.traduit_de}">${echapper(e.traduit_de)}</a>
+       — les plans sont partagés, la voix et les textes sont propres à cette version.</div>` : ""}
+    ${e.traductions && e.traductions.length ? `<div class="sous" style="margin-bottom:6px">
+       versions : ${e.traductions.map(t =>
+         `<a href="#" data-ouvrir="${t}">${echapper(t)}</a>`).join(" · ")}</div>` : ""}
+    ${rendreEtapes(e.etapes)}
+    <div class="sous">
+      ${e.slug} · angle ${echapper(e.angle || "—")}
+      ${e.duree_video ? ` · montage ${e.duree_video}s` : ""}
+      ${e.apercu_synthetique ? `<span class="badge alerte" style="margin-left:8px">voix de synthèse — brouillon</span>` : ""}
+    </div>
+
+    <div class="carte">
+      <div class="grille">
+        <div>
+          <label for="accroche">Accroche à l'écran (pendant le hook)</label>
+          <input id="accroche" value="${echapper(e.accroche_ecran)}">
+        </div>
+        <div>
+          <label for="hashtags">Hashtags</label>
+          <input id="hashtags" value="${echapper(e.hashtags.join(" "))}">
+        </div>
+      </div>
+      <div style="height:12px"></div>
+      <label for="legende">Légende de publication</label>
+      <textarea id="legende" rows="2">${echapper(e.legende)}</textarea>
+    </div>
+
+    <div class="carte">
+      <label style="margin:0 0 4px">Plan de tournage</label>
+      <p class="aide" style="margin:0 0 11px">
+        ${e.tournage ? "Cadrages, astuces et mots-clés, un par plan."
+                     : "Pas encore préparé — c'est lui qui alimente les prompts de génération."}
+        « Préciser » réécrit les plans qui restent au niveau du thème au lieu de nommer
+        ce dont parle leur réplique.</p>
+      <div class="rangee">
+        <button class="mini" id="btn-preciser">Préciser les plans</button>
+        <button class="mini" id="btn-tournage">${e.tournage ? "Refaire le plan" : "Préparer le tournage"}</button>
+        ${e.tournage ? `<a href="${e.tournage}?t=${Date.now()}" target="_blank">ouvrir la fiche</a>` : ""}
+      </div>
+    </div>
+
+    <div class="carte">
+      <label style="margin:0 0 4px">Génération des plans</label>
+      <p class="aide" style="margin:0 0 11px">
+        Chaque vidéo possède son propre projet Vibes pour ne pas mélanger les plans.
+        « Générer » ne refait que les beats sans scène exploitable.
+        « Attribuer » relit toutes les variantes et place chacune sur le beat qu'elle sert.</p>
+
+      <div style="background:var(--panneau2);border:1px solid var(--bord);border-radius:8px;padding:12px 14px;margin-bottom:12px">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font-size:22px">${e.studios?.vibes ? "🎬" : "⚡"}</span>
+            <div>
+              <div style="font-weight:600;font-size:13px;display:flex;align-items:center;gap:8px">
+                ESPACE VIBES DÉDIÉ
+                ${e.studios?.vibes
+                  ? `<span style="background:rgba(46,204,113,0.15);color:#2ecc71;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600">ISOLÉ & PRÊT</span>`
+                  : `<span style="background:rgba(52,152,219,0.15);color:#3498db;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600">100% AUTOMATIQUE</span>`
+                }
+              </div>
+              <div style="font-size:11px;color:var(--muet);margin-top:3px">
+                ${e.studios?.vibes
+                  ? `Projet isolé : <a href="${e.studios.vibes}" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:500">${echapper(e.studios.vibes)} ↗</a>`
+                  : `Aucune création manuelle requise — TokScript crée et isole automatiquement le projet dans Vibes.`
+                }
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            ${e.studios?.vibes
+              ? `<a href="${e.studios.vibes}" target="_blank" class="mini bouton" style="text-decoration:none;padding:6px 12px;background:var(--panneau);border:1px solid var(--bord);border-radius:4px;color:var(--texte);font-weight:500">Ouvrir dans Vibes ↗</a>`
+              : `<button class="mini" id="btn-creer-studio-auto" style="padding:6px 14px;background:var(--accent);color:#000;font-weight:600;border:none;border-radius:4px;cursor:pointer">⚡ Créer & Ouvrir dans Vibes</button>`
+            }
+          </div>
+        </div>
+
+        <details style="margin-top:10px;padding-top:8px;border-top:1px solid var(--bord);font-size:11px;color:var(--muet)">
+          <summary style="cursor:pointer;user-select:none">Paramètres avancés</summary>
+          <div class="rangee" style="align-items:center;gap:8px;margin-top:8px">
+            <input type="text" id="studio-url" placeholder="URL personnalisée du projet (optionnel)"
+                   style="flex:1;font-size:11px;padding:4px 8px;margin:0"
+                   value="${echapper(e.studios?.vibes || '')}">
+            <button class="mini" id="btn-sauver-studio" style="font-size:11px">Enregistrer</button>
+            <button class="mini" id="btn-lier-onglet" style="font-size:11px" title="Lier l'onglet Chrome actif">Lier l'onglet actif</button>
+          </div>
+        </details>
+      </div>
+
+      <div class="rangee" style="align-items:center;gap:8px;flex-wrap:wrap">
+        <select id="site-gen" style="width:auto"></select>
+        <button class="mini" id="btn-tester-studio" title="Vérifier la connexion et le quota du studio">Tester l'accès</button>
+        <span id="badge-studio" class="badge" style="cursor:help" title="Statut du studio">…</span>
+        <button class="mini" id="btn-navigateur">Ouvrir le navigateur</button>
+        <button class="mini" id="btn-variantes">Générer les plans manquants</button>
+        <button class="mini" id="btn-attribuer">Attribuer les plans</button>
+      </div>
+      <div id="alerte-studio-bloque" class="banniere-blocage" style="display:none;margin-top:10px"></div>
+    </div>
+
+    ${e.beats.map(rendreBeat).join("")}
+
+    ${e.a_verifier.length ? `<div class="carte">
+      <label>À vérifier avant publication</label>
+      <ul class="liste-verif">${e.a_verifier.map(v => `<li>${echapper(v)}</li>`).join("")}</ul>
+    </div>` : ""}
+
+    <div class="carte" id="carte-sortie" ${e.video ? "" : 'style="display:none"'}>
+      <label>Dernier montage ${e.duree_video ? `· ${e.duree_video}s` : ""}</label>
+      ${!e.video ? "" : `<video src="${e.video}?t=${Date.now()}" controls playsinline></video>
+        <div style="height:10px"></div>
+        <div class="rangee">
+          ${(e.publication?.fichiers || []).map(f => `
+            <button class="mini" data-reveler="${f.nom}">📂 ${echapper(f.nom)} · ${f.mo} Mo</button>
+          `).join("")}
+          <a href="/media/${e.slug}/out/publication.md?t=${Date.now()}"
+             target="_blank" style="margin-left:auto">fiche complète</a>
+        </div>`}
+    </div>
+
+    ${!e.publication ? "" : `<div class="carte" id="carte-publier">
+      <label>À publier</label>
+      <div class="rangee" style="margin-bottom:10px">
+        <button class="mini onglet actif" data-plateforme="tiktok">TikTok</button>
+        <button class="mini onglet" data-plateforme="youtube">YouTube</button>
+      </div>
+
+      <div data-panneau="tiktok">
+        <label for="pub-tt">Légende (hashtags compris)</label>
+        <textarea id="pub-tt" rows="6">${echapper(e.publication.tiktok.legende)}</textarea>
+        <div style="height:8px"></div>
+        <button class="mini" data-copier="pub-tt">Copier la légende</button>
+        <ul class="liste-verif">${e.publication.tiktok.rappels
+          .map(r => `<li>${echapper(r)}</li>`).join("")}</ul>
+      </div>
+
+      <div data-panneau="youtube" hidden>
+        <label for="pub-yt-titre">Titre (${e.publication.youtube.titre.length}/100)</label>
+        <input id="pub-yt-titre" value="${echapper(e.publication.youtube.titre)}">
+        <div style="height:8px"></div>
+        <button class="mini" data-copier="pub-yt-titre">Copier le titre</button>
+        <div style="height:12px"></div>
+        <label for="pub-yt-desc">Description</label>
+        <textarea id="pub-yt-desc" rows="6">${echapper(e.publication.youtube.description)}</textarea>
+        <div style="height:8px"></div>
+        <button class="mini" data-copier="pub-yt-desc">Copier la description</button>
+        <div style="height:12px"></div>
+        <label for="pub-yt-tags">Hashtags — les trois premiers s'affichent au-dessus du titre</label>
+        <input id="pub-yt-tags" value="${echapper(e.publication.youtube.hashtags.join(" "))}">
+        <div style="height:8px"></div>
+        <button class="mini" data-copier="pub-yt-tags">Copier les hashtags</button>
+        ${e.publication.youtube.couverture ? `<div style="height:12px"></div>
+          <label>Texte de vignette</label>
+          <div class="aide">${echapper(e.publication.youtube.couverture)}</div>` : ""}
+        <ul class="liste-verif">${e.publication.youtube.rappels
+          .map(r => `<li>${echapper(r)}</li>`).join("")}</ul>
+      </div>
+
+      ${e.publication.mot_cle ? `<div style="height:10px"></div>
+        <div class="aide">Mot-clé visé : <b>${echapper(e.publication.mot_cle)}</b>${
+          e.publication.requetes.length
+            ? ` · répond à : ${e.publication.requetes.slice(0,3).map(echapper).join(" · ")}`
+            : ""}</div>` : ""}
+    </div>`}
+
+    <div class="carte" id="carte-journal" style="display:none">
+      <div id="banniere-blocage" style="display:none" class="banniere-blocage"></div>
+      <label id="titre-journal">Journal</label>
+      <div class="journal" id="journal"></div>
+    </div>
+
+    <div class="barre rangee">
+      <button id="btn-monter" class="primaire">Monter la vidéo</button>
+      <select id="langue-cible" style="width:auto">
+        <option value="en-GB">anglais UK</option>
+        <option value="en-US">anglais US</option>
+        <option value="es-ES">espagnol</option>
+        <option value="de-DE">allemand</option>
+      </select>
+      <button class="mini" id="btn-traduire">Décliner</button>
+      ${e.chantable ? `<button id="btn-chanter" class="primaire">${e.chant ? "Rechanter" : "Chanter (ACE-Step local)"}</button>` : ""}
+      <button id="btn-apercu">Voix de synthèse</button>
+      <select id="vitesse-tts" style="width:auto">
+        <option value="-8%">lent</option>
+        <option value="-4%" selected>posé</option>
+        <option value="0%">neutre</option>
+        <option value="+6%">rapide</option>
+      </select>
+      <select id="voix-tts" style="width:auto"
+              title="Laisse « voix des personnages » pour un dialogue à deux voix">
+        <option value="" selected>voix des personnages</option>
+        <option value="fr-FR-RemyMultilingualNeural">Rémy — masculine</option>
+        <option value="fr-FR-VivienneMultilingualNeural">Vivienne — féminine</option>
+        <option value="fr-FR-HenriNeural">Henri — masculine</option>
+        <option value="fr-FR-DeniseNeural">Denise — féminine</option>
+      </select>
+      <span style="color:var(--doux);font-size:12.5px">
+        Les textes s'enregistrent en sortant du champ.</span>
+    </div>`;
+
+  // sauvegarde à la sortie de champ
+  $("#principal").querySelectorAll("input,textarea").forEach(champ =>
+    champ.addEventListener("change", sauvegarder));
+
+  $("#principal").querySelectorAll("[data-action]").forEach(b =>
+    b.onclick = () => actionBeat(b.dataset.action, b.dataset.beat, b));
+
+  chargerSites();
+  const btnSauver = $("#btn-sauver-studio");
+  if (btnSauver) {
+    btnSauver.onclick = async () => {
+      const url = ($("#studio-url").value || "").trim();
+      btnSauver.disabled = true;
+      try {
+        const rep = await api(`/api/projets/${courant}/studio`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ site: $("#site-gen") ? $("#site-gen").value : "vibes", url }),
+        });
+        if (etat) etat.studios = rep.studios;
+        rendre();
+      } catch (err) { alert(err.message); }
+      finally { btnSauver.disabled = false; }
+    };
+  }
+  const btnLierOnglet = $("#btn-lier-onglet");
+  if (btnLierOnglet) {
+    btnLierOnglet.onclick = async () => {
+      btnLierOnglet.disabled = true;
+      try {
+        const rep = await api(`/api/projets/${courant}/studio/lier-onglet`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ site: $("#site-gen") ? $("#site-gen").value : "vibes" }),
+        });
+        if (etat) etat.studios = rep.studios;
+        rendre();
+      } catch (err) { alert(err.message); }
+      finally { btnLierOnglet.disabled = false; }
+    };
+  }
+  const btnCreerAuto = $("#btn-creer-studio-auto");
+  if (btnCreerAuto) {
+    btnCreerAuto.onclick = async () => {
+      btnCreerAuto.disabled = true;
+      btnCreerAuto.textContent = "⏳ Création automatique...";
+      try {
+        const rep = await api("/api/navigateur", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ site: $("#site-gen") ? $("#site-gen").value : "vibes", slug: courant }),
+        });
+        if (rep.studios && etat) {
+          etat.studios = rep.studios;
+          rendre();
+        }
+      } catch (err) { alert(err.message); }
+      finally {
+        if (btnCreerAuto) btnCreerAuto.disabled = false;
+      }
+    };
+  }
+
+  $("#btn-navigateur").onclick = async () => {
+    const btn = $("#btn-navigateur");
+    const texteOrig = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "⏳ Chargement...";
+    try {
+      const rep = await api("/api/navigateur", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ site: $("#site-gen").value, slug: courant }),
+      });
+      if (rep.studios && etat) {
+        etat.studios = rep.studios;
+        rendre();
+      }
+    } catch (err) { alert(err.message); }
+    finally {
+      btn.disabled = false;
+      btn.textContent = texteOrig;
+    }
+  };
+  const btnTester = $("#btn-tester-studio");
+  if (btnTester) btnTester.onclick = () => verifierStudio(false);
+  $("#btn-variantes").onclick = () =>
+    lancerTache(`/api/projets/${courant}/variantes`, "Génération des plans",
+                { site: $("#site-gen").value });
+  $("#btn-attribuer").onclick = () =>
+    lancerTache(`/api/projets/${courant}/attribuer`, "Attribution des plans", {});
+  $("#principal").querySelectorAll("[data-choix]").forEach(b => b.onclick = async () => {
+    b.disabled = true;
+    try {
+      etat = await api(`/api/projets/${courant}/beats/${b.dataset.beat}/choisir`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ variante: b.dataset.choix }),
+      });
+      rendre(); chargerListe();
+    } catch (err) { alert(err.message); b.disabled = false; }
+  });
+  // ── panneau de publication ──────────────────────────────────────────
+  $("#principal").querySelectorAll("[data-plateforme]").forEach(b =>
+    b.onclick = () => {
+      $("#principal").querySelectorAll("[data-plateforme]")
+        .forEach(x => x.classList.toggle("actif", x === b));
+      $("#principal").querySelectorAll("[data-panneau]")
+        .forEach(x => x.hidden = x.dataset.panneau !== b.dataset.plateforme);
+    });
+
+  // Le presse-papiers est refusé hors contexte sûr : on retombe alors sur une
+  // sélection du champ, que ⌘C recopie.
+  $("#principal").querySelectorAll("[data-copier]").forEach(b =>
+    b.onclick = async () => {
+      const champ = document.getElementById(b.dataset.copier);
+      const avant = b.textContent;
+      try {
+        await navigator.clipboard.writeText(champ.value);
+        b.textContent = "✓ copié";
+      } catch {
+        champ.focus(); champ.select();
+        b.textContent = "sélectionné — ⌘C";
+      }
+      setTimeout(() => { b.textContent = avant; }, 1800);
+    });
+
+  $("#principal").querySelectorAll("[data-reveler]").forEach(b =>
+    b.onclick = async () => {
+      const avant = b.textContent;
+      try {
+        await api(`/api/projets/${courant}/reveler`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ fichier: b.dataset.reveler }),
+        });
+        b.textContent = "✓ ouvert dans le Finder";
+      } catch (err) { b.textContent = "✕ " + err.message; }
+      setTimeout(() => { b.textContent = avant; }, 2200);
+    });
+
+  $("#btn-preciser").onclick = () =>
+    lancerTache(`/api/projets/${courant}/preciser`, "Précision des plans", {});
+  $("#btn-tournage").onclick = () =>
+    lancerTache(`/api/projets/${courant}/tournage`, "Plan de tournage");
+  $("#principal").querySelectorAll("[data-ouvrir]").forEach(a =>
+    a.onclick = ev => { ev.preventDefault(); ouvrir(a.dataset.ouvrir); });
+  $("#btn-traduire").onclick = () =>
+    lancerTache(`/api/projets/${courant}/traduire`, "Traduction",
+                { langue: $("#langue-cible").value });
+  $("#btn-monter").onclick = () => lancerTache(`/api/projets/${courant}/monter`, "Montage");
+  // Le chant remplace la voix de synthèse : il produit une prise unique que le
+  // pipeline redécoupe par beat. Réservé aux formats qui se chantent.
+  if ($("#btn-chanter")) $("#btn-chanter").onclick = () =>
+    lancerTache(`/api/projets/${courant}/chanter`, "Chant", {});
+  $("#btn-apercu").onclick = () => lancerTache(`/api/projets/${courant}/apercu`,
+    "Voix de synthèse", { moteur: "edge", voix: $("#voix-tts").value,
+                          vitesse: $("#vitesse-tts").value });
+}
+
+const ETAPES = [["script", "script"], ["tournage", "tournage"], ["plans", "plans"],
+                ["voix", "voix"], ["montage", "montage"]];
+
+function rendreEtapes(etapes = {}) {
+  const suivant = ETAPES.find(([cle]) => !etapes[cle]);
+  return `<div class="etapes">${ETAPES.map(([cle, nom], i) => {
+    const classe = etapes[cle] ? "fait" : (suivant && suivant[0] === cle ? "suivant" : "");
+    return `<span class="etape ${classe}">${i + 1}. ${nom}</span>`;
+  }).join("")}<span class="etape ${suivant ? "" : "suivant"}">6. publier</span></div>`;
+}
+
+function rendreBeat(b) {
+  return `
+  <div class="carte">
+    <div class="beat-tete">
+      <span class="etiq ${b.role}">${b.role}</span>
+      <span style="color:var(--doux);font-size:13px">${b.id}</span>
+      <span class="badge ${b.audio_synthetique ? "alerte" : b.audio ? "ok" : ""}">${
+        b.audio ? (b.audio_synthetique ? "voix synthèse " + b.audio : "voix " + b.audio) : "pas de voix"}</span>
+      <span class="badge ${b.visuel_fichier ? "ok" : ""}">${b.visuel_fichier || "pas de plan"}</span>
+      ${b.variantes.length ? `<span class="compte">${b.variantes.length} variante${
+        b.variantes.length > 1 ? "s" : ""}</span>` : ""}
+    </div>
+
+    <label for="texte-${b.id}">Voix off</label>
+    <textarea id="texte-${b.id}" data-champ="texte" data-beat="${b.id}" rows="2">${echapper(b.texte)}</textarea>
+    <div style="height:12px"></div>
+
+    <div class="grille">
+      <div>
+        <label for="ecran-${b.id}">Texte à l'écran</label>
+        <input id="ecran-${b.id}" data-champ="texte_ecran" data-beat="${b.id}" value="${echapper(b.texte_ecran)}">
+      </div>
+      <div>
+        <label for="plan-${b.id}">Plan visuel</label>
+        <input id="plan-${b.id}" data-champ="visuel" data-beat="${b.id}" value="${echapper(b.visuel)}">
+      </div>
+    </div>
+
+    <div style="height:14px"></div>
+    <div class="rangee">
+      ${!b.visuel_url ? "" :
+        /\.(mp4|mov|m4v|webm)$/i.test(b.visuel_url)
+          ? `<video class="vignette" src="${b.visuel_url}?t=${Date.now()}#t=1.2"
+                    preload="metadata" muted loop playsinline title="plan retenu"
+                    onmouseenter="this.play()" onmouseleave="this.pause()"></video>`
+          : `<img class="vignette" src="${b.visuel_url}?t=${Date.now()}" alt="">`}
+      <button class="mini rec" data-action="rec" data-beat="${b.id}">● Enregistrer</button>
+      <button class="mini" data-action="audio" data-beat="${b.id}">Importer une prise</button>
+      ${b.audio ? `<audio controls src="/media/${etat.slug}/audio/${b.id}.wav?t=${Date.now()}"
+                     style="height:32px;width:190px;vertical-align:middle"></audio>
+                   <button class="mini" data-action="del-audio" data-beat="${b.id}">✕ voix</button>` : ""}
+      <span style="flex:1"></span>
+      <button class="mini" data-action="visuel" data-beat="${b.id}">Déposer un plan</button>
+      ${b.visuel_fichier ? `<button class="mini" data-action="del-visuel" data-beat="${b.id}">✕ plan</button>` : ""}
+      <button class="mini" data-action="generer" data-beat="${b.id}">Générer ce plan</button>
+    </div>
+    ${b.variantes.length ? `<div class="variantes">${b.variantes.map(v => `
+      <div class="variante ${v.nom === b.variante_retenue ? "retenue" : ""}">
+        <video src="${v.url}?t=${Date.now()}#t=1.2" preload="metadata" muted loop playsinline
+               title="${v.nom}"
+               onmouseenter="this.play()" onmouseleave="this.pause()"></video>
+        <button data-choix="${v.nom}" data-beat="${b.id}">
+          ${v.nom === b.variante_retenue ? "✓ retenu" : "Choisir"}</button>
+      </div>`).join("")}</div>` : ""}
+  </div>`;
+}
+
+// ── édition ──────────────────────────────────────────────────────────
+async function sauvegarder() {
+  const beats = {};
+  $("#principal").querySelectorAll("[data-beat][data-champ]").forEach(c => {
+    beats[c.dataset.beat] = beats[c.dataset.beat] || { id: c.dataset.beat };
+    beats[c.dataset.beat][c.dataset.champ] = c.value;
+  });
+  etat = await api(`/api/projets/${courant}/script`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      accroche_ecran: $("#accroche").value,
+      legende: $("#legende").value,
+      hashtags: $("#hashtags").value.split(/\s+/),
+      beats: Object.values(beats),
+    }),
+  });
+}
+
+// ── fichiers et micro ────────────────────────────────────────────────
+async function envoyer(beat, quoi, fichier, nom) {
+  etat = await api(`/api/projets/${courant}/beats/${beat}/${quoi}`, {
+    method: "POST",
+    headers: { "X-Nom-Fichier": nom },
+    body: fichier,
+  });
+  rendre();
+  chargerListe();
+}
+
+function choisirFichier(accept) {
+  return new Promise(resolve => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = accept;
+    input.onchange = () => resolve(input.files[0] || null);
+    input.click();
+  });
+}
+
+async function actionBeat(action, beat, bouton) {
+  try {
+    if (action === "audio") {
+      const f = await choisirFichier("audio/*,video/*");
+      if (f) await envoyer(beat, "audio", f, f.name);
+    } else if (action === "visuel") {
+      const f = await choisirFichier("image/*,video/*");
+      if (f) await envoyer(beat, "visuel", f, f.name);
+    } else if (action === "del-audio" || action === "del-visuel") {
+      etat = await api(`/api/projets/${courant}/beats/${beat}/${action.slice(4)}`,
+        { method: "DELETE" });
+      rendre(); chargerListe();
+    } else if (action === "generer") {
+      await lancerTache(`/api/projets/${courant}/variantes`, `Génération · ${beat}`,
+                        { site: $("#site-gen").value, beats: [beat] });
+    } else if (action === "rec") {
+      await basculerMicro(beat, bouton);
+    }
+  } catch (e) { alert(e.message); }
+}
+
+async function basculerMicro(beat, bouton) {
+  if (enregistreur && beatEnCours === beat) {
+    enregistreur.stop();
+    return;
+  }
+  if (enregistreur) enregistreur.stop();
+  const flux = await navigator.mediaDevices.getUserMedia({ audio: true });
+  const morceaux = [];
+  enregistreur = new MediaRecorder(flux);
+  beatEnCours = beat;
+  enregistreur.ondataavailable = ev => morceaux.push(ev.data);
+  enregistreur.onstop = async () => {
+    flux.getTracks().forEach(t => t.stop());
+    enregistreur = null; beatEnCours = null;
+    const blob = new Blob(morceaux, { type: morceaux[0]?.type || "audio/webm" });
+    const ext = blob.type.includes("mp4") ? "m4a" : "webm";
+    try { await envoyer(beat, "audio", blob, `prise.${ext}`); }
+    catch (e) { alert(e.message); }
+  };
+  enregistreur.start();
+  bouton.classList.add("actif");
+  bouton.textContent = "■ Arrêter";
+}
+
+function extraireProgression(t) {
+  if (!t || !t.lignes || !t.lignes.length) return "";
+  for (let i = t.lignes.length - 1; i >= 0; i--) {
+    const l = (t.lignes[i] || "").trim();
+    if (!l) continue;
+    const mBloque = l.match(/🚫\s*BLOQUÉ.*reprise dans (\d+)s/i);
+    if (mBloque) return `🚫 bloqué (${mBloque[1]}s)`;
+    if (/🚫\s*BLOQUÉ/i.test(l)) return `🚫 bloqué (quota)`;
+    const mBeat = l.match(/^──\s+([\w-]+)/);
+    if (mBeat) return `plan ${mBeat[1]}`;
+    const mRang = l.match(/rangé\s*:\s*([\w.-]+)/);
+    if (mRang) return `plan ${mRang[1]} prêt`;
+    const mTent = l.match(/tentative\s*\((\d+\/\d+)\)/);
+    if (mTent) return `essai ${mTent[1]}`;
+    const mSeg = l.match(/(\d+)\s+segments/);
+    if (mSeg) return `${mSeg[1]} segments`;
+    const mIdee = l.match(/(\d+)\s+idées/);
+    if (mIdee) return `${mIdee[1]} idées`;
+  }
+  return "";
+}
+
+function colorerJournal(lignes) {
+  if (!lignes || !lignes.length) return "…";
+  return lignes.map(l => {
+    const esc = echapper(l);
+    if (l.includes("🚫 BLOQUÉ")) return `<div class="jl-bloque">${esc}</div>`;
+    if (l.startsWith("✖") || l.includes("abandonné") || l.includes("Echec") || l.includes("échec")) return `<div class="jl-erreur">${esc}</div>`;
+    if (l.startsWith("⚠")) return `<div class="jl-alerte">${esc}</div>`;
+    if (l.startsWith("──")) return `<div class="jl-beat">${esc}</div>`;
+    if (l.includes("variante") || l.includes("prête")) return `<div class="jl-succes">${esc}</div>`;
+    return `<div>${esc || "&nbsp;"}</div>`;
+  }).join("");
+}
+
+function trouverLigneBloque(t) {
+  if (!t || !t.lignes) return "";
+  for (let i = t.lignes.length - 1; i >= Math.max(0, t.lignes.length - 15); i--) {
+    if (t.lignes[i] && t.lignes[i].includes("🚫 BLOQUÉ")) return t.lignes[i];
+  }
+  return "";
+}
+
+function majBanniereBlocage(ligneBloque, estEnCours) {
+  let b = $("#banniere-blocage");
+  if (!b && $("#carte-journal")) {
+    b = document.createElement("div");
+    b.id = "banniere-blocage";
+    b.className = "banniere-blocage";
+    b.style.display = "none";
+    const carte = $("#carte-journal");
+    carte.insertBefore(b, $("#journal") || carte.firstChild);
+  }
+  if (!b) return;
+  if (ligneBloque && estEnCours) {
+    b.style.display = "flex";
+    b.innerHTML = `
+      <div style="font-size:22px;line-height:1">🚫</div>
+      <div style="flex:1">
+        <div style="font-weight:700;color:#fecdd3;margin-bottom:2px">Vibes a temporairement limité les requêtes (Rate limit / 429)</div>
+        <div style="font-size:12px;opacity:0.95">${echapper(ligneBloque)}</div>
+        <div style="font-size:11.5px;color:#fca5a5;margin-top:3px">Temporisation automatique en cours pour protéger le compte et reconstituer le quota.</div>
+      </div>`;
+  } else {
+    b.style.display = "none";
+  }
+}
+
+function mettreTitreParDefaut() {
+  if (courant && etat && etat.titre) {
+    document.title = `${etat.titre} · tokscript`;
+  } else {
+    document.title = "tokscript";
+  }
+}
+
+// ── tâches de fond ───────────────────────────────────────────────────
+async function lancerTache(route, libelle, corps) {
+  // On retient les boutons désactivés pour les rendre à l'identique. Désactiver
+  // tout le contenu puis le re-rendre au milieu laissait des boutons morts,
+  // sans moyen de les réveiller autrement qu'en rechargeant la page.
+  const boutons = [...$("#principal").querySelectorAll("button")]
+    .filter(b => !b.disabled);
+  boutons.forEach(b => b.disabled = true);
+  const rendreBoutons = () => boutons.forEach(b => { b.disabled = false; });
+  // Filet de sécurité : quoi qu'il arrive, les boutons reviennent.
+  const filet = setTimeout(rendreBoutons, 15000);
+  $("#carte-journal").style.display = "";
+  $("#titre-journal").textContent = libelle;
+  $("#journal").textContent = "…";
+  document.title = `⏳ [En cours] ${libelle} · tokscript`;
+  try {
+    const { tache } = await api(route, corps ? {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(corps),
+    } : { method: "POST" });
+    await suivre(tache);
+  } catch (e) {
+    document.title = `❌ [Échec] ${libelle} · tokscript`;
+    const dejaEnCours = /tâche tourne déjà/i.test(e.message);
+    $("#journal").textContent = dejaEnCours
+      ? "✖ " + e.message + "  →  utilise « ■ Arrêter » dans le bandeau en haut."
+      : "✖ " + e.message;
+  } finally {
+    clearTimeout(filet);
+    rendreBoutons();
+  }
+}
+
+async function suivre(id) {
+  for (;;) {
+    const t = await api(`/api/taches/${id}`);
+    const journal = $("#journal");
+    if (journal) {
+      journal.innerHTML = colorerJournal(t.lignes);
+      journal.scrollTop = journal.scrollHeight;
+    }
+    const prog = extraireProgression(t);
+    const ligneBloque = trouverLigneBloque(t);
+    majBanniereBlocage(ligneBloque, t.etat === "en cours");
+
+    if (t.etat === "en cours") {
+      if (ligneBloque) {
+        document.title = `🚫 [Bloqué] ${t.libelle}${prog ? ' (' + prog + ')' : ''} · tokscript`;
+      } else {
+        document.title = `⏳ [En cours] ${t.libelle}${prog ? ' (' + prog + ')' : ''} · tokscript`;
+      }
+    } else if (t.etat === "fini") {
+      majBanniereBlocage("", false);
+      document.title = `✅ [Terminé] ${t.libelle} · tokscript`;
+      setTimeout(() => {
+        if (document.title.startsWith("✅")) mettreTitreParDefaut();
+      }, 7000);
+      if (courant) etat = await api(`/api/projets/${courant}`);
+      if (t.etat === "fini" && typeof t.resultat === "string" && !t.resultat.startsWith("/")) {
+        await ouvrir(t.resultat);               // nouveau projet : son slug
+      } else if (courant) {
+        rendre();
+        $("#carte-journal").style.display = "";
+        $("#titre-journal").textContent = t.libelle;
+        const j = $("#journal");
+        if (j) {
+          j.innerHTML = colorerJournal(t.lignes);
+          j.scrollTop = j.scrollHeight;
+        }
+      }
+      await chargerListe();
+      return t;
+    } else if (t.etat === "échec") {
+      majBanniereBlocage("", false);
+      const estQuota = (t.lignes || []).some(l => l.includes("QUOTA") || l.includes("🚫 BLOQUÉ"));
+      if (estQuota) {
+        document.title = `🚫 [Quota dépassé] ${t.libelle} · tokscript`;
+      } else {
+        document.title = `❌ [Échec] ${t.libelle} · tokscript`;
+      }
+      if (courant) etat = await api(`/api/projets/${courant}`);
+      if (courant) {
+        rendre();
+        $("#carte-journal").style.display = "";
+        $("#titre-journal").textContent = t.libelle;
+        const j = $("#journal");
+        if (j) {
+          j.innerHTML = colorerJournal(t.lignes);
+          j.scrollTop = j.scrollHeight;
+        }
+      }
+      await chargerListe();
+      return t;
+    }
+    await new Promise(r => setTimeout(r, 700));
+  }
+}
+
+// ── création ─────────────────────────────────────────────────────────
+async function creer(vide) {
+  const sujet = $("#sujet").value.trim();
+  if (!sujet) return $("#sujet").focus();
+  $("#principal").innerHTML = `
+    <h1>Écriture du script</h1><div class="sous">${echapper(sujet)}</div>
+    <div class="carte" id="carte-journal"><label id="titre-journal">Journal</label>
+    <div class="journal" id="journal">…</div></div>`;
+  try {
+    const { tache } = await api("/api/projets", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sujet, angle: $("#angle").value, modele: $("#modele").value,
+                             duree: Number($("#duree").value),
+                             cadre: $("#cadre").value,
+                             cta: $("#cta").value,
+                             notes: $("#notes").value.trim(),
+                             format: $("#format").value, vide }),
+    });
+    const t = await suivre(tache);
+    if (t.etat === "échec") return;
+    $("#sujet").value = "";
+  } catch (e) {
+    $("#journal").textContent = "✖ " + e.message;
+  }
+}
+
+let SITE_CHOISI = "vibes";
+
+async function verifierStudio(silencieux = false) {
+  const badge = $("#badge-studio");
+  const alerte = $("#alerte-studio-bloque");
+  const select = $("#site-gen");
+  if (!badge || !select) return;
+  const site = select.value || "vibes";
+  const urlProjet = ($("#studio-url") ? $("#studio-url").value : "") || (etat?.studios?.[site] || "");
+  if (!silencieux) {
+    badge.className = "badge";
+    badge.style.background = "";
+    badge.style.color = "";
+    badge.style.borderColor = "";
+    badge.textContent = "⏳ Test…";
+  }
+  try {
+    const q = urlProjet ? `?url=${encodeURIComponent(urlProjet)}` : "";
+    const res = await api(`/api/sites/${site}/statut${q}`);
+    if (res.bloque || res.motif === "quota") {
+      badge.className = "badge alerte";
+      badge.style.background = "#450a0a";
+      badge.style.color = "#fca5a5";
+      badge.style.borderColor = "#ef4444";
+      badge.textContent = "🚫 Bloqué (Rate Limit)";
+      badge.title = res.detail || "Limite de requêtes atteinte côté Vibes";
+      if (alerte) {
+        alerte.style.display = "flex";
+        alerte.innerHTML = `
+          <div style="font-size:22px;line-height:1">🚫</div>
+          <div style="flex:1">
+            <div style="font-weight:700;color:#fecdd3;margin-bottom:2px">Studio ${echapper(res.site || site)} bloqué (Rate Limit / Trop de demandes)</div>
+            <div style="font-size:12px;opacity:0.95">${echapper(res.detail || "Limite de requêtes atteinte.")}</div>
+            <div style="font-size:11.5px;color:#fca5a5;margin-top:3px">Tokscript temporise pour reconstituer le quota. Attendez 3 à 5 minutes avant de relancer.</div>
+          </div>`;
+      }
+    } else if (res.utilisable) {
+      badge.className = "badge ok";
+      badge.style.background = "#064e3b";
+      badge.style.color = "#a7f3d0";
+      badge.style.borderColor = "#10b981";
+      badge.textContent = "🟢 Prêt";
+      badge.title = res.detail || "Studio accessible et prêt";
+      if (alerte) alerte.style.display = "none";
+    } else if (res.motif === "navigateur") {
+      badge.className = "badge";
+      badge.style.background = "#1c212a";
+      badge.style.color = "#94a3b8";
+      badge.style.borderColor = "#334155";
+      badge.textContent = "⚪ Chrome fermé";
+      badge.title = res.detail || "Chrome n'est pas lancé sur le port 9222";
+      if (alerte) alerte.style.display = "none";
+    } else {
+      badge.className = "badge alerte";
+      badge.style.background = "#241f05";
+      badge.style.color = "var(--accent)";
+      badge.style.borderColor = "#5a4d12";
+      badge.textContent = `⚠️ ${res.motif || "À vérifier"}`;
+      badge.title = res.detail || "";
+      if (alerte) alerte.style.display = "none";
+    }
+  } catch (err) {
+    if (!silencieux) {
+      badge.className = "badge alerte";
+      badge.textContent = "✖ Erreur";
+      badge.title = err.message;
+    }
+  }
+}
+
+async function chargerSites() {
+  const select = $("#site-gen");
+  if (!select) return;
+  const sites = await api("/api/sites");
+  select.innerHTML = sites.map(s =>
+    `<option value="${s.cle}"${s.cle === SITE_CHOISI ? " selected" : ""}>${
+      echapper(s.nom)}${s.pret ? "" : " (sélecteurs à régler)"}</option>`).join("");
+  select.onchange = () => {
+    SITE_CHOISI = select.value;
+    verifierStudio(false);
+  };
+  verifierStudio(true);
+}
+
+// ── idées ────────────────────────────────────────────────────────────
+async function chargerIdees() {
+  const liste = await api("/api/idees");
+  const puces = { facile: "●", moyen: "◐", difficile: "○" };
+  $("#liste-idees").innerHTML = liste.map((idee, i) => `
+    <div class="idee">
+      <b><span class="puce ${idee.tournage}">${puces[idee.tournage]}</span>
+         ${echapper(idee.sujet)}</b>
+      <i>« ${echapper(idee.hook)} »</i>
+      <button class="mini" data-idee="${i + 1}" style="width:100%">Écrire le script</button>
+    </div>`).join("");
+  $("#liste-idees").querySelectorAll("[data-idee]").forEach(b => b.onclick = async () => {
+    b.disabled = true;
+    const { tache } = await api("/api/idees/prendre", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ index: Number(b.dataset.idee),
+                             duree: Number($("#duree").value),
+                             format: $("#format").value }),
+    });
+    $("#principal").innerHTML = `<h1>Écriture du script</h1>
+      <div class="carte" id="carte-journal"><label id="titre-journal">Journal</label>
+      <div class="journal" id="journal">…</div></div>`;
+    await suivre(tache);
+  });
+}
+
+// « Des idées ? » : ouvre le panneau et lance la proposition pour ce format.
+$("#btn-suggerer").onclick = () => {
+  const panneau = $("#idees-ouvertes");
+  if (panneau) panneau.open = true;
+  $("#btn-idees").click();
+};
+
+$("#btn-idees").onclick = async () => {
+  $("#liste-idees").innerHTML = `<div class="aide">Recherche de sujets…</div>`;
+  document.title = "⏳ [En cours] Recherche de sujets · tokscript";
+  try {
+    const { tache } = await api("/api/idees", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ theme: $("#theme").value, nombre: 8,
+                             format: $("#format").value }),
+    });
+    const t = await suivre(tache);
+    if (t && t.etat === "échec") {
+      $("#liste-idees").innerHTML = `<div class="aide">✖ ${echapper(t.lignes.slice(-1)[0] || "échec")}</div>`;
+    } else {
+      await chargerIdees();
+    }
+  } catch (e) {
+    document.title = "❌ [Échec] Recherche de sujets · tokscript";
+    $("#liste-idees").innerHTML = `<div class="aide">✖ ${e.message}</div>`;
+  }
+};
+
+$("#btn-idees-prompt").onclick = async () => {
+  const { prompt } = await api(`/api/prompt-idees?theme=${encodeURIComponent($("#theme").value)}`
+    + `&format=${$("#format").value}`);
+  await navigator.clipboard.writeText(prompt);
+  $("#liste-idees").innerHTML = `<div class="aide">Prompt copié. Colle la réponse
+    dans « Mode manuel » ci-dessus, elle sera lue comme une liste d'idées.</div>`;
+};
+
+$("#btn-prompt").onclick = async () => {
+  const sujet = $("#sujet").value.trim();
+  if (!sujet) return $("#sujet").focus();
+  const etatManuel = $("#etat-manuel");
+  try {
+    const { prompt } = await api(`/api/prompt?sujet=${encodeURIComponent(sujet)}`
+      + `&angle=${encodeURIComponent($("#angle").value)}&duree=${$("#duree").value}`);
+    await navigator.clipboard.writeText(prompt);
+    etatManuel.textContent = "Prompt copié. Colle-le dans ton invite agy.";
+  } catch (e) { etatManuel.textContent = "✖ " + e.message; }
+};
+
+$("#btn-reponse").onclick = async () => {
+  const sujet = $("#sujet").value.trim(), reponse = $("#reponse").value;
+  const etatManuel = $("#etat-manuel");
+  if (!sujet) return $("#sujet").focus();
+  if (!reponse.trim()) return $("#reponse").focus();
+  etatManuel.textContent = "Lecture…";
+  try {
+    const { slug } = await api("/api/projets/depuis-reponse", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sujet, reponse, duree: Number($("#duree").value),
+                             format: $("#format").value }),
+    });
+    $("#reponse").value = ""; $("#sujet").value = "";
+    etatManuel.textContent = "";
+    await ouvrir(slug);
+  } catch (e) { etatManuel.textContent = "✖ " + e.message; }
+};
+
+$("#btn-transcript").onclick = async () => {
+  const f = await choisirFichier(".srt,.vtt,.txt,.md,text/plain");
+  if (!f) return;
+  $("#principal").innerHTML = `<h1>Lecture du transcript</h1>
+    <div class="sous">${echapper(f.name)}</div>
+    <div class="carte" id="carte-journal"><label id="titre-journal">Journal</label>
+    <div class="journal" id="journal">…</div></div>`;
+  try {
+    const { tache } = await api("/api/transcript", {
+      method: "POST",
+      headers: { "X-Nom-Fichier": f.name, "X-Duree": $("#duree").value,
+                 "X-Format": $("#format").value },
+      body: f,
+    });
+    await suivre(tache);
+  } catch (e) { $("#journal").textContent = "✖ " + e.message; }
+};
+
+$("#btn-transcript-texte").onclick = async () => {
+  const texte = $("#transcript-texte").value;
+  if (texte.trim().length < 80) return $("#transcript-texte").focus();
+  $("#principal").innerHTML = `<h1>Lecture du transcript</h1>
+    <div class="carte" id="carte-journal"><label id="titre-journal">Journal</label>
+    <div class="journal" id="journal">…</div></div>`;
+  try {
+    const { tache } = await api("/api/transcript-texte", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ texte, duree: Number($("#duree").value),
+                             format: $("#format").value }),
+    });
+    $("#transcript-texte").value = "";
+    await suivre(tache);
+  } catch (e) { $("#journal").textContent = "✖ " + e.message; }
+};
+
+$("#btn-creer").onclick = () => creer(false);
+$("#btn-vide").onclick = () => creer(true);
+let FORMATS = [];
+
+async function chargerFormats() {
+  FORMATS = await api("/api/formats");
+  $("#format").innerHTML = FORMATS.map(f =>
+    `<option value="${f.cle}">${echapper(f.nom)}</option>`).join("");
+  $("#format").onchange = appliquerFormat;
+  appliquerFormat();
+}
+
+// Chaque format a la durée et le thème qui lui vont : inutile de les redemander.
+function appliquerFormat() {
+  const f = FORMATS.find(x => x.cle === $("#format").value);
+  if (!f) return;
+  const duree = $("#duree");
+  const voulue = String(f.duree_conseillee);
+  // La durée conseillée d'un format n'est pas forcément dans la liste : on l'y
+  // ajoute plutôt que de laisser le champ vide, ce qui ferait repartir
+  // l'écriture sur la durée par défaut du serveur.
+  if (![...duree.options].some(o => o.value === voulue)) {
+    duree.insertAdjacentHTML("beforeend", `<option value="${voulue}">${voulue} s</option>`);
+  }
+  duree.value = voulue;
+  // Le thème suit le format, sauf s'il a été écrit à la main.
+  const themes = FORMATS.map(x => x.theme_idees).filter(Boolean);
+  const theme = $("#theme");
+  if (!theme.value || themes.includes(theme.value)) theme.value = f.theme_idees || "";
+}
+
+// Le CLI d'écriture est un réglage de la chaîne, pas d'une génération : on le
+// garde côté serveur pour que la ligne de commande et l'interface s'accordent.
+async function chargerMoteur() {
+  try {
+    const e = await api("/api/moteur");
+    $("#moteur").innerHTML = e.moteurs.map(m =>
+      `<option value="${m.cle}"${m.cle === e.moteur ? " selected" : ""}>${echapper(m.nom)}</option>`
+    ).join("");
+    $("#moteur").onchange = basculerMoteur;
+  } catch (err) {
+    $("#aide-moteur").textContent = "Moteur non lisible : " + err.message;
+  }
+}
+
+async function basculerMoteur() {
+  const aide = $("#aide-moteur");
+  const avant = aide.textContent;
+  try {
+    const r = await api("/api/moteur", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ moteur: $("#moteur").value }),
+    });
+    aide.textContent = `Actif : ${r.moteur}. Vaut pour toute la chaîne.`;
+  } catch (err) {
+    aide.textContent = "Bascule refusée : " + err.message;
+    setTimeout(() => { aide.textContent = avant; chargerMoteur(); }, 2500);
+  }
+}
+
+// L'état de génération vit hors du contenu de la page : il survit aux
+// re-rendus, et reste visible quel que soit l'écran où tu te trouves.
+async function surveillerTaches() {
+  const barre = $("#barre-taches");
+  try {
+    const liste = await api("/api/taches");
+    if (!liste.length) { barre.hidden = true; barre.innerHTML = ""; barre.classList.remove("bloque"); return; }
+    barre.hidden = false;
+    const yaBlocage = liste.some(t => t.bloque || (t.derniere_ligne && t.derniere_ligne.includes("🚫 BLOQUÉ")));
+    if (yaBlocage) {
+      barre.classList.add("bloque");
+    } else {
+      barre.classList.remove("bloque");
+    }
+    barre.innerHTML = liste.map(t => {
+      const min = Math.floor(t.depuis / 60), sec = t.depuis % 60;
+      const duree = min ? `${min} min ${String(sec).padStart(2, "0")} s` : `${sec} s`;
+      const bloque = t.bloque || (t.derniere_ligne && t.derniere_ligne.includes("🚫 BLOQUÉ"));
+      if (bloque) {
+        return `<span>🚫 <b style="color:#fecdd3">VIBES BLOQUÉ (Rate limit)</b> · <b>${echapper(t.libelle)}</b> · ${echapper(t.derniere_ligne || 'pause en cours…')}</span>` +
+          (t.arret_demande ? " · arrêt demandé…" : `<button data-arreter="${t.id}">■ Arrêter</button>`);
+      }
+      return `<span>⏳ <b>${echapper(t.libelle)}</b> · ${duree}${
+        t.arret_demande ? " · arrêt demandé, fin de l'étape en cours…" : ""}</span>` +
+        (t.arret_demande ? "" : `<button data-arreter="${t.id}">■ Arrêter</button>`);
+    }).join("");
+    barre.querySelectorAll("[data-arreter]").forEach(b =>
+      b.onclick = async () => {
+        b.disabled = true; b.textContent = "arrêt demandé…";
+        try { await api(`/api/taches/${b.dataset.arreter}/arreter`, { method: "POST" }); }
+        catch (e) { b.textContent = "✕ " + e.message; }
+      });
+  } catch { barre.hidden = true; }
+}
+setInterval(surveillerTaches, 2000);
+surveillerTaches();
+
+const btnSon = $("#btn-son");
+if (btnSon) {
+  let modeSon = 0;
+  const modes = [
+    { genre: "succes", label: "🔔 Bip Succès" },
+    { genre: "etape", label: "🔔 Bip Étape" },
+    { genre: "bloque", label: "🚫 Bip Blocage" }
+  ];
+  btnSon.onclick = async () => {
+    const cur = modes[modeSon % modes.length];
+    modeSon++;
+    btnSon.textContent = cur.label;
+    try {
+      await api("/api/bip", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ genre: cur.genre })
+      });
+    } catch (e) {}
+    setTimeout(() => { if (btnSon) btnSon.textContent = "🔔 Bips actifs"; }, 1400);
+  };
+}
+
+chargerMoteur();
+chargerFormats();
+chargerListe();
+chargerIdees();
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+{
+  "titre": "Never Reuse the Same Password",
+  "angle": "pourquoi",
+  "accroche_ecran": "STOP REUSING THE SAME PASSWORD",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "locuteur": "apprenti",
+      "texte": "Master, did you know using one password unlocks every single door we own?",
+      "texte_ecran": "YOUR ACCOUNTS AT RISK",
+      "visuel": "L'apprenti montre l'écran d'un smartphone illuminé d'une alerte de sécurité rouge.",
+      "texte_en": "",
+      "variante": "hook_0.mp4"
+    },
+    {
+      "id": "b1",
+      "role": "retention",
+      "locuteur": "maitre",
+      "texte": "Worst habit ever. You're handing the same brass key to your house, your car, and your mailbox.",
+      "texte_ecran": "ONE KEY FOR EVERYTHING",
+      "visuel": "Le maître présente une unique clé en métal posée au creux de sa paume.",
+      "texte_en": "",
+      "variante": "b1_2.mp4"
+    },
+    {
+      "id": "r1",
+      "role": "relance",
+      "locuteur": "apprenti",
+      "texte": "Come on, no thief is breaking into an empty mailbox!",
+      "texte_ecran": "NO VALUE FOR THIEVES",
+      "visuel": "L'apprenti hausse les épaules avec un sourire sceptique.",
+      "texte_en": "",
+      "variante": "r1_2.mp4"
+    },
+    {
+      "id": "b2",
+      "role": "retention",
+      "locuteur": "maitre",
+      "texte": "Think again. Hackers don't hit your bank first—they go after some random cooking forum with zero security.",
+      "texte_ecran": "THE WEAKEST LINK",
+      "visuel": "Gros plan sur un cadenas rouillé qui cède sous une simple pesée.",
+      "texte_en": "",
+      "variante": "b2_0.mp4"
+    },
+    {
+      "id": "r2",
+      "role": "relance",
+      "locuteur": "apprenti",
+      "texte": "So they steal my login there and use it to break into my bank next?",
+      "texte_ecran": "DOMINO EFFECT ATTACK",
+      "visuel": "L'apprenti regarde son écran, soudain inquiet, les yeux écarquillés.",
+      "texte_en": "",
+      "variante": "r2_1.mp4"
+    },
+    {
+      "id": "b3",
+      "role": "retention",
+      "locuteur": "maitre",
+      "texte": "Exactly. Automated bots test your email and that stolen password across ten thousand major sites in seconds.",
+      "texte_ecran": "HACKER BOTS AT WORK",
+      "visuel": "Animation rythmée de plusieurs portes virtuelles qui se déverrouillent l'une après l'autre.",
+      "texte_en": "",
+      "variante": "b3_1.mp4"
+    },
+    {
+      "id": "r3",
+      "role": "relance",
+      "locuteur": "apprenti",
+      "texte": "Nobody's brain can memorize fifty random sixteen-character passwords!",
+      "texte_ecran": "IMPOSSIBLE TO REMEMBER",
+      "visuel": "L'apprenti prend sa tête entre ses mains, dépassé par un nuage de symboles.",
+      "texte_en": "",
+      "variante": "r3_1.mp4"
+    },
+    {
+      "id": "b4",
+      "role": "retention",
+      "locuteur": "maitre",
+      "texte": "You don't need to memorize them all—you just need a trusted digital vault.",
+      "texte_ecran": "A DIGITAL VAULT",
+      "visuel": "Le maître esquisse de ses mains le contour d'un coffre blindé miniature.",
+      "texte_en": "",
+      "variante": "b4_2.mp4"
+    },
+    {
+      "id": "r4",
+      "role": "relance",
+      "locuteur": "apprenti",
+      "texte": "How does this vault protect me online without having to remember each one?",
+      "texte_ecran": "HOW DOES IT WORK",
+      "visuel": "L'apprenti s'approche, attentif et curieux de découvrir la méthode.",
+      "texte_en": "",
+      "variante": "r4_0.mp4"
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "locuteur": "maitre",
+      "texte": "A password manager creates and autofills unique passwords everywhere—you only remember one master passphrase.",
+      "texte_ecran": "PASSWORD MANAGERS DO EVERYTHING",
+      "visuel": "Le coffre blindé s'ouvre pour distribuer des clés différentes à chaque serrure.",
+      "texte_en": "",
+      "variante": "reveal_1.mp4"
+    },
+    {
+      "id": "cta",
+      "role": "cta",
+      "locuteur": "apprenti",
+      "texte": "How many accounts share the exact same password right now? Drop a comment below, and follow for weekly tips to lock down your phone.",
+      "texte_ecran": "HOW MANY SITES",
+      "visuel": "L'apprenti pointe la zone des commentaires avec un regard complice.",
+      "texte_en": "",
+      "variante": "cta_2.mp4"
+    }
+  ],
+  "_note_structure": "les rôles et leur nombre suivent la structure imposée plus haut",
+  "legende": "One data leak on an old forgotten site is all it takes to compromise every account you own. Here is the golden rule to keep your logins secure for good.",
+  "hashtags": [
+    "#cybersecurity",
+    "#passwordmanager",
+    "#techtips",
+    "#dataprivacy",
+    "#securitytips"
+  ],
+  "seo": {
+    "titre_publication": "Why You Should Never Reuse Passwords (And What to Do Instead)",
+    "mot_cle_principal": "never reuse passwords",
+    "requetes": [
+      "why you should never reuse passwords",
+      "credential stuffing explained",
+      "best password manager for beginners",
+      "how to stop reusing passwords",
+      "how do hackers crack passwords"
+    ],
+    "description": "Reusing the same password puts all your online accounts in immediate danger through credential stuffing. Here's why you need a password manager today.",
+    "texte_couverture": "NEVER REUSE PASSWORDS"
+  },
+  "a_verifier": [
+    "L'attaque par bourrage d'identifiants (credential stuffing) teste automatiquement des listes d'identifiants fuités sur une multitude d'autres plateformes.",
+    "Un gestionnaire de mots de passe chiffre la base de données localement à l'aide d'un mot de passe maître que l'utilisateur est le seul à détenir."
+  ],
+  "duree_cible_s": 60,
+  "format": "tech-duo",
+  "slug": "never-reuse-the-same-password-en-us",
+  "sujet": "Don't use the same password everywhere",
+  "cree_le": "2026-09-26",
+  "studios": {
+    "vibes": "https://vibes.ai/projects/d1ffcf63-ecf6-4d71-9d80-4723ac2795e4"
+  },
+  "langue": "en-US",
+  "traduit_de": "ne-jamais-reutiliser-le-meme-mot-de-passe"
+}

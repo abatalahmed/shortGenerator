@@ -1,0 +1,103 @@
+{
+  "date": "2026-09-28",
+  "idees": [
+    {
+      "sujet": "Pourquoi les toilettes des avions et des trains ne se remplissent jamais",
+      "angle": "jamais-explique",
+      "hook": "Tu t'es déjà demandé où va vraiment ce que tu jettes dans les toilettes d'un avion ?",
+      "pourquoi": "Tout le monde a pris l'avion mais personne n'a compris le système à vide sous ses pieds",
+      "tournage": "moyen",
+      "materiel": [
+        "coupe d'une cuvette d'avion",
+        "schéma du tuyau sous vide",
+        "réservoir de rétention",
+        "comparaison avec une chasse d'eau classique"
+      ]
+    },
+    {
+      "sujet": "Le micro-ondes ne cuit pas de l'intérieur vers l'extérieur",
+      "angle": "mythe-ou-realite",
+      "hook": "On t'a menti : le micro-ondes ne chauffe pas ton plat de l'intérieur vers l'extérieur",
+      "pourquoi": "Idée reçue universelle qui se démonte avec un simple schéma des ondes",
+      "tournage": "facile",
+      "materiel": [
+        "four micro-ondes en coupe",
+        "flèches montrant les ondes qui pénètrent sur quelques centimètres",
+        "assiette avec centre encore froid"
+      ]
+    },
+    {
+      "sujet": "Une échelle appuyée contre un mur peut glisser même verrouillée par le poids du corps",
+      "angle": "le-sais-tu",
+      "hook": "Monter sur une échelle en respectant la règle du 1 pour 4, voilà pourquoi ça change tout",
+      "pourquoi": "Sujet sécurité maison très concret, contre-intuitif car on pense que son poids suffit à stabiliser",
+      "tournage": "moyen",
+      "materiel": [
+        "échelle contre un mur",
+        "angle mesuré au sol",
+        "démonstration du glissement du pied",
+        "règle graduée 1 pour 4"
+      ]
+    },
+    {
+      "sujet": "Le miel ne périme jamais, même après des siècles",
+      "angle": "le-sais-tu",
+      "hook": "Il existe du miel comestible vieux de plus de 3000 ans, retrouvé dans des tombes égyptiennes",
+      "pourquoi": "Fait archéologique vérifiable, visuel et bluffant sur un aliment du quotidien",
+      "tournage": "facile",
+      "materiel": [
+        "pot de miel",
+        "comparaison avec une jarre égyptienne stylisée",
+        "cristallisation du miel montrée en gros plan"
+      ]
+    },
+    {
+      "sujet": "Une prise électrique européenne n'a pas de sens obligatoire à l'insertion",
+      "angle": "mythe-ou-realite",
+      "hook": "Regarde bien : est-ce que ta prise a vraiment un seul sens pour rentrer ?",
+      "pourquoi": "Objet manipulé chaque jour dont personne ne remet en question le fonctionnement",
+      "tournage": "facile",
+      "materiel": [
+        "prise secteur ronde française",
+        "fiche mâle tournée dans les deux sens",
+        "gros plan sur les broches symétriques"
+      ]
+    },
+    {
+      "sujet": "Les autruches ne mettent jamais la tête dans le sable",
+      "angle": "mythe-ou-realite",
+      "hook": "L'autruche qui cache sa tête dans le sable, ça n'a jamais existé",
+      "pourquoi": "Expression connue de tous, image mentale fausse à corriger visuellement",
+      "tournage": "moyen",
+      "materiel": [
+        "autruche debout tête haute",
+        "autruche couchée cou à plat au sol pour couver",
+        "comparaison avec l'image populaire fausse"
+      ]
+    },
+    {
+      "sujet": "Le côté rugueux de l'aluminium n'a aucune différence de cuisson avec le côté brillant",
+      "angle": "mythe-ou-realite",
+      "hook": "Papier aluminium : le côté brillant contre les aliments, vraiment obligatoire ?",
+      "pourquoi": "Geste répété dans toutes les cuisines sans jamais être questionné",
+      "tournage": "facile",
+      "materiel": [
+        "rouleau de papier aluminium",
+        "les deux faces mises côte à côte",
+        "plat enveloppé des deux façons"
+      ]
+    },
+    {
+      "sujet": "Un billet de banque déchiré en deux reste un billet valable",
+      "angle": "le-sais-tu",
+      "hook": "Ton billet est déchiré en deux, tu crois qu'il ne vaut plus rien ?",
+      "pourquoi": "Angoisse commune et concrète, avec une règle simple et vérifiable à montrer",
+      "tournage": "moyen",
+      "materiel": [
+        "billet déchiré en deux morceaux",
+        "les deux morceaux recollés ensemble",
+        "comparaison avec un billet trop incomplet"
+      ]
+    }
+  ]
+}

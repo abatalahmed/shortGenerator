@@ -1,0 +1,150 @@
+{
+  "titre": "Faut-il rincer avant le lave-vaisselle",
+  "angle": "mythe-ou-realite",
+  "accroche_ecran": "ARRÊTE DE RINCER TA VAISSELLE",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "locuteur": "apprenti",
+      "texte": "Arrête immédiatement de rincer ta vaisselle avant de la mettre en machine.",
+      "texte_ecran": "STOP AU PRÉ-LAVAGE",
+      "visuel": "L'apprenti s'apprête à passer une assiette sous le robinet, puis s'arrête net face caméra.",
+      "texte_en": "",
+      "variante": "hook_2.mp4"
+    },
+    {
+      "id": "b1",
+      "role": "retention",
+      "locuteur": "maitre",
+      "texte": "Pourtant, tout le monde s'obstine à passer chaque assiette sous le robinet en pensant aider son appareil.",
+      "texte_ecran": "UN RÉFLEXE INUTILE",
+      "visuel": "Le maître s'approche, entrouvre le lave-vaisselle et esquisse un sourire entendu.",
+      "texte_en": "",
+      "variante": "b1_1.mp4"
+    },
+    {
+      "id": "r1",
+      "role": "relance",
+      "locuteur": "apprenti",
+      "texte": "Mais si on ne prépare pas la vaisselle, la sauce tomate séchée va coller sur tous les verres !",
+      "texte_ecran": "PEUR DES TACHES",
+      "visuel": "L'apprenti brandit une assiette maculée de sauce séchée avec un regard inquiet.",
+      "texte_en": "",
+      "variante": "r1_1.mp4"
+    },
+    {
+      "id": "b2",
+      "role": "retention",
+      "locuteur": "maitre",
+      "texte": "C'est faux. Les détergents actuels renferment des enzymes actives conçues expressément pour s'attaquer à la graisse et aux féculents.",
+      "texte_ecran": "ENZYMES DE NETTOYAGE",
+      "visuel": "Le maître montre une pastille de lavage entre ses doigts, pointant sa structure bi-matière.",
+      "texte_en": "",
+      "variante": "b2_0.mp4"
+    },
+    {
+      "id": "r2",
+      "role": "relance",
+      "locuteur": "apprenti",
+      "texte": "Mais si nos assiettes sont déjà immaculées, sur quoi ces enzymes vont-elles travailler au juste ?",
+      "texte_ecran": "OÙ VONT-ELLES",
+      "visuel": "L'apprenti examine la pastille avec perplexité avant de regarder à nouveau son assiette.",
+      "texte_en": "",
+      "variante": "r2_0.mp4"
+    },
+    {
+      "id": "b3",
+      "role": "retention",
+      "locuteur": "maitre",
+      "texte": "C'est comme frotter une gomme sur une feuille vierge : sans saleté à décomposer, les détergents agressent directement vos verres.",
+      "texte_ecran": "VERRES BLANCHIS",
+      "visuel": "Le maître sort un verre blanchi par l'usure prématurée et le place sous la lumière.",
+      "texte_en": "",
+      "variante": "b3_0.mp4"
+    },
+    {
+      "id": "r3",
+      "role": "relance",
+      "locuteur": "apprenti",
+      "texte": "D'accord pour les verres, mais les filtres de la machine ne vont-ils pas s'obstruer sans rinçage ?",
+      "texte_ecran": "FILTRES BOUCHÉS",
+      "visuel": "L'apprenti désigne du doigt le fond du tambour où se situe le filtre métallique.",
+      "texte_en": "",
+      "variante": "r3_0.mp4"
+    },
+    {
+      "id": "b4",
+      "role": "retention",
+      "locuteur": "maitre",
+      "texte": "Absolument pas, il suffit de racler. Les lave-vaisselle modernes intègrent un capteur optique qui analyse la saleté dans l'eau.",
+      "texte_ecran": "CAPTEUR DE TURBIDITÉ",
+      "visuel": "Le maître fait tourner le bras de lavage inférieur et désigne l'emplacement du capteur optique.",
+      "texte_en": "",
+      "variante": "b4_0.mp4"
+    },
+    {
+      "id": "r4",
+      "role": "relance",
+      "locuteur": "apprenti",
+      "texte": "Attends un peu : si le capteur voit une eau limpide dès le début, que décide-t-il ?",
+      "texte_ecran": "LE VRAI PIÈGE",
+      "visuel": "L'apprenti sursaute, les yeux grands ouverts face à la logique du maître.",
+      "texte_en": "",
+      "variante": "r4_1.mp4"
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "locuteur": "maitre",
+      "texte": "Le capteur croit la vaisselle propre : la machine abrège son cycle, baisse sa température, et tes plats ressortent bien plus sales.",
+      "texte_ecran": "LAVAGE AU RABAIS",
+      "visuel": "Le maître referme la porte de la machine d'un coup sec en acquiesçant d'un air victorieux.",
+      "texte_en": "",
+      "variante": "reveal_2.mp4"
+    },
+    {
+      "id": "cta",
+      "role": "cta",
+      "locuteur": "apprenti",
+      "texte": "Tu passes encore tes assiettes à l'eau ou tu les racles seulement avec ta fourchette ? On démonte une habitude maison chaque semaine.",
+      "texte_ecran": "TON AVIS EN COMMENTAIRE",
+      "visuel": "L'apprenti repose l'assiette directement dans le panier et s'adresse franchement à la caméra.",
+      "texte_en": "",
+      "variante": "cta_0.mp4"
+    }
+  ],
+  "_note_structure": "les rôles et leur nombre suivent la structure imposée plus haut",
+  "legende": "Rincer ses assiettes avant le lave-vaisselle est la pire chose à faire. Voici pourquoi ton appareil lave moins bien quand tu veux trop l'aider.",
+  "hashtags": [
+    "#astucemaison",
+    "#lavevaisselle",
+    "#vraioufaux",
+    "#electromenager",
+    "#habitudes"
+  ],
+  "seo": {
+    "titre_publication": "Faut-il rincer avant le lave-vaisselle ?",
+    "mot_cle_principal": "rincer vaisselle lave vaisselle",
+    "requetes": [
+      "faut il rincer la vaisselle avant de la mettre au lave vaisselle",
+      "pourquoi ne pas rincer la vaisselle",
+      "capteur saleté lave vaisselle fonctionnement",
+      "verre blanc lave vaisselle cause"
+    ],
+    "description": "Faut-il vraiment rincer sa vaisselle avant le lave-vaisselle ? Les capteurs optiques et les enzymes des détergents modernes fonctionnent à l'envers quand les assiettes sont déjà passées sous l'eau. Découvrez le bon geste pour une vaisselle impeccable sans gaspiller d'eau.",
+    "texte_couverture": "NE RINCE PLUS RIEN"
+  },
+  "a_verifier": [
+    "Présence et fonctionnement des capteurs de turbidité sur les modèles de lave-vaisselle récents",
+    "Rôle des enzymes (protéases et amylases) des détergents et risque de corrosion du verre sans souillures"
+  ],
+  "duree_cible_s": 60,
+  "format": "tech-duo",
+  "slug": "faut-il-rincer-avant-le-lave-vaisselle",
+  "sujet": "Rincer ses assiettes avant le lave-vaisselle",
+  "cree_le": "2026-09-28",
+  "studios": {
+    "vibes": "https://vibes.ai/projects/235599ce-c570-4986-b8a0-c6a9b6322817"
+  }
+}

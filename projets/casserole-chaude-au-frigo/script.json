@@ -1,0 +1,140 @@
+{
+  "titre": "Casserole chaude au frigo",
+  "angle": "pourquoi",
+  "accroche_ecran": "NE FAIS JAMAIS ÇA",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "locuteur": "apprenti",
+      "texte": "Maître, ma casserole chaude direct au frigo, grosse erreur ?",
+      "texte_ecran": "ERREUR FATALE",
+      "visuel": "Plan rapide : une casserole encore fumante posée dans un frigo ouvert, zoom sur la vapeur.",
+      "texte_en": "",
+      "variante": "hook_2.mp4"
+    },
+    {
+      "id": "b1",
+      "role": "retention",
+      "locuteur": "maitre",
+      "texte": "Oui, et ce n'est pas une question de propreté, c'est une question de température.",
+      "texte_ecran": "PAS DE L'HYGIÈNE",
+      "visuel": "Le maître pointe un thermomètre imaginaire dans les airs.",
+      "texte_en": "",
+      "variante": "r2_8.mp4"
+    },
+    {
+      "id": "b2",
+      "role": "retention",
+      "locuteur": "apprenti",
+      "texte": "Mais elle refroidit plus vite au frigo, non ? C'est plus prudent.",
+      "texte_ecran": "FAUX RÉFLEXE",
+      "visuel": "L'apprenti hausse les épaules, perplexe.",
+      "texte_en": "",
+      "variante": "r2_4.mp4"
+    },
+    {
+      "id": "r1",
+      "role": "relance",
+      "locuteur": "maitre",
+      "texte": "C'est l'inverse. Imagine ton frigo comme une petite salle bondée où tout le monde doit rester au frais.",
+      "texte_ecran": "UNE SALLE BONDÉE",
+      "visuel": "Illustration simple : des aliments représentés comme des personnes serrées dans une pièce.",
+      "texte_en": "",
+      "variante": "r1_1.mp4"
+    },
+    {
+      "id": "b3",
+      "role": "retention",
+      "locuteur": "maitre",
+      "texte": "Tu ouvres la porte et tu jettes une casserole brûlante au milieu. Toute la pièce se réchauffe d'un coup.",
+      "texte_ecran": "CHALEUR PARTOUT",
+      "visuel": "Animation : une vague de chaleur rouge se propage depuis la casserole vers les autres aliments.",
+      "texte_en": "",
+      "variante": "b3_3.mp4"
+    },
+    {
+      "id": "r2",
+      "role": "relance",
+      "locuteur": "apprenti",
+      "texte": "Mais ça reste quelques minutes, le frigo doit s'en remettre vite, non ?",
+      "texte_ecran": "QUELQUES MINUTES ?",
+      "visuel": "L'apprenti regarde sa montre, hésitant.",
+      "texte_en": "",
+      "variante": "r2_4.mp4"
+    },
+    {
+      "id": "b4",
+      "role": "retention",
+      "locuteur": "maitre",
+      "texte": "Certains frigos mettent plusieurs heures à retrouver leur température normale.",
+      "texte_ecran": "PLUSIEURS HEURES",
+      "visuel": "Un chronomètre défile en accéléré à l'écran.",
+      "texte_en": "",
+      "variante": "b4_0.mp4"
+    },
+    {
+      "id": "b5",
+      "role": "retention",
+      "locuteur": "maitre",
+      "texte": "Pendant ce temps, le lait, le fromage, les restes, tout traîne dans une zone tiède propice aux bactéries.",
+      "texte_ecran": "ZONE À RISQUE",
+      "visuel": "Zoom sur les autres aliments du frigo entourés d'un halo jaune d'alerte.",
+      "texte_en": "",
+      "variante": "b5_1.mp4"
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "locuteur": "maitre",
+      "texte": "La règle, c'est de laisser la casserole tiédir sur le plan de travail avant de l'enfermer avec le reste.",
+      "texte_ecran": "LAISSE-LA TIÉDIR",
+      "visuel": "La casserole posée sur un torchon, à côté du frigo fermé.",
+      "texte_en": "",
+      "variante": "reveal_0.mp4"
+    },
+    {
+      "id": "cta",
+      "role": "cta",
+      "locuteur": "apprenti",
+      "texte": "Toi, combien de temps tu attends avant de ranger ton plat encore chaud ? Je décortique une habitude de cuisine par semaine.",
+      "texte_ecran": "DIS-LE EN COMMENTAIRE",
+      "visuel": "L'apprenti pointe la caméra, sourire complice.",
+      "texte_en": "",
+      "variante": "cta_1.mp4"
+    }
+  ],
+  "_note_structure": "les rôles et leur nombre suivent la structure imposée plus haut",
+  "legende": "Tu penses bien faire en rangeant ta casserole chaude direct au frigo ? C'est justement l'erreur à ne pas commettre.",
+  "hashtags": [
+    "#astucecuisine",
+    "#cuisinemaison",
+    "#frigo",
+    "#faitducontenu",
+    "#astuquotidien"
+  ],
+  "seo": {
+    "titre_publication": "Pourquoi ne jamais mettre une casserole chaude au frigo",
+    "mot_cle_principal": "casserole chaude au frigo",
+    "requetes": [
+      "peut-on mettre un plat chaud au frigo",
+      "pourquoi laisser refroidir avant de mettre au frigo",
+      "danger casserole chaude réfrigérateur",
+      "combien de temps attendre avant de ranger un plat au frigo",
+      "plat chaud au frigo bactéries"
+    ],
+    "description": "Casserole chaude au frigo : une habitude que beaucoup ont sans savoir qu'elle réchauffe tout l'intérieur et met les autres aliments en danger. On t'explique pourquoi il vaut mieux laisser tiédir avant de ranger.",
+    "texte_couverture": "NE FAIS JAMAIS ÇA"
+  },
+  "a_verifier": [
+    "Le temps exact que met un réfrigérateur domestique standard à retrouver sa température normale après l'ajout d'un plat chaud (ordre de grandeur en heures selon le modèle et la quantité)."
+  ],
+  "duree_cible_s": 60,
+  "format": "tech-duo",
+  "slug": "casserole-chaude-au-frigo",
+  "sujet": "Pourquoi il ne faut jamais mettre une casserole encore chaude au frigo",
+  "cree_le": "2026-09-28",
+  "studios": {
+    "vibes": "https://vibes.ai/projects/eb1f1f91-2846-4561-b16d-29fc39dcfb35"
+  }
+}

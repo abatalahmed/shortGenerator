@@ -1,0 +1,93 @@
+{
+  "_lisezmoi": "Bible de personnages. Un format y renvoie par clé plutôt que de redécrire ses personnages : c'est ce qui garantit qu'une même mascotte a exactement le même visage d'une catégorie à l'autre. Une description ne se retouche qu'en connaissance de cause — la modifier change TOUTES les vidéos suivantes de la chaîne, et casse la continuité avec les précédentes.",
+  "enfant": {
+    "cle": "enfant",
+    "role": "l'enfant",
+    "description": "Petite fille de 6 ans, style cartoon 3D à grands yeux ronds noisette, peau brune claire, cheveux bruns bouclés attachés en deux couettes avec des élastiques jaunes, joues rondes, t-shirt jaune moutarde uni, salopette en jean bleu clair, baskets blanches, toujours pieds bien posés et bras expressifs",
+    "voix": "fr-FR-EloiseNeural",
+    "couleur": [
+      255,
+      214,
+      10
+    ],
+    "pitch": "+18Hz",
+    "vitesse": "+3%",
+    "espece": "petite fille humaine",
+    "mots": [
+      "enfant",
+      "fille",
+      "fillette",
+      "petite fille",
+      "gamine"
+    ],
+    "nom_en": "the girl",
+    "description_en": "a cheerful cartoon girl with curly brown hair in two pigtails tied with yellow hair ties, a mustard yellow t-shirt, light blue denim overalls and white sneakers"
+  },
+  "parent": {
+    "cle": "parent",
+    "role": "le parent",
+    "description": "Maman d'une trentaine d'années, style cartoon 3D assorti, peau brune claire, cheveux bruns mi-longs ondulés détachés, pull douillet vert sauge à col rond, pantalon beige, souvent accroupie à hauteur de l'enfant ou assise au bord du lit, expression calme et complice",
+    "voix": "fr-FR-DeniseNeural",
+    "couleur": [
+      126,
+      217,
+      165
+    ],
+    "pitch": "+0Hz",
+    "vitesse": "-6%",
+    "espece": "femme adulte humaine",
+    "mots": [
+      "parent",
+      "maman",
+      "mère",
+      "mere",
+      "adulte"
+    ],
+    "nom_en": "the mother",
+    "description_en": "a warm cartoon mother with wavy shoulder-length brown hair, a sage green sweater and beige trousers"
+  },
+  "mamie": {
+    "cle": "mamie",
+    "role": "la conteuse",
+    "description": "Grand-mère d'environ 70 ans, style cartoon 3D assorti, peau brune claire, cheveux blancs relevés en chignon souple, lunettes rondes dorées, châle tricoté prune sur une robe grise, assise dans un fauteuil à oreilles, un grand livre ouvert sur les genoux, gestes lents et chaleureux",
+    "voix": "fr-FR-VivienneMultilingualNeural",
+    "couleur": [
+      201,
+      160,
+      220
+    ],
+    "pitch": "-6Hz",
+    "vitesse": "-10%",
+    "espece": "femme âgée humaine",
+    "mots": [
+      "mamie",
+      "grand-mère",
+      "grand-mere",
+      "conteuse",
+      "grand-maman"
+    ],
+    "nom_en": "the grandmother",
+    "description_en": "a kind cartoon grandmother with a soft white bun, round golden glasses, a plum knitted shawl over a grey dress, sitting in a wingback armchair"
+  },
+  "mascotte": {
+    "cle": "mascotte",
+    "role": "la mascotte",
+    "description": "Petit renard cartoon 3D stylisé de la taille d'un chat, pelage orange vif, ventre et bout de queue blancs, grandes oreilles triangulaires bordées de noir, yeux turquoise immenses, écharpe rouge autour du cou, se tient debout sur ses pattes arrière et montre les choses du bout de la patte",
+    "voix": "fr-FR-RemyMultilingualNeural",
+    "couleur": [
+      255,
+      138,
+      76
+    ],
+    "pitch": "+30Hz",
+    "vitesse": "+7%",
+    "espece": "petit renard animal, quadrupède debout sur ses pattes arrière",
+    "mots": [
+      "mascotte",
+      "renard",
+      "goupil"
+    ],
+    "nom_en": "the fox",
+    "description_en": "a small stylized cartoon fox with bright orange fur, a white belly and white tail tip, big turquoise eyes and a red scarf, standing on its hind legs"
+  }
+}

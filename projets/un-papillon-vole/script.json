@@ -1,0 +1,101 @@
+{
+  "titre": "Un papillon vole",
+  "titre_en": "A Butterfly Flies",
+  "angle": "le-sais-tu",
+  "accroche_ecran": "LE PAPILLON VOLE",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "locuteur": "mascotte",
+      "texte": "Un, un papillon vole, viens voir !",
+      "texte_ecran": "PAPILLON",
+      "texte_en": "One, a butterfly flies, come see!",
+      "visuel": "La mascotte pointe le ciel, un papillon coloré passe devant la caméra",
+      "variante": "hook_0.mp4"
+    },
+    {
+      "id": "b1",
+      "role": "retention",
+      "locuteur": "mascotte",
+      "texte": "Il sort tout doux de son cocon,\nAvec ses ailes il fait des ronds,\nIl se pose sur une fleur,\nEt boit un peu de sa couleur.",
+      "texte_ecran": "COCON",
+      "texte_en": "It leaves its cocoon soft and slow, / Its wings go round in circles, oh, / It lands upon a pretty flower, / And sips its color for an hour.",
+      "visuel": "Animation d'un cocon qui s'ouvre, papillon qui bat des ailes vers une fleur",
+      "variante": "b1_2.mp4"
+    },
+    {
+      "id": "r1",
+      "role": "retention",
+      "locuteur": "enfant",
+      "texte": "Un, un papillon vole, tape des mains !\nDeux, il danse sur le chemin !",
+      "texte_ecran": "TAPE DES MAINS",
+      "texte_en": "One, a butterfly flies, clap your hands! / Two, it dances on the sand!",
+      "visuel": "L'enfant tape des mains en rythme, le papillon virevolte autour de lui",
+      "variante": "r1_11.mp4"
+    },
+    {
+      "id": "b2",
+      "role": "retention",
+      "locuteur": "enfant",
+      "texte": "Il vole haut, il vole bas,\nIl n'a pas peur, il ne tombe pas,\nSes couleurs brillent au soleil,\nRouge, jaune, bleu, c'est merveille !",
+      "texte_ecran": "COULEURS",
+      "texte_en": "It flies up high, it flies down low, / It has no fear, it won't fall, oh, / Its colors shine up in the sun, / Red, yellow, blue, what pretty fun!",
+      "visuel": "Le papillon monte et descend dans un ciel bleu, gros plan sur ses couleurs vives",
+      "variante": "b2_5.mp4"
+    },
+    {
+      "id": "reveal",
+      "role": "retention",
+      "locuteur": "mascotte",
+      "texte": "Un, un papillon vole, tape des mains !\nDeux, il danse sur le chemin !",
+      "texte_ecran": "TAPE DES MAINS",
+      "texte_en": "One, a butterfly flies, clap your hands! / Two, it dances on the sand!",
+      "visuel": "Même plan que le premier refrain, mascotte et enfant tapent des mains ensemble",
+      "variante": "reveal_0.mp4"
+    },
+    {
+      "id": "cta",
+      "role": "cta",
+      "locuteur": "mascotte",
+      "texte": "Chaque semaine, une chanson vient,\nAbonne-toi, chante-la bien !",
+      "texte_ecran": "ABONNE-TOI",
+      "texte_en": "Each week a brand new song appears, / Subscribe now, sing it loud and clear!",
+      "visuel": "La mascotte fait un clin d'œil, bouton d'abonnement animé apparaît à l'écran",
+      "variante": "cta_1.mp4"
+    }
+  ],
+  "_note_structure": "les rôles et leur nombre suivent la structure imposée plus haut",
+  "legende": "Un petit papillon qui vole, qui danse, et une chanson à chanter avec tes mains ! 🦋 Vidéo créée avec l'aide de l'IA.",
+  "hashtags": [
+    "#LearnFrench",
+    "#ComptineFrançaise",
+    "#ChansonEnfant",
+    "#FrenchForKids",
+    "#chansonenfant"
+  ],
+  "seo": {
+    "titre_publication": "🎶 Un papillon vole | A Butterfly Flies | French for Kids and Adults",
+    "mot_cle_principal": "chanson papillon enfant français",
+    "requetes": [
+      "chanson papillon pour enfants",
+      "comptine papillon en français",
+      "chanson française pour apprendre le français aux enfants",
+      "comptine avec gestes pour bébé",
+      "chanson pour bouger les mains enfant"
+    ],
+    "description": "Un petit papillon qui vole, qui danse, et une chanson à chanter avec tes mains ! 🦋\n\nChaque semaine, une chanson vient,\nAbonne-toi, chante-la bien !\nEnregistre la vidéo pour la remontrer, et partage-la à un parent qui apprend le français.\nVidéo créée avec l'aide de l'IA.",
+    "texte_couverture": "CHANSON DU PAPILLON"
+  },
+  "a_verifier": [
+    "Vérifier que le papillon sort bien de sa chrysalide (terme scientifiquement plus exact que cocon, réservé plutôt aux chenilles filant de la soie comme le bombyx) avant publication éducative"
+  ],
+  "duree_cible_s": 50,
+  "format": "kids-chanson",
+  "slug": "un-papillon-vole",
+  "sujet": "Un, un papillon vole 🦋",
+  "cree_le": "2026-09-27",
+  "studios": {
+    "vibes": "https://vibes.ai/projects/ab446724-83f8-4080-9ed3-29d50290b432"
+  }
+}

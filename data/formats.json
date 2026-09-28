@@ -1,0 +1,442 @@
+{
+  "_lisezmoi": "Un format décrit une chaîne : son domaine, sa façon d'écrire, ses personnages récurrents et sa charte visuelle. Le format choisi à la création d'un projet est écrit dans script.json et suit le projet jusqu'au montage.",
+  "standard": {
+    "nom": "Culture générale — narrateur seul",
+    "domaine": "culture générale et vulgarisation scientifique",
+    "ecriture": "Un narrateur unique s'adresse au spectateur au tutoiement.",
+    "personnages": [],
+    "charte_visuelle": "Photoréaliste, lumière naturelle, caméra fixe ou mouvement très lent. Cadrage vertical 9:16, sujet centré, arrière-plan simple.",
+    "karaoke": false,
+    "dialogue": false,
+    "duree_conseillee": 35,
+    "theme_idees": "sciences, histoire, corps humain, nature",
+    "voix_par_langue": {
+      "en-GB": {
+        "_defaut": "en-GB-RyanNeural"
+      },
+      "en-US": {
+        "_defaut": "en-US-AndrewNeural"
+      },
+      "es-ES": {
+        "_defaut": "es-ES-AlvaroNeural"
+      },
+      "de-DE": {
+        "_defaut": "de-DE-ConradNeural"
+      }
+    },
+    "style_en": "Photorealistic, natural light, static or very slow camera, simple uncluttered background."
+  },
+  "tech-duo": {
+    "nom": "Astuces du quotidien — le maître et l'apprenti",
+    "domaine": "astuces, idées reçues et faits pratiques du quotidien, tous domaines confondus (maison, cuisine, santé, argent, nature, technologie, corps humain, animaux, objets de tous les jours), expliqués à quelqu'un qui n'y connaît rien",
+    "ecriture": "Le script est un DIALOGUE. Chaque beat est une réplique, prononcée par un seul personnage, et rien d'autre. Interdiction absolue du discours indirect : jamais « répond le maître », « demande l'apprenti », « dit-il ». On n'écrit que ce qui sort de la bouche du personnage, comme au théâtre. Le champ `locuteur` dit qui parle. L'apprenti pose la question que se pose le spectateur, le maître répond sans jargon, une idée par réplique. Le hook est une réplique de l'apprenti, sur le modèle « Maître, savais-tu que… ». Les comparaisons viennent du quotidien : une route, une boîte aux lettres, une file d'attente. Aucun sigle non expliqué. Le reveal est dit par le maître, le CTA par l'apprenti.",
+    "personnages": [
+      {
+        "role": "le maître",
+        "description": "Expert touche-à-tout d'une cinquantaine d'années, cheveux gris courts et barbe grise taillée, lunettes à monture fine, combinaison de travail orange avec bandes réfléchissantes grises, posture calme, il montre du doigt ou tient l'objet dont il est question",
+        "cle": "maitre",
+        "voix": "fr-FR-HenriNeural",
+        "couleur": [
+          255,
+          214,
+          10
+        ],
+        "pitch": "+0Hz",
+        "vitesse": "-8%",
+        "nom_en": "the technician",
+        "description_en": "a calm senior cartoon all-round expert with short grey hair, a trimmed grey beard, thin glasses and an orange work jumpsuit with grey reflective stripes"
+      },
+      {
+        "role": "l'apprenti",
+        "description": "Étudiant d'une vingtaine d'années, cheveux châtains courts, sans barbe, même combinaison de travail orange à bandes réfléchissantes, attitude attentive et curieuse, souvent de trois quarts face au maître",
+        "cle": "apprenti",
+        "voix": "fr-FR-RemyMultilingualNeural",
+        "couleur": [
+          79,
+          216,
+          255
+        ],
+        "pitch": "+25Hz",
+        "vitesse": "+5%",
+        "nom_en": "the apprentice",
+        "description_en": "a curious young cartoon apprentice with short chestnut hair and the same orange work jumpsuit with reflective stripes"
+      }
+    ],
+    "charte_visuelle": "Illustration 3D réaliste-cartoon, rendu lisse et coloré, éclairage doux de jour. Palette : orange des combinaisons, bleu turquoise des accents graphiques, gris métal des objets, vert d'un paysage en arrière-plan. Les deux mêmes personnages sont présents dans chaque plan, à leur échelle, dans un décor cohérent avec le sujet du jour (cuisine, garage, jardin, salon…). Caméra quasi fixe, mouvement lent, profondeur de champ marquée. Cadrage vertical 9:16.",
+    "karaoke": true,
+    "dialogue": true,
+    "locuteur_par_role": {
+      "hook": "apprenti",
+      "relance": "apprenti",
+      "cta": "apprenti",
+      "retention": "maitre",
+      "corps": "maitre",
+      "reveal": "maitre",
+      "chute": "maitre"
+    },
+    "duree_conseillee": 60,
+    "theme_idees": "n'importe quel geste ou objet du quotidien mal compris, tous domaines : maison et ménage, cuisine et aliments, santé et corps, argent, nature et animaux, technologie, sécurité, transports — pas seulement l'informatique",
+    "voix_par_langue": {
+      "en-GB": {
+        "maitre": "en-GB-RyanNeural",
+        "apprenti": "en-GB-ThomasNeural"
+      },
+      "en-US": {
+        "maitre": "en-US-AndrewNeural",
+        "apprenti": "en-US-ChristopherNeural"
+      },
+      "es-ES": {
+        "maitre": "es-ES-AlvaroNeural",
+        "apprenti": "es-ES-XimenaNeural"
+      },
+      "de-DE": {
+        "maitre": "de-DE-ConradNeural",
+        "apprenti": "de-DE-KillianNeural"
+      }
+    },
+    "style_en": "Realistic 3D cartoon render, smooth and colorful, soft daylight, setting matching the day's topic, slow camera movement, shallow depth of field."
+  },
+  "_kids": {
+    "_lisezmoi": "Gabarit commun aux cinq catégories « français pour enfants ». Rien ne s'y choisit directement : les catégories en héritent.",
+    "domaine": "apprentissage du français pour les enfants et les adultes débutants, en histoires et en scènes du quotidien",
+    "charte_visuelle": "Illustration 3D cartoon pour jeunes enfants : rendu lisse et arrondi, formes épaisses sans angle vif, textures mates, éclairage doux et enveloppant sans ombre dure. Palette chaude et saturée — jaune moutarde, orange, vert sauge, bleu ciel, bois clair — sur des décors simples et lisibles (chambre d'enfant, cuisine, parc, salon). Les mêmes personnages reviennent d'un plan à l'autre, strictement identiques. Caméra à hauteur d'enfant, quasi fixe, léger mouvement lent. Profondeur de champ douce, arrière-plan simplifié pour laisser la place aux sous-titres. Cadrage vertical 9:16, sujet dans le tiers haut de l'image.",
+    "karaoke": true,
+    "dialogue": true,
+    "bilingue": true,
+    "etiquette_ia": "Vidéo créée avec l'aide de l'IA.",
+    "titre_gabarit": "{emoji} {titre_fr} | {titre_en} | French for Kids and Adults",
+    "description_gabarit": "{legende}\n\n{cta}\nEnregistre la vidéo pour la remontrer, et partage-la à un parent qui apprend le français.\n{etiquette}",
+    "voix_par_langue": {
+      "en-US": {
+        "enfant": "en-US-AnaNeural",
+        "parent": "en-US-JennyNeural",
+        "mamie": "en-US-AvaNeural",
+        "mascotte": "en-US-RogerNeural"
+      },
+      "en-GB": {
+        "enfant": "en-GB-MaisieNeural",
+        "parent": "en-GB-SoniaNeural",
+        "mamie": "en-GB-LibbyNeural",
+        "mascotte": "en-GB-RyanNeural"
+      }
+    },
+    "theme_idees": "quotidien des enfants : repas, école, parc, coucher, jouets, animaux, couleurs, chiffres, politesse",
+    "verifications": {
+      "hook_max_mots": 24,
+      "hook_max_s": 7.0
+    },
+    "nommage_categorie": true,
+    "style_en": "3D cartoon animation in Pixar style, smooth rounded shapes, soft warm lighting, cozy colorful set, slow gentle camera movement."
+  },
+  "kids-histoire": {
+    "herite": "_kids",
+    "nom": "Enfants — histoire du soir",
+    "emoji": "🌙",
+    "personnages": [
+      "enfant",
+      "parent"
+    ],
+    "duree_conseillee": 55,
+    "musique": "calme-berceuse",
+    "ecriture": "Le script est un DIALOGUE du soir entre l'enfant et son parent. Chaque beat est une réplique, prononcée par un seul personnage, et rien d'autre : jamais « répond la maman », jamais « dit l'enfant ». Le champ `locuteur` dit qui parle. Phrases courtes, vocabulaire de tous les jours, présent de l'indicatif. L'enfant invente une raison de ne pas dormir, le parent répond avec tendresse et humour, sans jamais gronder. La vidéo se termine apaisée : on s'endort.",
+    "structure": "La vidéo suit cette structure, et tu la respectes strictement :\n\n1. SITUATION — rôle `hook`, un seul beat. L'enfant est au lit et lance son excuse du soir, en une phrase. Drôle et immédiatement reconnaissable par n'importe quel parent.\n2. DIALOGUE — rôles `retention`, en alternance stricte parent / enfant. L'excuse se développe, le parent joue le jeu.\n3. REBONDISSEMENT — rôle `relance`, un beat. Un petit imprévu doux, jamais effrayant : le doudou a disparu, la lune pose une question.\n4. APAISEMENT — rôle `reveal`, un seul beat, dit par le parent. La phrase qui règle tout et fait fermer les yeux. C'est le mot doux de la vidéo.\n5. QUESTION AUX PARENTS — rôle `cta`, un seul beat, dit par l'enfant ou le parent. On demande aux parents l'excuse de LEUR enfant.",
+    "locuteur_par_role": {
+      "hook": "enfant",
+      "retention": "parent",
+      "relance": "enfant",
+      "reveal": "parent",
+      "cta": "enfant"
+    },
+    "hashtags": [
+      "#LearnFrench",
+      "#FrenchForKids",
+      "#bedtimestory",
+      "#parents"
+    ],
+    "theme_idees": "excuses du coucher, peurs du soir, doudou, rêves, bain, pyjama"
+  },
+  "kids-conte": {
+    "herite": "_kids",
+    "nom": "Enfants — conte revisité",
+    "emoji": "📖",
+    "personnages": [
+      "mamie",
+      "enfant"
+    ],
+    "duree_conseillee": 75,
+    "musique": "conte-merveilleux",
+    "ecriture": "C'est un conte RACONTÉ par la grand-mère à l'enfant. La conteuse porte l'essentiel du texte ; l'enfant l'interrompt deux ou trois fois par une question courte, comme un vrai enfant qui écoute. Le champ `locuteur` dit qui parle. Le conte est connu de tous mais pris par un détail inattendu. Un mot de vocabulaire clé est choisi et répété trois fois dans la vidéo, toujours dans une phrase qui l'explique par le contexte.",
+    "structure": "La vidéo suit cette structure, et tu la respectes strictement :\n\n1. ACCROCHE — rôle `hook`, un seul beat, dit par la conteuse. Elle promet une version du conte que personne ne raconte jamais.\n2. LE CONTE — rôles `retention`, trois à quatre beats, un par scène. Le conte tient en entier, sans se perdre. Le mot de vocabulaire clé revient.\n3. RELANCE — rôle `relance`, un beat : une question de l'enfant qui relance la conteuse.\n4. MORALE — rôle `reveal`, un seul beat, dit par la conteuse. La morale est explicite, tenue en une phrase, et elle tombe juste.\n5. QUESTION FINALE — rôle `cta`, un seul beat. On demande au spectateur s'il connaît la suite, ou une autre version du conte.",
+    "locuteur_par_role": {
+      "hook": "mamie",
+      "retention": "mamie",
+      "relance": "enfant",
+      "reveal": "mamie",
+      "cta": "enfant"
+    },
+    "hashtags": [
+      "#LearnFrench",
+      "#ContesDeFées",
+      "#FrenchStories",
+      "#kidsoftiktok"
+    ],
+    "theme_idees": "contes classiques revisités : chaperon rouge, trois petits cochons, cendrillon, lièvre et tortue, petit poucet"
+  },
+  "kids-vocabulaire": {
+    "herite": "_kids",
+    "nom": "Enfants — vocabulaire du quotidien",
+    "emoji": "🔤",
+    "personnages": [
+      "mascotte",
+      "enfant"
+    ],
+    "duree_conseillee": 40,
+    "musique": "enjoue-comptine",
+    "ecriture": "La mascotte guide l'enfant dans une scène du quotidien et lui apprend TROIS À CINQ mots, pas un de plus. Chaque mot est prononcé, puis réemployé aussitôt dans une phrase simple : on ne récite pas une liste, on l'utilise. Le champ `locuteur` dit qui parle, la mascotte mène, l'enfant répète. Le `texte_ecran` de chaque beat porte LE mot de ce beat, seul, en majuscules — c'est lui qu'on retient.",
+    "structure": "La vidéo suit cette structure, et tu la respectes strictement :\n\n1. MISE EN SITUATION — rôle `hook`, un seul beat, dit par la mascotte. Où l'on est et ce qu'on va nommer, en une phrase.\n2. LES MOTS — rôles `retention`, un beat par mot, trois à cinq beats. Le mot est dit, puis réemployé dans une phrase d'usage.\n3. MINI-DIALOGUE — rôle `relance`, un beat : l'enfant réemploie deux des mots dans une vraie phrase.\n4. QUESTION INTERACTIVE — rôle `cta`, un seul beat. On demande un autre mot pour la même chose, ou le mot dans la langue du spectateur.",
+    "locuteur_par_role": {
+      "hook": "mascotte",
+      "retention": "mascotte",
+      "relance": "enfant",
+      "cta": "mascotte"
+    },
+    "hashtags": [
+      "#LearnFrench",
+      "#FrenchVocabulary",
+      "#languagelearning",
+      "#kidsoftiktok"
+    ],
+    "theme_idees": "repas, parc, école, salle de bain, vêtements, animaux, couleurs, météo, transports",
+    "verifications": {
+      "reveal_obligatoire": false
+    }
+  },
+  "kids-comptine": {
+    "herite": "_kids",
+    "nom": "Enfants — comptine éducative",
+    "emoji": "🎵",
+    "personnages": [
+      "mascotte",
+      "enfant"
+    ],
+    "duree_conseillee": 25,
+    "musique": "enjoue-comptine",
+    "ecriture": "C'est une COMPTINE : le texte se chante, donc il rime et il scande. Vers courts, six à huit syllabes, rimes simples et franches. Le refrain est identique aux deux passages, mot pour mot — c'est lui qu'on retient et qu'on rechante. Le thème est une liste à apprendre : alphabet, chiffres, couleurs, jours, animaux. Aucune phrase compliquée, aucun mot rare.\n\nLe champ `style_musical` du JSON est OBLIGATOIRE : il décrit en anglais, pour le générateur de musique (ACE-Step), le style ET le tempo propres à CETTE chanson précise — il remplace le style par défaut du format, qui suppose à tort une berceuse lente et ne convient pas à une chanson rythmée. Une comptine à gestes, une ronde ou un jeu de mains (on tape des mains, on saute, on tourne) est ÉNERGIQUE : tempo enjoué, percussions et claquements de mains marqués, mélodie entraînante — jamais « slow » ni « calm » pour ce genre-là. Une berceuse ou un chant d'apaisement reste lent et doux. Exemple pour une chanson à gestes : \"traditional children's clapping-game song, upbeat energetic tempo, steady rhythmic hand-clap percussion, catchy call-and-response melody, cheerful children's voices\". Exemple pour une berceuse : \"gentle lullaby, slow calm tempo, soft acoustic guitar, warm soothing voice\".",
+    "structure": "La vidéo suit cette structure, et tu la respectes strictement :\n\n1. INTRO CHANTÉE — rôle `hook`, un seul beat, deux vers. On annonce ce qu'on va chanter et on lance le rythme.\n2. COUPLET — rôle `retention`, un ou deux beats. Le contenu à apprendre, dans l'ordre, en vers.\n3. REFRAIN — deux beats de rôle `retention`, avec EXACTEMENT le même texte. Un refrain qui change n'est pas un refrain.\n4. FIN DANSANTE — rôle `cta`, un seul beat, deux vers. On invite à chanter en commentaire.",
+    "locuteur_par_role": {
+      "hook": "mascotte",
+      "retention": "mascotte",
+      "cta": "enfant"
+    },
+    "hashtags": [
+      "#LearnFrench",
+      "#ComptineFrançaise",
+      "#kidssongs",
+      "#FrenchForKids"
+    ],
+    "theme_idees": "alphabet, chiffres, couleurs, jours de la semaine, mois, animaux, parties du corps",
+    "verifications": {
+      "reveal_obligatoire": false,
+      "retention_min_s": 0,
+      "cta_question_obligatoire": false
+    },
+    "mots_par_seconde": 2.4,
+    "chantable": true,
+    "style_musical": "french nursery rhyme, playful child-friendly voice singing, xylophone, ukulele, light percussion, very simple repetitive melody, children song"
+  },
+  "kids-blague": {
+    "herite": "_kids",
+    "nom": "Enfants — blague rigolote",
+    "emoji": "😄",
+    "personnages": [
+      "enfant",
+      "mascotte"
+    ],
+    "duree_conseillee": 20,
+    "musique": "comique-rythme",
+    "ecriture": "C'est une BLAGUE d'enfant, et le timing fait tout : pas un mot de trop avant la chute. La blague repose sur un JEU DE MOTS français — un mot à double sens, une sonorité qui en rappelle une autre. Le `texte_en` du beat de chute explique discrètement le jeu de mots à qui ne parle pas français, puisqu'il ne se traduit pas. Deux personnages : l'un pose, l'autre répond.",
+    "structure": "La vidéo suit cette structure, et tu la respectes strictement :\n\n1. MISE EN PLACE — rôle `hook`, un seul beat, une phrase. La question de la blague, rien autour.\n2. SUSPENS — rôle `retention`, un beat court. On fait mine de chercher.\n3. CHUTE — rôle `reveal`, un seul beat. Le jeu de mots tombe, net, sans explication derrière.\n4. RIRE ET RELANCE — rôle `cta`, un seul beat. On demande une meilleure blague en commentaire.",
+    "locuteur_par_role": {
+      "hook": "mascotte",
+      "retention": "enfant",
+      "reveal": "mascotte",
+      "cta": "enfant"
+    },
+    "hashtags": [
+      "#LearnFrench",
+      "#BlagueEnfant",
+      "#FrenchHumor",
+      "#kidsoftiktok"
+    ],
+    "theme_idees": "devinettes, jeux de mots, animaux rigolos, école, nourriture",
+    "verifications": {
+      "retention_min_s": 0,
+      "hook_max_mots": 18
+    }
+  },
+  "kids-chanson": {
+    "herite": "_kids",
+    "nom": "Enfants — chanson originale",
+    "emoji": "🎶",
+    "personnages": [
+      "mascotte",
+      "enfant"
+    ],
+    "duree_conseillee": 50,
+    "musique": "enjoue-comptine",
+    "ecriture": "Le sujet peut nommer une CHANSON EXISTANTE, ou demander une chanson nouvelle. Tu tranches d'abord, et tu l'écris dans le champ `chanson_source` du JSON :\n\n- CHANSON TRADITIONNELLE, dans le domaine public — comptine populaire d'auteur inconnu, ou dont l'auteur est mort depuis plus de 70 ans (« A Ram Sam Sam », « Frère Jacques », « Au clair de la lune », « Alouette »…). Tu reprends ses paroles TRADITIONNELLES, fidèlement, sans les réécrire ni les « améliorer » : c'est cette chanson-là que le spectateur connaît et veut chanter. Tu gardes sa structure, ses répétitions et son refrain tels qu'ils se chantent. Les règles de syllabes et de rimes ci-dessous ne s'appliquent PAS : la chanson a déjà les siennes. Si elle est courte, tu la chantes deux fois plutôt que d'inventer des couplets.\n- CHANSON PROTÉGÉE — auteur vivant ou mort depuis moins de 70 ans, chanson du commerce, titre d'une autre chaîne. Tu n'en recopies AUCUN vers, même modifié. Tu écris une chanson originale sur le même thème, et tu l'annonces dans `a_verifier`.\n- Sujet sans chanson nommée : chanson originale.\n\nDans le doute sur le statut d'une chanson, traite-la comme protégée.\n\nLe champ `chanson_source` vaut : {\"titre\": \"…\", \"statut\": \"traditionnelle\" | \"protegee\" | \"originale\", \"origine\": \"pays ou tradition, auteur si connu\"}.\n\nPour une chanson ORIGINALE seulement :\n\nLes vers se chantent, donc ils comptent leurs pieds : SEPT OU HUIT SYLLABES par vers, jamais plus. Rimes plates (AABB), simples et franches — les rimes riches ne s'entendent pas à cet âge. Vocabulaire de tous les jours : un mot qu'un enfant de cinq ans ne dit pas ne va pas dans la chanson.\n\nLe REFRAIN est identique mot pour mot à chacun de ses passages, et il contient le titre de la chanson. C'est la seule partie que l'enfant rechantera : elle tient en deux vers, avec un geste simple à faire (taper des mains, sauter, tourner) nommé dans le texte.\n\nLe champ `locuteur` alterne : la mascotte mène, l'enfant répond ou répète. Le `texte_ecran` de chaque beat reprend LE mot-clé du vers, seul, en majuscules.\n\nLe champ `style_musical` du JSON est OBLIGATOIRE : il décrit en anglais, pour le générateur de musique (ACE-Step), le style ET le tempo propres à CETTE chanson précise — il remplace le style par défaut du format, qui suppose à tort une berceuse lente et ne convient pas à une chanson rythmée. Une comptine à gestes, une ronde ou un jeu de mains (on tape des mains, on saute, on tourne) est ÉNERGIQUE : tempo enjoué, percussions et claquements de mains marqués, mélodie entraînante — jamais « slow » ni « calm » pour ce genre-là. Une berceuse ou un chant d'apaisement reste lent et doux. Exemple pour une chanson à gestes : \"traditional children's clapping-game song, upbeat energetic tempo, steady rhythmic hand-clap percussion, catchy call-and-response melody, cheerful children's voices\". Exemple pour une berceuse : \"gentle lullaby, slow calm tempo, soft acoustic guitar, warm soothing voice\".",
+    "structure": "La chanson suit cette structure, et tu la respectes strictement :\n\n1. INTRO — rôle `hook`, un seul beat, deux vers. On annonce le thème et on lance le rythme. Le titre de la chanson y apparaît déjà.\n2. COUPLET 1 — rôle `retention`, un beat, quatre vers. Le thème se déroule en images concrètes, pas en explications.\n3. REFRAIN — rôle `retention`, un beat, deux vers. Contient le titre et le geste à faire.\n4. COUPLET 2 — rôle `retention`, un beat, quatre vers. Le thème avance : on ne répète pas le couplet 1 avec d'autres mots.\n5. REFRAIN — rôle `retention`, un beat, avec EXACTEMENT le même texte qu'au point 3. Un refrain qui change n'est pas un refrain.\n6. FINALE — rôle `cta`, un seul beat, deux vers. On invite à chanter le refrain en commentaire, en rime comme le reste.",
+    "locuteur_par_role": {
+      "hook": "mascotte",
+      "retention": "mascotte",
+      "cta": "enfant"
+    },
+    "hashtags": [
+      "#LearnFrench",
+      "#ComptineFrançaise",
+      "#ChansonEnfant",
+      "#FrenchForKids"
+    ],
+    "theme_idees": "gestes du quotidien mis en chanson : se laver les mains, ranger ses jouets, mettre son manteau, dire bonjour, compter jusqu'à dix, les animaux de la ferme, la météo du jour",
+    "verifications": {
+      "reveal_obligatoire": false,
+      "retention_min_s": 0,
+      "cta_question_obligatoire": false,
+      "hook_max_mots": 24
+    },
+    "mots_par_seconde": 2.1,
+    "pause_entre_beats": 0,
+    "chantable": true,
+    "style_musical": "french nursery rhyme for toddlers, gentle warm female voice singing, ukulele, glockenspiel, soft acoustic guitar, simple cheerful melody, slow calm tempo, children song"
+  },
+  "drame-fruits": {
+    "nom": "Clan Fruits — drame sérialisé",
+    "emoji": "🍓",
+    "domaine": "fiction dramatique sérialisée façon soap-opera, mettant en scène une famille dont chaque membre a une tête de fruit réaliste (esthétique @les_choses_parlent)",
+    "ecriture": "Le script est un DIALOGUE théâtral entre les personnages du clan : chaque beat est UNE réplique dite par UN SEUL personnage, jamais de narration ni de didascalie (« dit-elle », « répond-il », « s'exclame-t-il » sont interdits — voir aussi le champ `locuteur`, obligatoire à chaque beat, qui porte déjà cette information). Répliques courtes et tranchantes, jamais explicatives : un personnage de ce clan n'expose jamais la situation à voix haute, il agit et réagit. Le sous-texte prime sur l'explicite — une menace se dit à mi-mot, un aveu se laisse deviner plus qu'il ne se déclare. Le `texte_ecran` reprend 2 à 4 mots-clés de la réplique en majuscules, jamais un résumé de la scène.",
+    "structure": "La vidéo est UN ÉPISODE d'une série sérialisée à arc continu — elle ne se referme jamais sur elle-même, elle donne envie de voir la suite. Tu la respectes strictement :\n\n1. HOOK — rôle `hook`, un seul beat : une réplique choc ou un instant de tension qui plante directement le conflit de l'épisode, sans rappel de ce qui précède ni contexte.\n2. CORPS — rôles `retention` et `relance`, l'essentiel de l'épisode. Le conflit se creuse EN DIALOGUE, réplique par réplique, jamais en narration : chaque personnage ne dit que ce qu'il dirait à voix haute dans la scène. Une `relance` toutes les 12 à 15 secondes rouvre la tension (un mensonge qui vacille, une entrée surprise, une réplique qui retourne la scène).\n3. REVEAL — rôle `reveal`, un seul beat : LE rebondissement dramatique de cet épisode (un secret dévoilé, une preuve trouvée, un aveu arraché) — jamais la résolution de l'arc général de la saison, seulement celle de cet épisode.\n4. CTA — rôle `cta`, un seul beat, TOUJOURS le dernier. Ce n'est PAS un appel à commenter/s'abonner : c'est la carte de fin d'épisode, qui referme sur un CLIFFHANGER — une dernière réplique coupée net, un regard qui en dit long, ou un texte court du type « Épisode suivant — bientôt ». Le spectateur doit rester avec une question sans réponse.\n\nLe sujet et les notes donnés décrivent l'intrigue EXACTE de cet épisode (qui est impliqué, ce qui se révèle, le cliffhanger de fin) : tu la mets en scène et en dialogue, tu n'inventes ni autre intrigue ni autre dénouement.\n\nSignature visuelle de la série : chaque personnage a une tête de fruit réaliste. Julien porte une meurtrissure (tache sombre) qui peut s'étendre sur sa banane à un moment de forte tension — la métaphore du personnage qui craque intérieurement. À utiliser avec parcimonie, au moment le plus fort de l'épisode.",
+    "charte_visuelle": "Rendu 3D d'animation haut de gamme façon grosse production (qualité Pixar), proportions proches d'une tête humaine normale (pas exagérément grosse) : chaque personnage a une tête de fruit à la texture organique très détaillée (graines, duvet, écailles ou feuilles selon le fruit), ombrage doux façon peau, et des yeux photoréalistes à l'iris naturel et aux cils fins, plutôt qu'un rendu trop dessin animé. La couleur et la texture du fruit se prolongent doucement sur le cou, les mains et la peau visible, sans rupture nette à la base de la tête. Décor aristocratique : hôtel particulier, lustres en cristal, dallage en marbre, boiseries sombres. Éclairage dramatique façon soap-opera avec contre-jour chaud. Caméra quasi fixe ou mouvement lent, cadrage serré sur les visages. Cadrage vertical 9:16. Aucun texte, sous-titre, logo ou filigrane à l'image.",
+    "style_en": "Premium high-end 3D animated movie quality, Pixar-inspired character design close to natural human head proportions (not exaggeratedly oversized): each character has a fruit head with highly detailed realistic organic textures (visible seeds, fuzz, scales or leaves depending on the fruit), soft skin-like shading, and photorealistic eyes with a natural lifelike iris and subtle natural eyelashes rather than a cartoonish look. The fruit's color and texture continue softly onto the neck, hands and visible skin, blending naturally into the body rather than stopping sharply at the head. Aristocratic mansion setting with crystal chandeliers, marble floors and dark wood paneling, dramatic soap-opera lighting with warm rim light, global illumination, ambient occlusion, shallow depth of field, smooth materials, vibrant natural colors, professional 3D rendering. Near-static or slow camera, tight framing on faces. No text, no subtitles, no logos, no watermark.",
+    "personnages": [
+      {
+        "role": "Isadora, la mère, matriarche du clan",
+        "cle": "isadora",
+        "description": "une tête de fraise rouge aux proportions proches d'une tête humaine normale, graines dorées réalistes à la surface, couronne de feuilles vertes fraîches au sommet façon diadème, yeux photoréalistes à l'iris sombre naturel et aux cils fins, sourcils fins, petit nez, bouche sévère et composée, sur le corps d'une matriarche élégante d'une soixantaine d'années, le ton rouge et la texture grainée de la fraise se prolongeant doucement sur son cou et ses mains, cheveux argentés relevés en chignon strict visibles autour de la couronne de feuilles, robe longue grise et argent, collier de perles",
+        "voix": "fr-FR-VivienneMultilingualNeural",
+        "couleur": [
+          192,
+          192,
+          200
+        ],
+        "pitch": "-8Hz",
+        "vitesse": "-12%",
+        "mots": [
+          "isadora",
+          "la mere",
+          "la mère",
+          "la matriarche",
+          "maman"
+        ],
+        "nom_en": "Isadora",
+        "description_en": "a red strawberry head close to natural human proportions, with realistic tiny golden seeds across its surface and a fresh green leafy crown on top like a tiara, photorealistic eyes with a natural dark iris and subtle lashes, delicate thin eyebrows, a small nose, a stern composed mouth, on the body of an elegant matriarch in her sixties, the strawberry's red tone and seed texture continuing softly onto her neck and hands, silver hair in a strict chignon visible around the crown of leaves, wearing a grey and silver evening gown with a pearl necklace"
+      },
+      {
+        "role": "Camille, la fille",
+        "cle": "camille",
+        "description": "une tête de pêche aux proportions proches d'une tête humaine normale, peau duveteuse orange rosé avec un sillon naturel marqué, yeux photoréalistes à l'iris sombre naturel et aux cils fins, sourcils fins, petit nez, bouche douce et incertaine, sur le corps d'une jeune femme d'une vingtaine d'années, le ton duveteux de la pêche se prolongeant doucement sur son cou et ses mains, cheveux bruns ondulés mi-longs, robe longue blanche vaporeuse",
+        "voix": "fr-FR-DeniseNeural",
+        "couleur": [
+          244,
+          214,
+          224
+        ],
+        "pitch": "+4Hz",
+        "vitesse": "+0%",
+        "mots": [
+          "camille",
+          "la fille"
+        ],
+        "nom_en": "Camille",
+        "description_en": "a peach head close to natural human proportions, with soft fuzzy orange-pink skin and a natural cleft down the middle, photorealistic eyes with a natural dark iris and subtle lashes, delicate thin eyebrows, a small nose, a gentle uncertain mouth, on the body of a young woman in her twenties, the peach's soft fuzzy tone continuing gently onto her neck and hands, wavy shoulder-length brown hair, wearing a flowing white evening gown"
+      },
+      {
+        "role": "Adrien, le fils aîné",
+        "cle": "adrien",
+        "description": "une tête de myrtille bleu profond aux proportions proches d'une tête humaine normale, peau lisse et satinée, yeux photoréalistes à l'iris sombre naturel et aux cils fins, sourcils fins, petit nez, bouche sérieuse et posée, sur le corps d'un homme d'une trentaine d'années, le ton bleu profond de la myrtille se prolongeant doucement sur son cou et ses mains, cheveux noirs coiffés en arrière, smoking noir et nœud papillon",
+        "voix": "fr-FR-HenriNeural",
+        "couleur": [
+          58,
+          74,
+          110
+        ],
+        "pitch": "-2Hz",
+        "vitesse": "-4%",
+        "mots": [
+          "adrien",
+          "le fils",
+          "le frere",
+          "le frère",
+          "l'aine",
+          "l'aîné"
+        ],
+        "nom_en": "Adrien",
+        "description_en": "a deep-blue blueberry head close to natural human proportions, with smooth satiny skin and a soft matte sheen, photorealistic eyes with a natural dark iris and subtle lashes, delicate thin eyebrows, a small nose, a composed serious mouth, on the body of a man in his thirties, the blueberry's deep blue tone continuing softly onto his neck and hands, slicked-back black hair, wearing a black tuxedo with a bow tie"
+      },
+      {
+        "role": "Julien, l'amant de Camille, extérieur au clan",
+        "cle": "julien",
+        "description": "une tête allongée de banane jaune aux proportions proches d'une tête humaine normale, légèrement courbée, peau lisse marquée d'une tache de meurtrissure brune sur un côté dès sa première apparition, yeux photoréalistes à l'iris sombre naturel et aux cils fins, sourcils fins, petit nez, bouche prudente, sur le corps d'un homme d'une vingtaine d'années, le ton jaune de la banane se prolongeant doucement sur son cou et ses mains, cheveux châtain clair, costume sombre plus sobre et moderne qui contraste avec le clan",
+        "voix": "fr-FR-RemyMultilingualNeural",
+        "couleur": [
+          201,
+          168,
+          106
+        ],
+        "pitch": "-6Hz",
+        "vitesse": "-6%",
+        "mots": [
+          "julien",
+          "l'amant",
+          "l'inconnu",
+          "l'etranger",
+          "l'étranger"
+        ],
+        "nom_en": "Julien",
+        "description_en": "an elongated yellow banana head close to natural human proportions, gently curved, smooth skin marked by a brown bruise spot on one side from his first appearance, photorealistic eyes with a natural dark iris and subtle lashes, delicate thin eyebrows, a small nose, a guarded mouth, on the body of a man in his twenties, the banana's yellow tone continuing softly onto his neck and hands, light brown hair, wearing a modern dark suit that contrasts with the family's formal style"
+      },
+      {
+        "role": "Constance, la tante, rivale d'Isadora",
+        "cle": "constance",
+        "description": "une tête ovale d'ananas aux proportions proches d'une tête humaine normale, peau écailleuse dorée, couronne de feuilles pointues vertes dressées au sommet, yeux photoréalistes à l'iris sombre naturel et aux cils fins, sourcils fins, petit nez, sourire figé légèrement inquiétant, sur le corps d'une femme d'une cinquantaine d'années, le ton doré écailleux de l'ananas se prolongeant doucement sur son cou et ses mains, cheveux gris argenté ondulés et sophistiqués, robe structurée bordeaux, bijoux imposants",
+        "voix": "fr-FR-EloiseNeural",
+        "couleur": [
+          122,
+          44,
+          58
+        ],
+        "pitch": "-10Hz",
+        "vitesse": "-8%",
+        "mots": [
+          "constance",
+          "la tante"
+        ],
+        "nom_en": "Constance",
+        "description_en": "an oval pineapple head close to natural human proportions, with golden scaly skin and a crown of sharp pointed green leaves standing on top, photorealistic eyes with a natural dark iris and subtle lashes, delicate thin eyebrows, a small nose, a fixed faintly unsettling smile, on the body of a woman in her fifties, the pineapple's golden scaly tone continuing softly onto her neck and hands, silver-grey wavy hair, wearing a structured burgundy evening gown with bold jewelry"
+      }
+    ],
+    "karaoke": false,
+    "dialogue": true,
+    "duree_conseillee": 100,
+    "mots_par_seconde": 2.6,
+    "verifications": {
+      "hook_max_mots": 16,
+      "hook_max_s": 5,
+      "retention_min_s": 55,
+      "reveal_obligatoire": true,
+      "cta_question_obligatoire": false
+    },
+    "theme_idees": "intrigues familiales : secret de naissance, trahison, rivalité d'héritage, mariage contesté, mensonge protecteur, retour d'un absent, chantage, réconciliation impossible",
+    "etiquette_ia": "Vidéo créée avec l'aide de l'IA.",
+    "musique": "tension-dramatique"
+  }
+}

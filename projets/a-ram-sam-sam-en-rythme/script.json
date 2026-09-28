@@ -1,0 +1,107 @@
+{
+  "titre": "A Ram Sam Sam en rythme",
+  "titre_en": "A Ram Sam Sam Rhythm Song",
+  "angle": "anecdote",
+  "chanson_source": {
+    "titre": "A Ram Sam Sam",
+    "statut": "traditionnelle",
+    "origine": "Folklore marocain, comptine enfantine internationale"
+  },
+  "accroche_ecran": "CHANTE A RAM SAM SAM",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "locuteur": "mascotte",
+      "texte": "On chante tous ensemble ? A ram sam sam, a ram sam sam !",
+      "texte_ecran": "CHANTE AVEC NOUS",
+      "texte_en": "Shall we sing together? A ram sam sam, a ram sam sam!",
+      "visuel": "La mascotte tape joyeusement sur ses genoux en rythme face caméra.",
+      "variante": "r1_0.mp4"
+    },
+    {
+      "id": "b1",
+      "role": "retention",
+      "locuteur": "enfant",
+      "texte": "Guli guli guli guli guli ram sam sam !",
+      "texte_ecran": "FAIS TOUS LES GESTES",
+      "texte_en": "(Playful rhyme sounds while rolling hands) Guli guli guli guli guli ram sam sam!",
+      "visuel": "L'enfant sourit et fait tourner ses poignets l'un autour de l'autre en cadence.",
+      "variante": "b1_1.mp4"
+    },
+    {
+      "id": "r1",
+      "role": "relance",
+      "locuteur": "mascotte",
+      "texte": "Et maintenant, les bras en haut : a rafiq, a rafiq !",
+      "texte_ecran": "BRAS VERS LE HAUT",
+      "texte_en": "Now arms up high: a rafiq, a rafiq!",
+      "visuel": "La mascotte lève les deux bras en l'air et s'étire en se penchant en avant.",
+      "variante": "r1_1.mp4"
+    },
+    {
+      "id": "b2",
+      "role": "retention",
+      "locuteur": "enfant",
+      "texte": "Guli guli guli guli guli ram sam sam !",
+      "texte_ecran": "TOURNE BIEN LES MAINS",
+      "texte_en": "Guli guli guli guli guli ram sam sam!",
+      "visuel": "L'enfant refait tourner ses mains rapidement en riant.",
+      "variante": "reveal_1.mp4"
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "locuteur": "mascotte",
+      "texte": "Encore une fois, plus vite ! A ram sam sam, a ram sam sam !",
+      "texte_ecran": "ENCORE PLUS RAPIDE",
+      "texte_en": "Once again, even faster! A ram sam sam, a ram sam sam!",
+      "visuel": "La mascotte accélère le tempo et tape des cuisses avec enthousiasme.",
+      "variante": "r1_2.mp4"
+    },
+    {
+      "id": "cta",
+      "role": "cta",
+      "locuteur": "enfant",
+      "texte": "A rafiq, a rafiq ! Chante le refrain avec nous en commentaire !",
+      "texte_ecran": "À TOI DE CHANTER",
+      "texte_en": "A rafiq, a rafiq! Sing the chorus with us in the comments!",
+      "visuel": "L'enfant pointe du doigt l'espace commentaire en souriant et salue.",
+      "variante": "reveal_10.mp4"
+    }
+  ],
+  "_note_structure": "les rôles et leur nombre suivent la structure imposée plus haut",
+  "legende": "Chantez avec nous la célèbre comptine A Ram Sam Sam pour pratiquer le français et les gestes en rythme ! Écrivez votre mot préféré en commentaire. Vidéo créée avec l'aide de l'IA.",
+  "hashtags": [
+    "#LearnFrench",
+    "#ComptineFrançaise",
+    "#ChansonEnfant",
+    "#FrenchForKids",
+    "#ARamSamSam"
+  ],
+  "seo": {
+    "titre_publication": "🎶 A Ram Sam Sam en rythme | A Ram Sam Sam Rhythm Song | French for Kids and Adults",
+    "mot_cle_principal": "comptine a ram sam sam",
+    "requetes": [
+      "comptine a ram sam sam",
+      "paroles a ram sam sam",
+      "chanson a ram sam sam gestes",
+      "apprendre le francais comptines debutant"
+    ],
+    "description": "Chantez avec nous la célèbre comptine A Ram Sam Sam pour pratiquer le français et les gestes en rythme ! Écrivez votre mot préféré en commentaire.\n\nA rafiq, a rafiq ! Chante le refrain avec nous en commentaire !\nEnregistre la vidéo pour la remontrer, et partage-la à un parent qui apprend le français.\nVidéo créée avec l'aide de l'IA.",
+    "texte_couverture": "CHANTE A RAM SAM SAM"
+  },
+  "a_verifier": [
+    "« A Ram Sam Sam » est bien dans le domaine public (paroles ET mélodie traditionnelles ; Folklore marocain, comptine enfantine internationale)",
+    "La mélodie et les paroles de A Ram Sam Sam sont traditionnelles et appartiennent au domaine public international sans droits d'auteur réservés."
+  ],
+  "duree_cible_s": 35,
+  "format": "kids-chanson",
+  "slug": "a-ram-sam-sam-en-rythme",
+  "sujet": "A Ram Sam Sam",
+  "cree_le": "2026-09-27",
+  "studios": {
+    "vibes": "https://vibes.ai/projects/fd7d0ed8-c134-4ca3-9139-70fe050d013d"
+  },
+  "style_musical": "traditional children clapping-game song, upbeat energetic tempo around 120 bpm, steady driving rhythmic percussion, hand claps and tambourine on the beat, catchy repetitive call-and-response melody, bright cheerful children choir voices, danceable groove, moderate-fast tempo, no slow or calm passages"
+}

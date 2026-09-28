@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Fichiers médias et temporaires des projets
+projets/*/build/
+projets/*/out/
+projets/*/audio/
+projets/*/visuels/
+projets/*/variantes/
+*.mp4
+*.mov
+*.m4a
+*.wav
+*.mp3
+
+# Musiques
+assets/musique/*
+!assets/musique/.gitkeep
+
+# Extension chrome décompressée
+Vibes-Automation-Auto-Meta-Vibes-on-Vibes-ai-Chrome-Web-Store/

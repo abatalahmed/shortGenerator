@@ -1,0 +1,91 @@
+{
+  "titre": "La chanson des jours et des planètes",
+  "titre_en": "The Days and Planets Song",
+  "style_musical": "traditional children's clapping-game song, upbeat energetic tempo, 115 BPM, steady hand-clap percussion, playful acoustic guitar, bright xylophone melody, cheerful mascot and child duet voices",
+  "angle": "jamais-explique",
+  "accroche_ecran": "LES JOURS VIENNENT DE L'ESPACE",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "locuteur": "mascotte",
+      "texte": "Lundi, mardi, mercredi... Viennent de l'espace infini !",
+      "texte_ecran": "LES JOURS DE L'ESPACE",
+      "texte_en": "Monday, Tuesday, Wednesday... Come straight from outer space!",
+      "visuel": "La mascotte fait tourner un globe céleste qui scintille en rythme avec des étoiles en dessin animé.",
+      "variante": "hook_0.mp4"
+    },
+    {
+      "id": "b1",
+      "role": "retention",
+      "locuteur": "mascotte",
+      "texte": "Lundi Lune et mardi Mars, mercredi vole dans l'espace ! Jeudi, Jupiter avance, et Vénus vendredi danse !",
+      "texte_ecran": "LUNE MARS MERCURE JUPITER VÉNUS",
+      "texte_en": "Moon Monday, Mars Tuesday, Mercury Wednesday in space! Jupiter Thursday, Venus Friday dancing!",
+      "visuel": "Les planètes souriantes défilent en rythme à l'écran au fur et à mesure que les jours sont chantés.",
+      "variante": "b1_4.mp4"
+    },
+    {
+      "id": "r1",
+      "role": "retention",
+      "locuteur": "enfant",
+      "texte": "Dans les jours de la semaine, les planètes se promènent !",
+      "texte_ecran": "LA RONDE DES PLANÈTES",
+      "texte_en": "In every day of the week, the planets come out to play!",
+      "visuel": "L'enfant saute en frappant dans ses mains pendant que les planètes forment une ronde joyeuse.",
+      "variante": "r1_3.mp4"
+    },
+    {
+      "id": "r2",
+      "role": "retention",
+      "locuteur": "mascotte",
+      "texte": "Dans les jours de la semaine, les planètes se promènent !",
+      "texte_ecran": "CHANTE AVEC LES ÉTOILES",
+      "texte_en": "In every day of the week, the planets come out to play!",
+      "visuel": "La mascotte et l'enfant dansent ensemble en cadence sous une pluie d'étoiles lumineuses.",
+      "variante": "r2_0.mp4"
+    },
+    {
+      "id": "cta",
+      "role": "cta",
+      "locuteur": "enfant",
+      "texte": "Chante ton jour en commentaire, faisons le tour de la Terre !",
+      "texte_ecran": "TON JOUR EN COMMENTAIRE",
+      "texte_en": "Sing your day in the comments, let's spin around the Earth!",
+      "visuel": "L'enfant montre la Terre qui tourne en souriant et pointe vers la zone de commentaire en battant des mains.",
+      "variante": "hook_3.mp4"
+    }
+  ],
+  "legende": "Savais-tu que les jours de la semaine cachent des planètes ? Chante cette comptine avec nous pour les retenir facilement ! Vidéo créée avec l'aide de l'IA.",
+  "hashtags": [
+    "#LearnFrench",
+    "#ComptineFrançaise",
+    "#kidssongs",
+    "#FrenchForKids",
+    "#apprendrelefrancais"
+  ],
+  "seo": {
+    "titre_publication": "🎵 La chanson des jours et des planètes | The Days and Planets Song | French for Kids and Adults",
+    "mot_cle_principal": "apprendre les jours de la semaine",
+    "requetes": [
+      "comment apprendre les jours de la semaine",
+      "chanson jours de la semaine francais",
+      "comptine jours de la semaine maternelle",
+      "origine jours de la semaine planetes",
+      "apprendre le francais chanson debutant"
+    ],
+    "description": "Savais-tu que les jours de la semaine cachent des planètes ? Chante cette comptine avec nous pour les retenir facilement !\n\nChante ton jour en commentaire, faisons le tour de la Terre !\nEnregistre la vidéo pour la remontrer, et partage-la à un parent qui apprend le français.\nVidéo créée avec l'aide de l'IA.",
+    "texte_couverture": "LES JOURS EN CHANSON"
+  },
+  "a_verifier": [
+    "L'étymologie latine des cinq premiers jours en français correspond bien aux astres : Lune (lundi), Mars (mardi), Mercure (mercredi), Jupiter (jeudi), Vénus (vendredi)."
+  ],
+  "duree_cible_s": 25,
+  "format": "kids-comptine",
+  "slug": "la-chanson-des-jours-et-des-planetes",
+  "sujet": "Les jours de la semaine cachent des planètes",
+  "cree_le": "2026-09-28",
+  "studios": {
+    "vibes": "https://vibes.ai/projects/f822cfb6-ef8b-4450-b074-892a56050ca6"
+  }
+}

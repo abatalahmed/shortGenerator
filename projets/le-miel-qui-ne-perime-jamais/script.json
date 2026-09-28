@@ -1,0 +1,115 @@
+{
+  "titre": "Le miel qui ne périme jamais",
+  "angle": "le-sais-tu",
+  "accroche_ecran": "MIEL VIEUX DE 3000 ANS",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "locuteur": "apprenti",
+      "texte": "Maître, on a mangé du miel vieux de 3000 ans !",
+      "texte_ecran": "MIEL DES PHARAONS",
+      "visuel": "Pot de miel doré posé à côté d'une jarre égyptienne ancienne, lumière de tombeau",
+      "texte_en": "",
+      "variante": "hook_0.mp4"
+    },
+    {
+      "id": "b1",
+      "role": "retention",
+      "locuteur": "maitre",
+      "texte": "Exact. Dans des tombes égyptiennes, on a trouvé des pots scellés, encore comestibles.",
+      "texte_ecran": "TOMBES ÉGYPTIENNES",
+      "visuel": "Zoom sur un pot en terre cuite scellé, style découverte archéologique",
+      "texte_en": ""
+    },
+    {
+      "id": "r1",
+      "role": "relance",
+      "locuteur": "apprenti",
+      "texte": "Mais du pain, ça moisit en trois jours. Pourquoi le miel, lui, ne bouge pas ?",
+      "texte_ecran": "ALORS POURQUOI ?",
+      "visuel": "Split screen: pain moisi vs pot de miel intact",
+      "texte_en": ""
+    },
+    {
+      "id": "b2",
+      "role": "retention",
+      "locuteur": "maitre",
+      "texte": "Pense à une éponge sèche posée sur une table. Rien ne peut y pousser, il n'y a pas d'eau à boire.",
+      "texte_ecran": "PAS D'EAU, PAS DE VIE",
+      "visuel": "Animation simple d'une éponge sèche, gouttes qui n'entrent pas",
+      "texte_en": ""
+    },
+    {
+      "id": "b3",
+      "role": "retention",
+      "locuteur": "apprenti",
+      "texte": "Le miel, c'est comme cette éponge ?",
+      "texte_ecran": "MIEL = ÉPONGE SÈCHE",
+      "visuel": "Miel qui coule, texture épaisse et visqueuse en gros plan",
+      "texte_en": ""
+    },
+    {
+      "id": "b4",
+      "role": "retention",
+      "locuteur": "maitre",
+      "texte": "Encore mieux : il aspire l'eau autour de lui. Une bactérie qui s'approche se vide de son eau et meurt sur place.",
+      "texte_ecran": "ÇA ASSÈCHE TOUT",
+      "visuel": "Animation d'une bactérie stylisée qui se ratatine au contact du miel",
+      "texte_en": ""
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "locuteur": "maitre",
+      "texte": "Ajoute un taux d'acidité proche du vinaigre et presque zéro humidité : rien ne peut survivre là-dedans, jamais, tant que le pot reste fermé.",
+      "texte_ecran": "IMPÉRISSABLE",
+      "visuel": "Le pot de miel scellé, lumière dorée, texte impact à l'écran",
+      "texte_en": "",
+      "variante": "hook_2.mp4"
+    },
+    {
+      "id": "cta",
+      "role": "cta",
+      "locuteur": "apprenti",
+      "texte": "T'as un pot de miel qui traîne depuis combien de temps chez toi ? Je révèle un secret pareil chaque semaine.",
+      "texte_ecran": "DIS-LE EN COMMENTAIRE",
+      "visuel": "Apprenti qui regarde un pot de miel dans son placard, sourire complice",
+      "texte_en": ""
+    }
+  ],
+  "_note_structure": "les rôles et leur nombre suivent la structure imposée plus haut",
+  "legende": "Un aliment qui ne périme jamais, retrouvé intact dans des tombes vieilles de plusieurs millénaires. La science derrière est plus simple qu'on ne croit.",
+  "hashtags": [
+    "#miel",
+    "#lesaistu",
+    "#faitmeconnu",
+    "#egypteantique",
+    "#cuisine"
+  ],
+  "seo": {
+    "titre_publication": "Pourquoi le miel ne périme jamais",
+    "mot_cle_principal": "pourquoi le miel ne périme jamais",
+    "requetes": [
+      "pourquoi le miel ne périme jamais",
+      "le miel a-t-il une date de péremption",
+      "miel vieux de 3000 ans égypte",
+      "le miel peut-il moisir",
+      "combien de temps se conserve le miel"
+    ],
+    "description": "Pourquoi le miel ne périme jamais : la vraie raison scientifique derrière ce fait retrouvé dans les tombes égyptiennes. Une explication simple, sans jargon, sur l'acidité et l'absence d'eau qui rendent ce dessert éternel.",
+    "texte_couverture": "MIEL ÉTERNEL"
+  },
+  "a_verifier": [
+    "Confirmer la datation précise (vers 1325 av. J.-C., tombe de Toutânkhamon) des pots de miel égyptiens retrouvés comestibles",
+    "Vérifier le taux exact d'humidité du miel (autour de 17-18%) et son pH (environ 3,2-4,5) cités dans les sources apicoles"
+  ],
+  "duree_cible_s": 60,
+  "format": "tech-duo",
+  "slug": "le-miel-qui-ne-perime-jamais",
+  "sujet": "Le miel ne périme jamais, même après des siècles",
+  "cree_le": "2026-09-28",
+  "studios": {
+    "vibes": "https://vibes.ai/projects/c2da83d7-81eb-4f37-bcaf-30edc3ee1409"
+  }
+}

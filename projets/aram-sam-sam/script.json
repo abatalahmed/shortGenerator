@@ -1,0 +1,96 @@
+{
+  "titre": "Aram Sam Sam",
+  "titre_en": "The Aram Sam Sam Song",
+  "angle": "anecdote",
+  "accroche_ecran": "CHANTE ARAM SAM SAM",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "locuteur": "mascotte",
+      "texte": "Avec Aram Sam Sam, c'est l'heure,\nOn va chanter dans le bonheur !",
+      "texte_ecran": "ARAM SAM SAM",
+      "texte_en": "It's time for Aram Sam Sam,\nLet's sing with joy!",
+      "visuel": "La mascotte apparaît avec un grand sourire, bat la mesure avec entrain et montre le titre qui pétille en lettres dorées."
+    },
+    {
+      "id": "b1",
+      "role": "retention",
+      "locuteur": "enfant",
+      "texte": "Je mets mes mains sur mes genoux,\nEt je regarde autour de nous.\nJe tape vite et doucement,\nEn souriant bien gentiment.",
+      "texte_ecran": "SUR LES GENOUX",
+      "texte_en": "I put my hands on my knees,\nAnd look all around us.\nI pat fast and softly,\nWith a big sweet smile.",
+      "visuel": "L'enfant s'accroupit légèrement, pose les deux mains sur ses genoux en rythme puis regarde à gauche et à droite en souriant.",
+      "variante": "b1_0.mp4"
+    },
+    {
+      "id": "r1",
+      "role": "retention",
+      "locuteur": "mascotte",
+      "texte": "On chante tous Aram Sam Sam,\nTape des mains sur le tam-tam !",
+      "texte_ecran": "TAPE DES MAINS",
+      "texte_en": "We all sing Aram Sam Sam,\nClap your hands to the drum!",
+      "visuel": "La mascotte frappe trois fois dans ses mains bien haut en sautillant sur place au rythme du refrain."
+    },
+    {
+      "id": "b2",
+      "role": "retention",
+      "locuteur": "enfant",
+      "texte": "Je fais tourner mes deux grands bras,\nEt je fais un tout petit pas.\nPuis je m'étire vers le ciel,\nComme un oiseau dans le soleil !",
+      "texte_ecran": "TOURNER LES BRAS",
+      "texte_en": "I roll both my arms around,\nAnd take one little step.\nThen I stretch up to the sky,\nJust like a bird in the sun!",
+      "visuel": "L'enfant fait tourner ses poings l'un autour de l'autre, avance d'un pas joyeux puis lève les bras vers le haut comme des ailes."
+    },
+    {
+      "id": "r2",
+      "role": "retention",
+      "locuteur": "mascotte",
+      "texte": "On chante tous Aram Sam Sam,\nTape des mains sur le tam-tam !",
+      "texte_ecran": "TAPE DES MAINS",
+      "texte_en": "We all sing Aram Sam Sam,\nClap your hands to the drum!",
+      "visuel": "La mascotte répète la même danse entraînante en frappant dans ses mains, rejointe par de petits confettis animés."
+    },
+    {
+      "id": "cta",
+      "role": "cta",
+      "locuteur": "enfant",
+      "texte": "Chante le refrain pour nous plaire,\nEt réponds-nous en commentaire !",
+      "texte_ecran": "CHANTE EN COMMENTAIRE",
+      "texte_en": "Sing the chorus to make us smile,\nAnd write it in the comments!",
+      "visuel": "L'enfant pointe la zone de commentaire du doigt avec un clin d'œil complice en fredonnant l'air de la chanson."
+    }
+  ],
+  "_note_structure": "les rôles et leur nombre suivent la structure imposée plus haut",
+  "legende": "Apprends à chanter et bouger avec la chanson originale d'Aram Sam Sam ! Tape des mains et fais la danse avec nous. Vidéo créée avec l'aide de l'IA.",
+  "hashtags": [
+    "#LearnFrench",
+    "#ComptineFrançaise",
+    "#ChansonEnfant",
+    "#FrenchForKids",
+    "#aramsamsam"
+  ],
+  "seo": {
+    "titre_publication": "🎶 Aram Sam Sam | The Aram Sam Sam Song | French for Kids and Adults",
+    "mot_cle_principal": "aram sam sam en francais",
+    "requetes": [
+      "aram sam sam en francais",
+      "chanson aram sam sam maternelle",
+      "comptine a gestes francais",
+      "paroles aram sam sam francais",
+      "apprendre le francais chanson enfant"
+    ],
+    "description": "Apprends à chanter et bouger avec la chanson originale d'Aram Sam Sam ! Tape des mains et fais la danse avec nous.\n\nChante le refrain pour nous plaire,\nEt réponds-nous en commentaire !\nEnregistre la vidéo pour la remontrer, et partage-la à un parent qui apprend le français.\nVidéo créée avec l'aide de l'IA.",
+    "texte_couverture": "DANSE ARAM SAM SAM"
+  },
+  "a_verifier": [
+    "A Ram Sam Sam est une formulette et un jeu de gestes traditionnel issu du patrimoine populaire marocain, adapté ici en comptine éducative originale."
+  ],
+  "duree_cible_s": 50,
+  "format": "kids-chanson",
+  "slug": "aram-sam-sam",
+  "sujet": "aram samsam",
+  "cree_le": "2026-09-27",
+  "studios": {
+    "vibes": "https://vibes.ai/projects/59c91cd0-531a-4b75-850d-9ac774b93688"
+  }
+}

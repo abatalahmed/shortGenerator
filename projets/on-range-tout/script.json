@@ -1,0 +1,103 @@
+{
+  "titre": "On Range Tout",
+  "titre_en": "Let's Tidy Up",
+  "angle": "jamais-explique",
+  "accroche_ecran": "AVANT DE DORMIR",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "locuteur": "mascotte",
+      "texte": "Le soleil dort, ferme les yeux, on range tout, c'est bien mieux !",
+      "texte_ecran": "ON RANGE",
+      "texte_en": "The sun's asleep, close your eyes, let's tidy up, it feels so nice!",
+      "visuel": "Chambre d'enfant au crépuscule, la mascotte pointe les jouets éparpillés au sol",
+      "variante": "hook_1.mp4"
+    },
+    {
+      "id": "b1",
+      "role": "retention",
+      "locuteur": "enfant",
+      "texte": "Le camion rentre au garage, la poupée dort sur l'étage, les cubes rentrent sous le lit, le nounours dit bonne nuit.",
+      "texte_ecran": "GARAGE",
+      "texte_en": "The truck drives back to its garage, the dolly sleeps up on her shelf, the blocks slide back under the bed, the teddy bear says goodnight.",
+      "visuel": "L'enfant range un à un chaque jouet dans sa place précise, gros plans rapides",
+      "variante": "r1_5.mp4"
+    },
+    {
+      "id": "r1",
+      "role": "relance",
+      "locuteur": "mascotte",
+      "texte": "On range tout, tape des mains, les jouets dorment, à demain.",
+      "texte_ecran": "TAPE DES MAINS",
+      "texte_en": "Let's tidy up, clap your hands, the toys are sleeping, see you again.",
+      "visuel": "La mascotte tape des mains en rythme, l'enfant l'imite face caméra",
+      "variante": "r1_2.mp4"
+    },
+    {
+      "id": "b2",
+      "role": "retention",
+      "locuteur": "enfant",
+      "texte": "Chaque jouet a sa maison, le robot dort dans son wagon, le puzzle range ses morceaux, et les autos dans leur berceau.",
+      "texte_ecran": "MAISON",
+      "texte_en": "Every toy has its own home, the robot sleeps inside its train, the puzzle finds each little piece, and the cars nap in their small bed.",
+      "visuel": "Panoramique sur la chambre maintenant bien rangée, chaque objet à sa place",
+      "variante": "b2_3.mp4"
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "locuteur": "mascotte",
+      "texte": "On range tout, tape des mains, les jouets dorment, à demain.",
+      "texte_ecran": "TAPE DES MAINS",
+      "texte_en": "Let's tidy up, clap your hands, the toys are sleeping, see you again.",
+      "visuel": "Même geste de mains, lumière plus douce, l'enfant bâille en souriant",
+      "variante": "b2_15.mp4"
+    },
+    {
+      "id": "cta",
+      "role": "cta",
+      "locuteur": "enfant",
+      "texte": "Dis 'on range' en commentaire, et tape des mains pour nous plaire.",
+      "texte_ecran": "COMMENTAIRE",
+      "texte_en": "Say 'let's tidy' in a comment, and clap your hands to cheer along!",
+      "visuel": "L'enfant fait coucou à la caméra, texte flottant montrant une bulle de commentaire",
+      "variante": "cta_1.mp4"
+    }
+  ],
+  "_note_structure": "les rôles et leur nombre suivent la structure imposée plus haut",
+  "legende": "Une petite chanson douce pour transformer le rangement des jouets en jeu avant le dodo. Tape des mains avec nous ! Vidéo créée avec l'aide de l'IA.",
+  "hashtags": [
+    "#LearnFrench",
+    "#ComptineFrançaise",
+    "#ChansonEnfant",
+    "#FrenchForKids",
+    "#chansonenfant"
+  ],
+  "seo": {
+    "titre_publication": "🎶 On Range Tout | Let's Tidy Up | French for Kids and Adults",
+    "mot_cle_principal": "chanson ranger les jouets avant de dormir",
+    "requetes": [
+      "chanson pour ranger les jouets",
+      "comptine du soir pour enfants",
+      "chanson pour aider à ranger sa chambre",
+      "musique pour rangement enfant",
+      "chanson dodo apprendre le français"
+    ],
+    "description": "Une petite chanson douce pour transformer le rangement des jouets en jeu avant le dodo. Tape des mains avec nous !\n\nDis 'on range' en commentaire, et tape des mains pour nous plaire.\nEnregistre la vidéo pour la remontrer, et partage-la à un parent qui apprend le français.\nVidéo créée avec l'aide de l'IA.",
+    "texte_couverture": "ON RANGE TOUT !"
+  },
+  "a_verifier": [
+    "Vérifier que le débit de la chanson tient bien dans 50 secondes une fois chantée",
+    "Vérifier qu'aucune marque ou nom de jouet commercial n'apparaît dans les paroles"
+  ],
+  "duree_cible_s": 50,
+  "format": "kids-chanson",
+  "slug": "on-range-tout",
+  "sujet": "ranger ses jouets avant de dormir",
+  "cree_le": "2026-09-26",
+  "studios": {
+    "flow": "https://flow.google.com/project/8347feb9-fe96-4cb2-a005-50b83dbf2561",
+    "vibes": "https://vibes.ai/projects/535f9b82-7200-4c9d-aca1-79a1c2c3790c"
+  }
+}

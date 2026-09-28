@@ -1,0 +1,99 @@
+{
+  "materiel": [
+    "aucun tournage réel — génération par IA"
+  ],
+  "reglages": [
+    "résolution verticale 9:16",
+    "durée par plan calée sur le timing du beat",
+    "cohérence des personnages activée d'un plan à l'autre",
+    "éclairage doux sans ombre dure",
+    "profondeur de champ légère sur l'arrière-plan"
+  ],
+  "plan_cle": "b1, car c'est le plan qui montre concrètement le rangement objet par objet et porte toute la promesse de la vidéo",
+  "plans": [
+    {
+      "id": "hook",
+      "cadrage": "plan large sur une chambre d'enfant au crépuscule, jouets éparpillés au sol au premier plan, la mascotte dans le tiers haut",
+      "action": "la mascotte pointe du bout de la patte les jouets épars sur le sol",
+      "astuce": "garder peu de jouets visibles pour rester lisible malgré les futurs sous-titres",
+      "repli": "cadrer seulement la mascotte et deux ou trois jouets au sol",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "cartoon fox pointing toys",
+        "messy kids bedroom twilight",
+        "3d animated bedroom dusk"
+      ],
+      "prompt_ia": "Chambre d'enfant en illustration 3D cartoon, lumière de crépuscule bleutée entrant par une fenêtre, sol jonché de jouets épars (camion, poupée, cubes, nounours), la mascotte (petit renard orange et blanc à écharpe rouge) debout sur ses pattes arrière au centre du tiers haut de l'image, elle pointe du bout de la patte les jouets par terre, caméra fixe à hauteur d'enfant, cadrage vertical 9:16, aucun autre personnage."
+    },
+    {
+      "id": "b1",
+      "cadrage": "série de gros plans rapides sur les mains de l'enfant qui range chaque jouet à sa place",
+      "action": "l'enfant range successivement le camion dans le garage, la poupée sur l'étagère, les cubes sous le lit, le nounours dans son lit",
+      "astuce": "un objet par plan très court pour matcher le rythme du texte",
+      "repli": "un seul plan continu où l'enfant range les jouets un par un sans coupe",
+      "difficulte": "moyen",
+      "mots_cles_stock": [
+        "child putting away toys close up",
+        "toy garage doll shelf",
+        "cleaning up toys sequence"
+      ],
+      "prompt_ia": "Gros plan en illustration 3D cartoon sur les mains de l'enfant (petite fille) qui range un jouet à la fois dans une chambre chaleureuse : elle pousse un camion jouet dans un petit garage en bois, puis pose une poupée sur une étagère basse, puis glisse des cubes colorés sous un lit, puis couche un nounours dans un petit lit miniature, lumière douce et enveloppante, caméra fixe à hauteur d'enfant, cadrage vertical 9:16, seule l'enfant est présente."
+    },
+    {
+      "id": "r1",
+      "cadrage": "plan large face caméra, la mascotte et l'enfant côte à côte dans le tiers haut",
+      "action": "la mascotte tape des mains en rythme et l'enfant l'imite en face caméra",
+      "astuce": "synchroniser le geste des deux personnages pour un effet miroir clair",
+      "repli": "ne garder que l'enfant qui tape des mains face caméra",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "clapping hands rhythm kids",
+        "cartoon fox and girl clapping",
+        "bedtime routine clap"
+      ],
+      "prompt_ia": "Chambre d'enfant en illustration 3D cartoon, lumière douce du soir, la mascotte (petit renard orange et blanc à écharpe rouge) et l'enfant (petite fille) placées côte à côte dans le tiers haut de l'image, toutes deux tournées vers la caméra en train de taper des mains en rythme au même moment, caméra fixe à hauteur d'enfant, cadrage vertical 9:16."
+    },
+    {
+      "id": "b2",
+      "cadrage": "panoramique lent sur l'ensemble de la chambre maintenant rangée",
+      "action": "la caméra glisse doucement de gauche à droite pour montrer chaque jouet à sa place : robot dans son wagon, puzzle complet, autos alignées",
+      "astuce": "ne pas surcharger le décor, quelques objets bien rangés suffisent",
+      "repli": "un plan fixe unique de la chambre rangée sans mouvement de caméra",
+      "difficulte": "moyen",
+      "mots_cles_stock": [
+        "tidy kids room pan shot",
+        "organized toys shelf",
+        "clean bedroom panorama cartoon"
+      ],
+      "prompt_ia": "Chambre d'enfant en illustration 3D cartoon parfaitement rangée, lumière douce du soir, léger panoramique horizontal lent de la caméra montrant successivement un robot jouet posé dans son petit wagon, un puzzle terminé rangé sur une étagère, et des petites voitures alignées dans une boîte en forme de berceau, aucun personnage présent, décor simplifié en arrière-plan, cadrage vertical 9:16."
+    },
+    {
+      "id": "reveal",
+      "cadrage": "reprise du même cadrage que r1, lumière plus tamisée",
+      "action": "la mascotte et l'enfant refont le même geste de mains, l'enfant bâille en souriant",
+      "astuce": "insister sur la lumière plus chaude et tamisée pour marquer l'endormissement",
+      "repli": "garder seulement l'enfant qui bâille en tapant des mains",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "sleepy child yawning smiling",
+        "cartoon fox girl clapping night",
+        "cozy bedtime clap"
+      ],
+      "prompt_ia": "Chambre d'enfant en illustration 3D cartoon, lumière tamisée et chaude de fin de soirée, la mascotte (petit renard orange et blanc à écharpe rouge) et l'enfant (petite fille) côte à côte dans le tiers haut de l'image, toutes deux tapent des mains en rythme, l'enfant bâille en souriant pendant le geste, caméra fixe à hauteur d'enfant, cadrage vertical 9:16."
+    },
+    {
+      "id": "cta",
+      "cadrage": "gros plan sur l'enfant seule, tiers haut de l'image, espace libre en bas pour la bulle de texte",
+      "action": "l'enfant fait coucou de la main à la caméra",
+      "astuce": "laisser un espace vide sous elle pour l'incrustation ultérieure de la bulle de commentaire",
+      "repli": "l'enfant fait juste un signe de la main sans autre mouvement",
+      "difficulte": "facile",
+      "mots_cles_stock": [
+        "child waving at camera",
+        "cute kid saying hi cartoon",
+        "waving hello close up"
+      ],
+      "prompt_ia": "Gros plan en illustration 3D cartoon sur l'enfant (petite fille) seule, placée dans le tiers haut de l'image, elle fait un signe de la main type coucou face à la caméra avec un grand sourire, fond de chambre simplifié et flou, partie basse de l'image dégagée et vide, lumière douce, caméra fixe à hauteur d'enfant, cadrage vertical 9:16, aucun texte ni bulle visible."
+    }
+  ]
+}

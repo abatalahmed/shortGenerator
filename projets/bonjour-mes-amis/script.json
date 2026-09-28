@@ -1,0 +1,120 @@
+{
+  "titre": "Bonjour mes amis",
+  "titre_en": "Hello my friends",
+  "angle": "jamais-explique",
+  "accroche_ecran": "RENARD DIT BONJOUR",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "locuteur": "mascotte",
+      "texte": "Coucou, c'est moi le renard,",
+      "texte_ecran": "COUCOU",
+      "texte_en": "Hi there, it's me the fox,",
+      "visuel": "Renard mascotte arrive en sautillant, gros plan souriant, fond coloré",
+      "variante": "b1_9.mp4"
+    },
+    {
+      "id": "b1",
+      "role": "retention",
+      "locuteur": "mascotte",
+      "texte": "Je tape des mains, coucou coucou,\nJe fais un saut, un petit saut,\nEt je me tourne, comme ça, hop !",
+      "texte_ecran": "MAINS ! SAUT ! TOUR !",
+      "texte_en": "I clap my hands, hello hello,\nI take a jump, a little jump,\nAnd then I spin, like this, hop!",
+      "visuel": "Renard mime chaque geste lentement, flèches et icônes apparaissent à l'écran",
+      "variante": "b1_6.mp4"
+    },
+    {
+      "id": "r1",
+      "role": "relance",
+      "locuteur": "enfant",
+      "texte": "Bonjour renard, bonjour à toi !\nJe fais comme toi, regarde-moi !",
+      "texte_ecran": "BONJOUR À TOI",
+      "texte_en": "Hello fox, hello to you!\nI do like you, look at me too!",
+      "visuel": "Enfant filmé/dessiné qui imite les gestes en miroir, sourire large",
+      "variante": "r1_2.mp4"
+    },
+    {
+      "id": "b2",
+      "role": "retention",
+      "locuteur": "mascotte",
+      "texte": "Comment tu vas, mon petit ami ?\nMoi je vais bien, et toi aussi ?\nOn dit bonjour de tout son cœur,\nAvec le sourire et la bonne humeur.",
+      "texte_ecran": "COMMENT ÇA VA ?",
+      "texte_en": "How are you doing, my little friend?\nI'm doing great, are you as well?\nWe say hello with all our heart,\nWith a big smile right from the start.",
+      "visuel": "Renard penche la tête façon question, pouce levé, cœur qui s'anime",
+      "variante": "b2_0.mp4"
+    },
+    {
+      "id": "reveal",
+      "role": "retention",
+      "locuteur": "mascotte",
+      "texte": "Coucou coucou, tape des mains,\nSaute et tourne, dis-le bien fort !",
+      "texte_ecran": "TAPE ! SAUTE ! TOURNE !",
+      "texte_en": "Hello hello, clap your hands,\nJump and spin, say it out loud!",
+      "visuel": "Refrain identique, plein cadre, texte karaoké qui suit les mots",
+      "variante": "b1_1.mp4"
+    },
+    {
+      "id": "b3",
+      "role": "retention",
+      "locuteur": "enfant",
+      "texte": "Dans mon pays on dit bonjour,\nAvec un mot rempli d'amour,\nEt toi dis-moi, chez toi comment ?\nJe veux savoir, dis-le maintenant !",
+      "texte_ecran": "ET CHEZ TOI ?",
+      "texte_en": "In my country we say hello,\nWith a warm word, you should know,\nAnd you, tell me, how do you say?\nI want to know, tell me today!",
+      "visuel": "Carte du monde stylisée, drapeaux qui clignotent, enfant pointe l'écran",
+      "variante": "b3_5.mp4"
+    },
+    {
+      "id": "r2",
+      "role": "retention",
+      "locuteur": "mascotte",
+      "texte": "Coucou coucou, tape des mains,\nSaute et tourne, dis-le bien fort !",
+      "texte_ecran": "TAPE ! SAUTE ! TOURNE !",
+      "texte_en": "Hello hello, clap your hands,\nJump and spin, say it out loud!",
+      "visuel": "Même refrain, même décor, pour ancrer la répétition dans la mémoire",
+      "variante": "r1_5.mp4"
+    },
+    {
+      "id": "cta",
+      "role": "cta",
+      "locuteur": "mascotte",
+      "texte": "Comment on dit bonjour chez toi ?\nÉcris ton mot juste en dessous, choix !",
+      "texte_ecran": "TON BONJOUR ?",
+      "texte_en": "How do you say hello where you live?\nWrite your word below, I'd love to see it!",
+      "visuel": "Renard pointe vers la zone de commentaires, flèche animée vers le bas",
+      "variante": "cta_2.mp4"
+    }
+  ],
+  "_note_structure": "hook(1) + retention b1-b2-reveal(refrain)-b3-r2(refrain identique)=5 + cta(1), refrain répété mot pour mot deux fois",
+  "legende": "Le renard dit bonjour et demande comment tu vas, avec des gestes à imiter à la maison ! Vidéo créée avec l'aide de l'IA.",
+  "hashtags": [
+    "#LearnFrench",
+    "#ComptineFrançaise",
+    "#ChansonEnfant",
+    "#FrenchForKids",
+    "#francaisfacile"
+  ],
+  "seo": {
+    "titre_publication": "🎶 Bonjour mes amis | Hello my friends | French for Kids and Adults",
+    "mot_cle_principal": "chanson bonjour français enfants",
+    "requetes": [
+      "chanson pour apprendre à dire bonjour en français",
+      "comptine française avec gestes pour enfants",
+      "apprendre le français aux enfants en chantant",
+      "chanson française simple pour débutants"
+    ],
+    "description": "Le renard dit bonjour et demande comment tu vas, avec des gestes à imiter à la maison !\n\nComment on dit bonjour chez toi ?\nÉcris ton mot juste en dessous, choix !\nEnregistre la vidéo pour la remontrer, et partage-la à un parent qui apprend le français.\nVidéo créée avec l'aide de l'IA.",
+    "texte_couverture": "BONJOUR AVEC GESTES"
+  },
+  "a_verifier": [
+    "vérifier qu'aucune formule de salutation existante n'est reprise mot pour mot d'une chanson du commerce"
+  ],
+  "duree_cible_s": 50,
+  "format": "kids-chanson",
+  "slug": "bonjour-mes-amis",
+  "sujet": "Sujet : Renard dit bonjour à ses amis et demande comment ils vont, avec des gestes à imiter (mains, saut, tour sur soi)",
+  "cree_le": "2026-09-27",
+  "studios": {
+    "vibes": "https://vibes.ai/projects/b044ae90-6894-4526-8cc7-1279a5ab8452"
+  }
+}

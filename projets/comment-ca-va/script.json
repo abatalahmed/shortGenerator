@@ -1,0 +1,101 @@
+{
+  "titre": "Comment Ça Va ?",
+  "titre_en": "How Are You?",
+  "angle": "jamais-explique",
+  "accroche_ecran": "APPRENDS À DIRE BONJOUR",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "locuteur": "mascotte",
+      "texte": "Bonjour, bonjour mes amis ! Chantons \"Comment ça va\" ici !",
+      "texte_ecran": "BONJOUR",
+      "texte_en": "Hello, hello my friends! Let's sing \"How are you\" now!",
+      "visuel": "La mascotte agite la main face caméra, soleil animé qui se lève derrière elle.",
+      "variante": "hook_0.mp4"
+    },
+    {
+      "id": "b1",
+      "role": "retention",
+      "locuteur": "enfant",
+      "texte": "Le matin quand je me réveille, je dis bonjour au soleil. Bonjour maman, bonjour papa, bonjour mon chien qui saute là !",
+      "texte_ecran": "SOLEIL",
+      "texte_en": "In the morning when I wake up, I say hello to the sun. Hello mom, hello dad, hello my dog jumping there!",
+      "visuel": "L'enfant sort du lit, ouvre les rideaux, salue sa famille et son chien un par un.",
+      "variante": "b1_0.mp4"
+    },
+    {
+      "id": "r1",
+      "role": "retention",
+      "locuteur": "enfant",
+      "texte": "Comment ça va, mes amis ? On tape des mains, tout va bien !",
+      "texte_ecran": "TAPE DES MAINS",
+      "texte_en": "How are you, my friends? Clap your hands, all is well!",
+      "visuel": "Gros plan sur les mains de l'enfant qui tapent en rythme, mascotte tape aussi.",
+      "variante": "r1_3.mp4"
+    },
+    {
+      "id": "b2",
+      "role": "retention",
+      "locuteur": "mascotte",
+      "texte": "À l'école je vois mon copain, je lui dis bonjour de la main. Il me répond : ça va très bien ! Et moi aussi, tout va bien !",
+      "texte_ecran": "COPAIN",
+      "texte_en": "At school I see my friend, I wave hello with my hand. He answers back: doing great, my friend! And me too, all is well!",
+      "visuel": "Deux enfants animés se croisent dans une cour d'école et se saluent en riant.",
+      "variante": "b2_1.mp4"
+    },
+    {
+      "id": "reveal",
+      "role": "retention",
+      "locuteur": "enfant",
+      "texte": "Comment ça va, mes amis ? On tape des mains, tout va bien !",
+      "texte_ecran": "TAPE DES MAINS",
+      "texte_en": "How are you, my friends? Clap your hands, all is well!",
+      "visuel": "Même plan que le premier refrain, la mascotte et l'enfant tapent des mains ensemble.",
+      "variante": "reveal_0.mp4"
+    },
+    {
+      "id": "cta",
+      "role": "cta",
+      "locuteur": "mascotte",
+      "texte": "Envoie-la donc à ton copain, qui dit bonjour et rien de plus !",
+      "texte_ecran": "ENVOIE LA VIDÉO",
+      "texte_en": "Send it now to your friend, who says hi and nothing more!",
+      "visuel": "La mascotte pointe vers la caméra puis mime l'envoi d'un message sur un téléphone dessiné.",
+      "variante": "cta_1.mp4"
+    }
+  ],
+  "_note_structure": "les rôles et leur nombre suivent la structure imposée plus haut",
+  "legende": "Une petite chanson pour apprendre à dire bonjour et répondre \"ça va\" en français, avec un geste à faire à chaque refrain ! Vidéo créée avec l'aide de l'IA.",
+  "hashtags": [
+    "#LearnFrench",
+    "#ComptineFrançaise",
+    "#ChansonEnfant",
+    "#FrenchForKids",
+    "#FrançaisFacile"
+  ],
+  "seo": {
+    "titre_publication": "🎶 Comment Ça Va ? | How Are You? | French for Kids and Adults",
+    "mot_cle_principal": "comment dire bonjour en français",
+    "requetes": [
+      "comment dire bonjour en français",
+      "comment répondre à ça va",
+      "chanson pour apprendre le français aux enfants",
+      "phrase de politesse en français pour enfants",
+      "comptine bonjour en français"
+    ],
+    "description": "Une petite chanson pour apprendre à dire bonjour et répondre \"ça va\" en français, avec un geste à faire à chaque refrain !\n\nEnvoie-la donc à ton copain, qui dit bonjour et rien de plus !\nEnregistre la vidéo pour la remontrer, et partage-la à un parent qui apprend le français.\nVidéo créée avec l'aide de l'IA.",
+    "texte_couverture": "DIS BONJOUR !"
+  },
+  "a_verifier": [
+    "\"Comment ça va ?\" et la réponse \"ça va bien\" sont bien la formule de politesse informelle standard et la plus courante en français de France pour demander/donner des nouvelles."
+  ],
+  "duree_cible_s": 50,
+  "format": "kids-chanson",
+  "slug": "comment-ca-va",
+  "sujet": "Bonjour mes amis, comment ça va ?",
+  "cree_le": "2026-09-27",
+  "studios": {
+    "vibes": "https://vibes.ai/projects/a68fb35c-7af4-4410-a67e-223ac649cdef"
+  }
+}

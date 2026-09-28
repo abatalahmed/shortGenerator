@@ -1,0 +1,88 @@
+{
+  "titre": "Le frigo chauffe la cuisine",
+  "angle": "pourquoi",
+  "accroche_ecran": "TON FRIGO CHAUFFE",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "locuteur": "apprenti",
+      "texte": "Maître, mon frigo réchauffe ma cuisine au lieu de la refroidir.",
+      "texte_ecran": "IL CHAUFFE LA PIÈCE",
+      "visuel": "Gros plan sur une porte de frigo qui se ferme"
+    },
+    {
+      "id": "b1",
+      "role": "retention",
+      "locuteur": "maitre",
+      "texte": "Un frigo ne fabrique pas de froid. Il déplace la chaleur, comme on sort les poubelles d'une maison.",
+      "texte_ecran": "IL DÉPLACE, IL NE CRÉE PAS",
+      "visuel": "Animation : flèches de chaleur sortant de l'intérieur vers l'arrière"
+    },
+    {
+      "id": "r1",
+      "role": "relance",
+      "locuteur": "apprenti",
+      "texte": "Mais alors, elle part où, cette chaleur qu'il sort de mes yaourts ?",
+      "texte_ecran": "ELLE VA OÙ ?",
+      "visuel": "Main qui pose un yaourt dans le frigo"
+    },
+    {
+      "id": "b2",
+      "role": "retention",
+      "locuteur": "maitre",
+      "texte": "Derrière, dans la grille noire. Touche-la : elle est tiède. C'est ta cuisine qui reçoit tout.",
+      "texte_ecran": "LA GRILLE EST TIÈDE",
+      "visuel": "Main qui touche la grille arrière du frigo"
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "locuteur": "maitre",
+      "texte": "Et le moteur consomme de l'électricité, qui finit aussi en chaleur. Donc un frigo porte ouverte réchauffe la pièce, il ne la climatise jamais.",
+      "texte_ecran": "BILAN : PLUS CHAUD",
+      "visuel": "Frigo porte ouverte, thermomètre de la pièce qui monte"
+    },
+    {
+      "id": "cta",
+      "role": "cta",
+      "locuteur": "apprenti",
+      "texte": "Ta cuisine, elle monte de combien de degrés l'été ? Je démonte un objet du quotidien par semaine.",
+      "texte_ecran": "COMBIEN DE DEGRÉS ?",
+      "visuel": "Thermomètre posé sur le plan de travail"
+    }
+  ],
+  "legende": "Ouvrir le frigo pour se rafraîchir, c'est la pire idée de l'été. Voici pourquoi.",
+  "hashtags": [
+    "#frigo",
+    "#pourquoi",
+    "#maisonpratique",
+    "#technoexpliquee",
+    "#chaleur"
+  ],
+  "seo": {
+    "titre_publication": "Pourquoi le frigo réchauffe la cuisine",
+    "mot_cle_principal": "pourquoi le frigo réchauffe la cuisine",
+    "requetes": [
+      "est-ce que le frigo chauffe la pièce",
+      "pourquoi il fait chaud derrière le frigo",
+      "ouvrir le frigo pour se rafraîchir ça marche",
+      "frigo porte ouverte climatisation",
+      "pourquoi la grille du frigo est chaude"
+    ],
+    "description": "Pourquoi le frigo réchauffe la cuisine alors qu'il refroidit les aliments ? Un frigo ne crée pas de froid : il déplace la chaleur vers l'arrière, et son moteur en ajoute. Explication simple, sans jargon.",
+    "texte_couverture": "LE FRIGO CHAUFFE"
+  },
+  "a_verifier": [
+    "Un réfrigérateur rejette dans la pièce la chaleur extraite plus l'énergie électrique consommée, donc le bilan thermique de la pièce est positif (chauffage net)",
+    "La grille/condenseur à l'arrière ou sous l'appareil est bien la surface qui évacue la chaleur sur la majorité des modèles domestiques"
+  ],
+  "duree_cible_s": 45,
+  "format": "tech-duo",
+  "slug": "le-frigo-chauffe-la-cuisine",
+  "sujet": "pourquoi le frigo rechauffe la cuisine",
+  "cree_le": "2026-09-24",
+  "studios": {
+    "flow": "https://flow.google.com/project/8f189900-fba5-44ab-bdd0-8848a36b0e92"
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "titre": "Clan Porcelaine - Épisode 1 : Le secret",
+  "angle": "jamais-explique",
+  "accroche_ecran": "LE SECRET DU CLAN PORCELAINE",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "locuteur": "isadora",
+      "texte": "Regarde-moi dans les yeux, Camille. La porcelaine ne dissimule pas une vie qui s'éveille.",
+      "texte_ecran": "UN VENTRE QUI S'ÉVEILLE",
+      "visuel": "Plan serré sur le visage de porcelaine peinte d'Isadora, paupières immobiles et regard d'émail perçant sous la lumière froide du lustre en cristal.",
+      "texte_en": "",
+      "variante": "hook_0.mp4"
+    },
+    {
+      "id": "b1",
+      "role": "retention",
+      "locuteur": "camille",
+      "texte": "Vous confondez la fatigue de l'hiver avec une faute que je n'ai pas commise, mère.",
+      "texte_ecran": "UNE FAUTE COMMISE",
+      "visuel": "Camille, tête de porcelaine aux joues poudrées de rose pâle, recule d'un pas sur le dallage en marbre poli.",
+      "texte_en": ""
+    },
+    {
+      "id": "r1",
+      "role": "relance",
+      "locuteur": "isadora",
+      "texte": "Tu trembles. Et la dentelle de ton corset n'a jamais été serrée avec un tel désespoir.",
+      "texte_ecran": "LE CORSET SE DÉSERRE",
+      "visuel": "Isadora avance avec lenteur, sa robe de velours sombre balayant le sol, gant blanc effleurant le ruban de Camille.",
+      "texte_en": ""
+    },
+    {
+      "id": "b2",
+      "role": "retention",
+      "locuteur": "camille",
+      "texte": "Le médecin m'a prescrit du repos, rien de plus. Pourquoi chercher du venin partout ?",
+      "texte_ecran": "CHERCHER DU VENIN",
+      "visuel": "Les doigts gantés de Camille se crispent contre les plis de sa jupe en taffetas.",
+      "texte_en": ""
+    },
+    {
+      "id": "r2",
+      "role": "relance",
+      "locuteur": "constance",
+      "texte": "Le repos n'a jamais fait rougir les pommettes d'une jeune fille sans nommer un complice.",
+      "texte_ecran": "NOMMER UN COMPLICE",
+      "visuel": "Constance surgit dans l'embrasure de la double porte dorée, tasse en porcelaine à la main, sourire en émail figé.",
+      "texte_en": ""
+    },
+    {
+      "id": "b3",
+      "role": "retention",
+      "locuteur": "isadora",
+      "texte": "Tais-toi, Constance. Ma fille va me dire qui a osé souiller les draps de ce manoir.",
+      "texte_ecran": "SOUILLER CE MANOIR",
+      "visuel": "Isadora ne tourne même pas la tête vers Constance ; ses yeux fixes restent braqués sur Camille.",
+      "texte_en": ""
+    },
+    {
+      "id": "r3",
+      "role": "relance",
+      "locuteur": "camille",
+      "texte": "Personne n'est entré ici. Vous imaginez un scandale là où il n'y a que de la rancœur.",
+      "texte_ecran": "UN SCANDALE IMAGINAIRE",
+      "visuel": "Légère inclinaison de la tête de Camille, un reflet de cristal scintillant sur sa joue vernie.",
+      "texte_en": ""
+    },
+    {
+      "id": "b4",
+      "role": "retention",
+      "locuteur": "isadora",
+      "texte": "Le parfum d'un roturier flotte sur ton col. Julien a rôdé sous tes fenêtres toute la semaine.",
+      "texte_ecran": "PARFUM DE ROTURIER",
+      "visuel": "Isadora se penche très près du cou de sa fille, son ombre découpée sur les boiseries d'acajou.",
+      "texte_en": ""
+    },
+    {
+      "id": "r4",
+      "role": "relance",
+      "locuteur": "adrien",
+      "texte": "Laissez-la respirer. Vous voyez des ennemis à chaque coin d'antichambre dès que la nuit tombe.",
+      "texte_ecran": "DES ENNEMIS PARTOUT",
+      "visuel": "Adrien pénètre d'un pas ferme dans la lumière du lustre, redingote impeccablement taillée et traits de céramique impassibles.",
+      "texte_en": ""
+    },
+    {
+      "id": "b5",
+      "role": "retention",
+      "locuteur": "isadora",
+      "texte": "Écarte-toi, Adrien. Ton sang froid ne servira pas de bouclier au déshonneur de ta cadette.",
+      "texte_ecran": "BOUCLIER DU DÉSHONNEUR",
+      "visuel": "Isadora pivote d'un bloc, confrontant son fils au centre du dallage géométrique.",
+      "texte_en": ""
+    },
+    {
+      "id": "r5",
+      "role": "relance",
+      "locuteur": "adrien",
+      "texte": "Ce n'est pas du déshonneur si l'héritage reste parfaitement scellé entre nos mains.",
+      "texte_ecran": "L'HÉRITAGE RESTE SCELLÉ",
+      "visuel": "Adrien soutient le regard sans ciller, mains jointes dans le dos, posture royale et autoritaire.",
+      "texte_en": ""
+    },
+    {
+      "id": "b6",
+      "role": "retention",
+      "locuteur": "isadora",
+      "texte": "Un bâtard sans nom ne portera jamais nos armoiries. Cet homme sera rayé de notre mémoire.",
+      "texte_ecran": "UN BÂTARD SANS NOM",
+      "visuel": "La voix d'Isadora se durcit ; Constance savoure silencieusement la tension en retrait.",
+      "texte_en": ""
+    },
+    {
+      "id": "r6",
+      "role": "relance",
+      "locuteur": "camille",
+      "texte": "Il n'y est pour rien ! N'impliquez pas un innocent dans la cruauté de notre famille !",
+      "texte_ecran": "UN INNOCENT MENACÉ",
+      "visuel": "Camille fait un geste brusque de supplication, rompant enfin sa réserve aristocratique.",
+      "texte_en": ""
+    },
+    {
+      "id": "b7",
+      "role": "retention",
+      "locuteur": "isadora",
+      "texte": "Tu viens d'avouer. Dis-moi que ce vagabond a posé sa main sur toi, et je le détruis.",
+      "texte_ecran": "L'AVEU DU VAGABOND",
+      "visuel": "Une micro-fissure presque invisible s'amorce au coin gauche de la mâchoire d'Isadora.",
+      "texte_en": ""
+    },
+    {
+      "id": "r7",
+      "role": "relance",
+      "locuteur": "isadora",
+      "texte": "Jure-moi sur nos ancêtres que Julien n'a jamais franchi le seuil de cette chambre.",
+      "texte_ecran": "JURE SUR NOS ANCÊTRES",
+      "visuel": "Isadora tend une main vers le portrait à l'huile du fondateur du clan accroché au-dessus de la cheminée.",
+      "texte_en": ""
+    },
+    {
+      "id": "b8",
+      "role": "retention",
+      "locuteur": "camille",
+      "texte": "Mère, par pitié, écoutez ce qu'Adrien tente d'étouffer depuis tout à l'heure...",
+      "texte_ecran": "TOUT ÉTOUFFER",
+      "visuel": "Camille baisse les yeux vers le marbre, incapable de soutenir la mise en demeure.",
+      "texte_en": ""
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "locuteur": "adrien",
+      "texte": "Julien n'y est pour rien, mère. Cet enfant est le mien, et nous l'élèverons ensemble.",
+      "texte_ecran": "CET ENFANT EST LE MIEN",
+      "visuel": "Silence de plomb dans le salon. Adrien pose sa main gantée sur l'épaule de Camille sans un frémissement de sa face en céramique.",
+      "texte_en": ""
+    },
+    {
+      "id": "cta",
+      "role": "cta",
+      "locuteur": "isadora",
+      "texte": "Tu mens pour la sauver... mais ton mensonge vient d'achever de nous briser tous les trois.",
+      "texte_ecran": "LE MENSONGE QUI BRISE",
+      "visuel": "Gros plan extrême sur Isadora : un craquement sec retentit alors que la fêlure s'ouvre en zig-zag et traverse tout son visage de porcelaine peinte. Elle refuse d'y croire. Fondu au noir net.",
+      "texte_en": ""
+    }
+  ],
+  "_note_structure": "les rôles et leur nombre suivent la structure imposée plus haut",
+  "legende": "La première fêlure est toujours la plus profonde. Le clan survivra-t-il à cet aveu insensé ? Vidéo créée avec l'aide de l'IA.",
+  "hashtags": [
+    "#clanporcelaine",
+    "#serietiktok",
+    "#fiction",
+    "#soapopera",
+    "#dramafiction"
+  ],
+  "seo": {
+    "titre_publication": "Série Porcelaine Épisode 1 : Le lourd secret de famille",
+    "mot_cle_principal": "serie fiction porcelaine tiktok",
+    "requetes": [
+      "serie poupee porcelaine tiktok",
+      "clan porcelaine episode 1",
+      "fiction dramatique tiktok",
+      "serie soap opera francais tiktok"
+    ],
+    "description": "Découvrez l'épisode 1 de notre serie fiction porcelaine tiktok où une dynastie aristocratique aux visages de poupée dissimule ses fautes. Confrontée par Isadora, Camille est secourue par un mensonge impardonnable d'Adrien.\nVidéo créée avec l'aide de l'IA.",
+    "texte_couverture": "LA FÊLURE DU CLAN"
+  },
+  "a_verifier": [
+    "S'assurer que la vitesse d'élocution théâtrale respecte le timing global de 100 secondes pour 261 mots."
+  ],
+  "duree_cible_s": 100,
+  "format": "drame-fruits",
+  "slug": "clan-porcelaine-episode-1-le-secret",
+  "sujet": "Clan Porcelaine — Épisode 1 : Le secret",
+  "cree_le": "2026-09-27",
+  "studios": {
+    "vibes": "https://vibes.ai/projects/0fed2acb-86bb-47cf-bc95-7b726aa87371"
+  }
+}
