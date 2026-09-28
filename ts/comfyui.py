@@ -61,6 +61,7 @@ def lancer_serveur(bloquant: bool = False) -> subprocess.Popen | None:
         str(main_py),
         "--listen", "127.0.0.1",
         "--port", "8188",
+        "--reserve-vram", "2.0",
     ]
     proc = subprocess.Popen(
         cmd,
