@@ -1,0 +1,92 @@
+{
+  "titre": "L'immortalité du miel expliquée",
+  "angle": "le-sais-tu",
+  "accroche_ecran": "LE SEUL ALIMENT IMMORTEL",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "locuteur": "narrateur",
+      "texte": "Trois mille ans sous terre, et ce miel reste parfaitement mangeable.",
+      "texte_ecran": "COMESTIBLE APRÈS 3000 ANS",
+      "visuel": "Gros plan sur un pot en terre cuite antique qu'une main ouvre pour révéler un miel doré et fluide.",
+      "texte_en": ""
+    },
+    {
+      "id": "b1",
+      "role": "retention",
+      "locuteur": "narrateur",
+      "texte": "Des archéologues ont ouvert des tombes égyptiennes scellées et ont goûté des pots intacts. Aucune moisissure, aucune toxine, le goût était intact.",
+      "texte_ecran": "RETROUVÉ EN ÉGYPTE",
+      "visuel": "Images d'archives ou reconstitution d'une fouille archéologique avec des jarres scellées.",
+      "texte_en": ""
+    },
+    {
+      "id": "r1",
+      "role": "relance",
+      "locuteur": "narrateur",
+      "texte": "Pourtant, n'importe quelle nourriture pourrit en quelques jours à peine à l'air libre. Alors, d'où vient ce super-pouvoir ?",
+      "texte_ecran": "LE MYSTÈRE SCIENTIFIQUE",
+      "visuel": "Split screen montrant un fruit qui moisit en accéléré d'un côté et une goutte de miel inaltérée de l'autre.",
+      "texte_en": ""
+    },
+    {
+      "id": "b2",
+      "role": "retention",
+      "locuteur": "narrateur",
+      "texte": "Ce n'est pas de la magie, mais un piège mortel pour les bactéries. Le miel ne contient presque aucune eau disponible.",
+      "texte_ecran": "ZÉRO HUMIDITÉ",
+      "visuel": "Animation 3D microscopique montrant une bactérie qui se déshydrate instantanément au contact du sucre.",
+      "texte_en": ""
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "locuteur": "narrateur",
+      "texte": "Les abeilles y ajoutent une enzyme qui produit naturellement du peroxyde d'hydrogène : de l'eau oxygénée. Rien ne peut y survivre.",
+      "texte_ecran": "DE L'EAU OXYGÉNÉE",
+      "visuel": "Schéma stylisé d'une abeille sécrétant la glucose oxydase créant une barrière antimicrobienne.",
+      "texte_en": ""
+    },
+    {
+      "id": "cta",
+      "role": "cta",
+      "locuteur": "narrateur",
+      "texte": "Ton plus vieux pot de miel au fond du placard date de quelle année ? Abonne-toi pour une dose de science par jour.",
+      "texte_ecran": "REGARDE TON PLACARD",
+      "visuel": "Le narrateur pointe la caméra avec un pot de miel moderne en main.",
+      "texte_en": ""
+    }
+  ],
+  "_note_structure": "les rôles et leur nombre suivent la structure imposée plus haut",
+  "legende": "Des pots de miel vieux de 3000 ans sont encore parfaitement comestibles. Découvre le secret biologique qui rend le miel immortel !",
+  "hashtags": [
+    "#culturegenerale",
+    "#science",
+    "#miel",
+    "#vulgarisation",
+    "#lesaistu"
+  ],
+  "seo": {
+    "titre_publication": "Pourquoi le miel ne périme jamais ?",
+    "mot_cle_principal": "pourquoi le miel ne perime pas",
+    "requetes": [
+      "pourquoi le miel ne périme jamais",
+      "le miel peut il pourrir",
+      "combien de temps se conserve le miel",
+      "miel tombe egyptienne comestible"
+    ],
+    "description": "Découvre pourquoi le miel ne périme pas, même après plus de 3000 ans passés dans une tombe égyptienne. Une combinaison d'acidité, d'absence d'eau et d'eau oxygénée naturelle le rend immortel. Explications scientifiques en 35 secondes.",
+    "texte_couverture": "LE MIEL EST IMMORTEL"
+  },
+  "a_verifier": [
+    "Présence de pots de miel encore comestibles retrouvés lors de fouilles en Égypte antique.",
+    "Rôle de l'enzyme glucose oxydase ajoutée par les abeilles produisant du peroxyde d'hydrogène.",
+    "Faible taux d'humidité moyen du miel mûr (inférieur à 18-20%)."
+  ],
+  "duree_cible_s": 35,
+  "format": "standard",
+  "slug": "l-immortalite-du-miel-expliquee",
+  "sujet": "Le miel ne périme jamais, même après des siècles",
+  "cree_le": "2026-09-28"
+}
