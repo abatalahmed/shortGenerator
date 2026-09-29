@@ -660,9 +660,17 @@ class Handler(BaseHTTPRequestHandler):
 
             if m := re.fullmatch(r"/api/taches/(\w+)/arreter", chemin):
                 tid = m.group(1)
+                try:
+                    comfyui.interrompre()
+                except Exception:
+                    pass
                 if not demander_arret(tid):
                     raise Echec("Cette tâche n'est plus en cours.")
                 return self._json({"arret": tid})
+
+            if chemin == "/api/comfyui/interrompre":
+                comfyui.interrompre()
+                return self._json({"ok": True})
 
             if m := re.fullmatch(r"/api/projets/([\w.-]+)/reveler", chemin):
                 slug = m.group(1)

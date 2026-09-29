@@ -44,6 +44,39 @@ def est_en_ligne(url: str = COMFYUI_URL) -> bool:
         return False
 
 
+def interrompre(url: str = COMFYUI_URL) -> bool:
+    """Interrompt immédiatement toute génération en cours sur ComfyUI et vide la file d'attente."""
+    if not est_en_ligne(url):
+        return False
+    succes = True
+    try:
+        req_inter = urllib.request.Request(
+            f"{url}/interrupt",
+            data=b"{}",
+            headers={"Content-Type": "application/json", "User-Agent": "tokscript"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req_inter, timeout=2.0) as resp:
+            pass
+    except Exception:
+        succes = False
+
+    try:
+        req_queue = urllib.request.Request(
+            f"{url}/queue",
+            data=json.dumps({"clear": True}).encode("utf-8"),
+            headers={"Content-Type": "application/json", "User-Agent": "tokscript"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req_queue, timeout=2.0) as resp:
+            pass
+    except Exception:
+        pass
+
+    info("Génération ComfyUI interrompue et file d'attente vidée.")
+    return succes
+
+
 def lancer_serveur(bloquant: bool = False) -> subprocess.Popen | None:
     """Lance ComfyUI en tâche de fond s'il n'est pas déjà démarré."""
     if est_en_ligne():
@@ -333,9 +366,14 @@ def soumettre_prompt(workflow: dict, url: str = COMFYUI_URL) -> str:
 
 def attendre_rendu(prompt_id: str, url: str = COMFYUI_URL, timeout: int = 600) -> list[str]:
     """Attend la complétion du prompt dans l'historique ComfyUI et retourne les noms des fichiers produits."""
+    from . import taches
+
     t0 = time.time()
     while time.time() - t0 < timeout:
-        time.sleep(1.0)
+        if taches.arret_demande():
+            interrompre(url)
+            raise taches.Arret("Génération ComfyUI arrêtée.")
+        time.sleep(0.8)
         try:
             req = urllib.request.Request(f"{url}/history/{prompt_id}", headers={"User-Agent": "tokscript"})
             with urllib.request.urlopen(req, timeout=5.0) as resp:
@@ -521,6 +559,9 @@ def generer_projet(
         ecraser = True
 
     for i, beat in enumerate(beats, 1):
+        from . import taches
+        taches.verifier()
+
         beat_id = beat.get("id")
         fichiers_existants = list(visuels.glob(f"{beat_id}.*"))
         if fichiers_existants and not ecraser:
