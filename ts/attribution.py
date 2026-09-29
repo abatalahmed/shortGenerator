@@ -50,6 +50,16 @@ GABARIT = """{
 
 
 def _vignettes(clip: Path, travail: Path) -> list[Image.Image]:
+    if clip.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"):
+        try:
+            im = Image.open(clip).convert("RGB")
+            # Redimensionner en conservant le ratio pour tenir dans VIGNETTE
+            im.thumbnail(VIGNETTE, Image.Resampling.LANCZOS)
+            fond = Image.new("RGB", VIGNETTE, (0, 0, 0))
+            fond.paste(im, ((VIGNETTE[0] - im.width) // 2, (VIGNETTE[1] - im.height) // 2))
+            return [fond]
+        except Exception:
+            return []
     images = []
     for i, t in enumerate((0.4, 3.0)):
         png = travail / f"{clip.stem}_{i}.png"
@@ -65,7 +75,10 @@ def _vignettes(clip: Path, travail: Path) -> list[Image.Image]:
 
 def planche(projet: Path) -> tuple[Path, list[str]]:
     """Planche contact légendée de toutes les variantes du projet."""
-    variantes = sorted(generation.dossier_variantes(projet).glob("*.mp4"))
+    extensions_valides = {".mp4", ".webm", ".mov", ".jpg", ".jpeg", ".png", ".webp"}
+    dossier_var = generation.dossier_variantes(projet)
+    variantes = sorted([f for f in dossier_var.iterdir()
+                        if f.is_file() and f.suffix.lower() in extensions_valides])
     if not variantes:
         raise Echec("Aucune variante à attribuer. Génère les plans d'abord.")
     travail = projet / "build" / "attribution"

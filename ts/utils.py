@@ -36,16 +36,20 @@ def duree(chemin: Path) -> float:
          "-of", "default=noprint_wrappers=1:nokey=1", str(chemin)],
         capture_output=True, text=True,
     )
-    if r.returncode != 0 or not r.stdout.strip():
+    val = r.stdout.strip()
+    if r.returncode != 0 or not val or val == "N/A":
         raise Echec(f"Durée illisible : {chemin}")
-    return float(r.stdout.strip())
+    try:
+        return float(val)
+    except ValueError:
+        raise Echec(f"Durée invalide ({val}) : {chemin}")
 
 
 def duree_ou_none(chemin: Path) -> float | None:
     """Durée, ou None si le fichier manque, est en cours d'écriture, ou illisible."""
     try:
         return duree(chemin)
-    except (Echec, OSError):
+    except (Echec, OSError, ValueError):
         return None
 
 

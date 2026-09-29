@@ -2,101 +2,102 @@
   "date": "2026-09-28",
   "idees": [
     {
-      "sujet": "Pourquoi les toilettes des avions et des trains ne se remplissent jamais",
+      "sujet": "Le savon ne tue pas les microbes",
+      "angle": "mythe-ou-realite",
+      "hook": "Arrête de croire que ton savon de cuisine tue les bactéries.",
+      "pourquoi": "Tout le monde pense désinfecter alors que le savon agit comme un simple dégraissant mécanique.",
+      "tournage": "facile",
+      "materiel": [
+        "évier",
+        "pain de savon",
+        "zoom illustré sur des molécules en épingle qui piègent une bactérie et glissent sous l'eau"
+      ]
+    },
+    {
+      "sujet": "Le test du rebond des piles alcalines",
+      "angle": "le-sais-tu",
+      "hook": "Tu peux savoir si une pile est morte en une seconde, sans aucun appareil.",
+      "pourquoi": "L'astuce physique spectaculaire transforme un doute pénible du quotidien en geste instantané.",
+      "tournage": "facile",
+      "materiel": [
+        "table en bois",
+        "deux piles AA identiques",
+        "vue au ralenti d'une pile qui rebondit haut et d'une pile pleine qui reste collée"
+      ]
+    },
+    {
+      "sujet": "Régler ses rétroviseurs sans voir sa propre carrosserie",
       "angle": "jamais-explique",
-      "hook": "Tu t'es déjà demandé où va vraiment ce que tu jettes dans les toilettes d'un avion ?",
-      "pourquoi": "Tout le monde a pris l'avion mais personne n'a compris le système à vide sous ses pieds",
+      "hook": "Si tu vois l'arrière de ta voiture dans ton rétro, tu le règles très mal.",
+      "pourquoi": "90 % des conducteurs créent eux-mêmes leur angle mort en cherchant à voir leur propre tôle.",
       "tournage": "moyen",
       "materiel": [
-        "coupe d'une cuvette d'avion",
-        "schéma du tuyau sous vide",
-        "réservoir de rétention",
-        "comparaison avec une chasse d'eau classique"
+        "poste de conduite illustré",
+        "rétroviseur latéral",
+        "vue du dessus avec cônes de vision colorés et voiture qui double"
       ]
     },
     {
-      "sujet": "Le micro-ondes ne cuit pas de l'intérieur vers l'extérieur",
-      "angle": "mythe-ou-realite",
-      "hook": "On t'a menti : le micro-ondes ne chauffe pas ton plat de l'intérieur vers l'extérieur",
-      "pourquoi": "Idée reçue universelle qui se démonte avec un simple schéma des ondes",
+      "sujet": "La peau noire des bananes au réfrigérateur",
+      "angle": "pourquoi",
+      "hook": "Une banane à la peau complètement noire peut être meilleure qu'une banane jaune.",
+      "pourquoi": "On jette instinctivement une banane noire alors que le froid protège la chair tout en marquant la peau.",
       "tournage": "facile",
       "materiel": [
-        "four micro-ondes en coupe",
-        "flèches montrant les ondes qui pénètrent sur quelques centimètres",
-        "assiette avec centre encore froid"
+        "porte de frigo",
+        "banane à peau noire sortie du bac",
+        "couteau coupant la banane pour révéler une chair blanche et ferme",
+        "banane témoin ramollie à l'air libre"
       ]
     },
     {
-      "sujet": "Une échelle appuyée contre un mur peut glisser même verrouillée par le poids du corps",
-      "angle": "le-sais-tu",
-      "hook": "Monter sur une échelle en respectant la règle du 1 pour 4, voilà pourquoi ça change tout",
-      "pourquoi": "Sujet sécurité maison très concret, contre-intuitif car on pense que son poids suffit à stabiliser",
+      "sujet": "Côté brillant ou mat du papier aluminium",
+      "angle": "mythe-ou-realite",
+      "hook": "Choisir le côté brillant du papier alu pour cuire un plat ne sert strictement à rien.",
+      "pourquoi": "Démonte une croyance culinaire tenace causée par une simple contrainte de fabrication en usine.",
+      "tournage": "facile",
+      "materiel": [
+        "rouleau de papier aluminium déroulé",
+        "plat de cuisson",
+        "schéma de laminoir industriel avec deux feuilles pressées ensemble"
+      ]
+    },
+    {
+      "sujet": "Le micro-ondes ne cuit pas de l'intérieur",
+      "angle": "pourquoi",
+      "hook": "Ton micro-ondes ne chauffe absolument pas les aliments de l'intérieur vers l'extérieur.",
+      "pourquoi": "Explique enfin pourquoi un plat réchauffé peut être brûlant en surface et encore gelé au cœur.",
       "tournage": "moyen",
       "materiel": [
-        "échelle contre un mur",
-        "angle mesuré au sol",
-        "démonstration du glissement du pied",
-        "règle graduée 1 pour 4"
+        "micro-ondes ouvert",
+        "lasagne ou plat coupé en deux",
+        "thermomètre sonde",
+        "schéma des micro-ondes qui s'arrêtent à 2 centimètres de profondeur"
       ]
     },
     {
-      "sujet": "Le miel ne périme jamais, même après des siècles",
-      "angle": "le-sais-tu",
-      "hook": "Il existe du miel comestible vieux de plus de 3000 ans, retrouvé dans des tombes égyptiennes",
-      "pourquoi": "Fait archéologique vérifiable, visuel et bluffant sur un aliment du quotidien",
-      "tournage": "facile",
-      "materiel": [
-        "pot de miel",
-        "comparaison avec une jarre égyptienne stylisée",
-        "cristallisation du miel montrée en gros plan"
-      ]
-    },
-    {
-      "sujet": "Une prise électrique européenne n'a pas de sens obligatoire à l'insertion",
+      "sujet": "Le sel ne fait pas bouillir l'eau plus vite",
       "angle": "mythe-ou-realite",
-      "hook": "Regarde bien : est-ce que ta prise a vraiment un seul sens pour rentrer ?",
-      "pourquoi": "Objet manipulé chaque jour dont personne ne remet en question le fonctionnement",
-      "tournage": "facile",
-      "materiel": [
-        "prise secteur ronde française",
-        "fiche mâle tournée dans les deux sens",
-        "gros plan sur les broches symétriques"
-      ]
-    },
-    {
-      "sujet": "Les autruches ne mettent jamais la tête dans le sable",
-      "angle": "mythe-ou-realite",
-      "hook": "L'autruche qui cache sa tête dans le sable, ça n'a jamais existé",
-      "pourquoi": "Expression connue de tous, image mentale fausse à corriger visuellement",
+      "hook": "Jeter du sel dans l'eau pour la faire bouillir plus vite est une légende totale.",
+      "pourquoi": "Ce geste réflexe en cuisine a l'effet physique inverse de ce que tout le monde prétend.",
       "tournage": "moyen",
       "materiel": [
-        "autruche debout tête haute",
-        "autruche couchée cou à plat au sol pour couver",
-        "comparaison avec l'image populaire fausse"
+        "deux casseroles transparentes en ébullition",
+        "salière",
+        "chronomètres géants comparant l'eau pure et l'eau salée"
       ]
     },
     {
-      "sujet": "Le côté rugueux de l'aluminium n'a aucune différence de cuisson avec le côté brillant",
-      "angle": "mythe-ou-realite",
-      "hook": "Papier aluminium : le côté brillant contre les aliments, vraiment obligatoire ?",
-      "pourquoi": "Geste répété dans toutes les cuisines sans jamais être questionné",
+      "sujet": "Pas de glaçon sur une brûlure domestique",
+      "angle": "jamais-explique",
+      "hook": "Mettre un glaçon sur une brûlure cutanée est la pire chose à faire.",
+      "pourquoi": "Le réflexe logique pour calmer le feu détruit en réalité les tissus par choc thermique.",
       "tournage": "facile",
       "materiel": [
-        "rouleau de papier aluminium",
-        "les deux faces mises côte à côte",
-        "plat enveloppé des deux façons"
-      ]
-    },
-    {
-      "sujet": "Un billet de banque déchiré en deux reste un billet valable",
-      "angle": "le-sais-tu",
-      "hook": "Ton billet est déchiré en deux, tu crois qu'il ne vaut plus rien ?",
-      "pourquoi": "Angoisse commune et concrète, avec une règle simple et vérifiable à montrer",
-      "tournage": "moyen",
-      "materiel": [
-        "billet déchiré en deux morceaux",
-        "les deux morceaux recollés ensemble",
-        "comparaison avec un billet trop incomplet"
+        "bac à glaçons",
+        "doigt rouge d'apprenti",
+        "robinet d'eau tiède qui coule doucement",
+        "règle graduée et minuteur montrant le bon protocole"
       ]
     }
   ]

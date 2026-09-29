@@ -441,7 +441,7 @@ def generer_beat(
 
     cible = visuels / f"{beat_id}{ext}"
     prompt_id = soumettre_prompt(workflow, url=url)
-    timeout = 900 if est_video else 300
+    timeout = 3600 if est_video else 300
     fichiers = attendre_rendu(prompt_id, url=url, timeout=timeout)
 
     if not fichiers:

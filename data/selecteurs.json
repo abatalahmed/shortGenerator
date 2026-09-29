@@ -4,15 +4,17 @@
     "nom": "Google Flow",
     "url": "https://flow.google.com/",
     "invite": "div.ProseMirror",
-    "envoyer": "button[aria-label='Lancer la génération']",
-    "video_prete": "video",
-    "source_video": "video",
+    "envoyer": "button[aria-label='Lancer la génération'], button[aria-label*='génération' i], button[aria-label*='generate' i], button.generate-icon-button, button[type='submit']",
+    "video_prete": "img[src*='flow-content']",
+    "source_video": "img[src*='flow-content']",
     "delai_generation": 900,
     "profil": "chrome-flow",
     "port": 9223,
-    "marqueur_generation": "Génération",
+    "marqueur_generation": "En pleine réflexion",
     "marqueurs_attente": [
-      "Arrêter"
+      "En pleine réflexion",
+      "Thinking",
+      "Génération en cours"
     ],
     "boutons_validation": [
       "Approuver",
@@ -20,7 +22,7 @@
     ],
     "recolte": "images",
     "extension": ".jpg",
-    "nouveau_projet": "New project",
+    "nouveau_projet": "new project",
     "motif_projet": "/project/"
   },
   "vibes": {

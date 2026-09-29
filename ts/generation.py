@@ -268,8 +268,18 @@ def _session(projet: Path, profil: str | None, copie: bool = False,
     """Fenêtre Chrome : navigateur du site déjà ouvert, copie, ou profil vierge."""
     telechargements = projet / "visuels" / "_telechargements"
     telechargements.mkdir(parents=True, exist_ok=True)
+    port = (site or {}).get("port", navigateur.PORT_DEBOGAGE)
     if attache:
-        return navigateur.attacher((site or {}).get("port", navigateur.PORT_DEBOGAGE))
+        return navigateur.attacher(port)
+    try:
+        import socket
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            s.settimeout(0.4)
+            if s.connect_ex(("127.0.0.1", port)) == 0:
+                info(f"Connexion au Chrome actif sur le port {port}…")
+                return navigateur.attacher(port)
+    except Exception:
+        pass
     if profil and copie:
         return navigateur.ouvrir(telechargements,
                                  sous_profil=navigateur.copier_profil(profil))
@@ -326,27 +336,39 @@ def _a_besoin(projet: Path, beat_id: str) -> tuple[bool, str]:
     seulement d'être attribué.
     """
     from . import verif
+    from .utils import est_video
 
     src = visuals.source(projet, beat_id)
     if src is None:
-        # Un beat sans plan installé est toujours à servir. Le considérer comme
-        # « en attente » parce que des variantes traînent le condamnait à être
-        # sauté à chaque relance : si l'attribution n'en avait retenu aucune,
-        # plus rien ne le reprenait jamais.
         return True, "aucun plan"
 
     alertes = []
-    if verif.duree_ou_none(src) is None:
-        alertes.append("illisible")
+    if est_video(src):
+        if verif.duree_ou_none(src) is None:
+            alertes.append("illisible")
+        else:
+            lum = verif._luminance(src)
+            if lum is not None and lum < verif.LUMINANCE_MIN:
+                alertes.append(f"image noire (luminance {lum:.0f})")
+            if verif._fige(src):
+                alertes.append("plan figé")
+            dims = verif._dimensions(src)
+            if dims and dims[0] > dims[1]:
+                alertes.append("format paysage")
     else:
-        lum = verif._luminance(src)
-        if lum is not None and lum < verif.LUMINANCE_MIN:
-            alertes.append(f"image noire (luminance {lum:.0f})")
-        if verif._fige(src):
-            alertes.append("plan figé")
-        dims = verif._dimensions(src)
-        if dims and dims[0] > dims[1]:
-            alertes.append("format paysage")
+        # C'est une image statique (jpg, png, webp) animée au montage
+        try:
+            from PIL import Image, ImageStat
+            with Image.open(src) as im:
+                w, h = im.size
+                if w > h:
+                    alertes.append("format paysage")
+                stat = ImageStat.Stat(im.convert("L"))
+                if stat.mean[0] < verif.LUMINANCE_MIN:
+                    alertes.append(f"image noire (luminance {stat.mean[0]:.0f})")
+        except Exception:
+            alertes.append("image illisible")
+
     if alertes:
         return True, "à refaire : " + ", ".join(alertes)
     return False, src.name
@@ -405,7 +427,7 @@ def creer_projet_studio(driver, site: dict, nom_site: str, slug: str, script: di
     # 1. Rechercher un bouton ou lien de création de projet (FR ou EN)
     candidats_textes = [
         "créer", "create", "nouveau projet", "new project", "créer un projet", "create project",
-        "+ nouveau", "+ new", "+"
+        "+ nouveau", "+ new", "+", "add new project"
     ]
     libelle_specifique = (site.get("nouveau_projet") or "").lower()
     if libelle_specifique and libelle_specifique not in candidats_textes:
@@ -413,7 +435,7 @@ def creer_projet_studio(driver, site: dict, nom_site: str, slug: str, script: di
 
     clique = False
 
-    # Chercher d'abord par correspondance exacte de texte ou aria-label
+    # Chercher d'abord par correspondance exacte ou sous-chaîne de texte ou aria-label
     for tag in ["button", "a", "div[role='button']"]:
         for elem in driver.find_elements(By.CSS_SELECTOR, tag):
             try:
@@ -421,7 +443,9 @@ def creer_projet_studio(driver, site: dict, nom_site: str, slug: str, script: di
                     continue
                 texte = (elem.text or "").strip().lower()
                 aria = (elem.get_attribute("aria-label") or "").strip().lower()
-                if texte in candidats_textes or aria in candidats_textes:
+                if (texte in candidats_textes or aria in candidats_textes
+                        or any(c == texte or c == aria or c in texte.split("\n")
+                               or (len(c) >= 4 and c in texte) for c in candidats_textes)):
                     driver.execute_script("arguments[0].click();", elem)
                     clique = True
                     break
@@ -433,6 +457,7 @@ def creer_projet_studio(driver, site: dict, nom_site: str, slug: str, script: di
     # Essayer ensuite par sélecteurs CSS courants pour bouton de création
     if not clique:
         selecteurs_bouton = [
+            "button.mdc-fab",
             "button[aria-label*='create' i]",
             "button[aria-label*='créer' i]",
             "button[aria-label*='project' i]",
@@ -1147,21 +1172,40 @@ def _attendre_clips(driver, delai: int, marqueurs: list[str] | None = None,
     from selenium.webdriver.common.by import By
 
     marqueurs = marqueurs or ["Génération en cours"]
+    fn_sources = _sources_images if mode == "images" else _sources_video
 
     def texte():
-        return driver.find_element(By.TAG_NAME, "body").text
+        try:
+            return driver.find_element(By.TAG_NAME, "body").text
+        except Exception:
+            return ""
 
     def en_cours(t: str) -> bool:
-        return any(m in t for m in marqueurs)
+        t_low = t.lower()
+        if any(m.lower() in t_low for m in marqueurs):
+            return True
+        try:
+            for btn in driver.find_elements(By.CSS_SELECTOR, "button, [role='button']"):
+                if btn.is_displayed():
+                    txt = (btn.text or "").strip().lower()
+                    aria = (btn.get_attribute("aria-label") or "").strip().lower()
+                    if txt == "stop" or any(s in aria for s in ["stop", "arrêter la génération", "annuler la génération"]):
+                        return True
+        except Exception:
+            pass
+        return False
 
     # Certains studios demandent ton accord avant de dépenser des crédits. Le
     # script ne clique JAMAIS sur cette confirmation : c'est une dépense, elle
     # t'appartient. Il attend que tu tranches dans la fenêtre.
     prevenu = False
+    nb_depart = len(fn_sources(driver))
 
-    limite = time.time() + 90
-    while time.time() < limite and not en_cours(texte()):
-        time.sleep(3)          # la génération met quelques secondes à démarrer
+    # Attente courte que la génération se lance
+    limite = time.time() + 10
+    while time.time() < limite and not en_cours(texte()) and len(fn_sources(driver)) == nb_depart:
+        time.sleep(1)
+
     limite = time.time() + delai
     while time.time() < limite:
         courant = texte()
@@ -1171,8 +1215,8 @@ def _attendre_clips(driver, delai: int, marqueurs: list[str] | None = None,
                 # qui nous intéresse : les images sont prêtes, la suite ne
                 # produirait que des vidéos, facturées. On s'arrête ici.
                 info("images prêtes — la génération vidéo n'est pas lancée")
-                time.sleep(2)
-                return _sources_video(driver)
+                time.sleep(1)
+                return fn_sources(driver)
             if not prevenu:
                 ligne = next((l for l in courant.split("\n")
                               if "crédit" in l.lower() or "voulez-vous" in l.lower()),
@@ -1181,23 +1225,22 @@ def _attendre_clips(driver, delai: int, marqueurs: list[str] | None = None,
                 avertir("Le script ne valide pas une dépense à ta place : "
                         "approuve ou refuse dans la fenêtre, j'attends.")
                 prevenu = True
-            time.sleep(6)
+            time.sleep(4)
             continue
         if not en_cours(courant):
-            # Les variantes arrivent une par une : on ne rend la main que lorsque
-            # leur nombre cesse de bouger. Sinon le lot suivant récupère les
-            # retardataires du précédent, et les plans se retrouvent sur le
-            # mauvais beat.
+            # Les variantes arrivent : on attend que leur nombre se stabilise
             stable, precedent = 0, -1
-            while stable < 3:
-                combien = len(_sources_video(driver))
-                if combien == precedent and not en_cours(texte()):
+            while stable < 2:
+                combien = len(fn_sources(driver))
+                if combien > nb_depart and combien == precedent and not en_cours(texte()):
                     stable += 1
-                else:
+                elif combien > nb_depart:
                     stable, precedent = 0, combien
-                time.sleep(6)
-            return _sources_video(driver)
-        time.sleep(10)
+                time.sleep(2)
+                if stable >= 2:
+                    return fn_sources(driver)
+            return fn_sources(driver)
+        time.sleep(2)
     raise Echec(f"Génération toujours en cours après {delai}s.")
 
 
@@ -1428,10 +1471,31 @@ def _soumettre(driver, site: dict, prompt: str) -> None:
     attente = WebDriverWait(driver, navigateur.ATTENTE_DEFAUT)
     champ = attente.until(EC.element_to_be_clickable((By.CSS_SELECTOR, site["invite"])))
     champ.click()
+    time.sleep(0.3)
     champ.send_keys(Keys.COMMAND, "a")
     champ.send_keys(Keys.DELETE)
+    time.sleep(0.2)
     champ.send_keys(prompt)
-    time.sleep(1)
-    attente.until(EC.element_to_be_clickable(
-        (By.CSS_SELECTOR, site["envoyer"]))).click()
+    time.sleep(0.8)
+    # Dans ProseMirror / Google Flow, l'appui sur Entrée déclenche la génération
+    champ.send_keys(Keys.ENTER)
+    time.sleep(0.5)
+    # Tenter également de cliquer sur le bouton d'envoi s'il est encore présent
+    try:
+        selecteurs_envoyer = [
+            site.get("envoyer"),
+            "button.generate-icon-button",
+            "button[aria-label*='génération' i]",
+            "button[aria-label*='generate' i]",
+            "button[type='submit']",
+        ]
+        for sel in selecteurs_envoyer:
+            if not sel:
+                continue
+            for b in driver.find_elements(By.CSS_SELECTOR, sel):
+                if b.is_displayed():
+                    driver.execute_script("arguments[0].click();", b)
+                    break
+    except Exception:
+        pass
     info("prompt envoyé")
