@@ -331,20 +331,12 @@ def veille(projet: Path, script: dict, nom_site: str = "flow",
     return faits
 
 
-def _a_besoin(projet: Path, beat_id: str) -> tuple[bool, str]:
-    """Ce beat a-t-il déjà une scène exploitable ?
-
-    Un fichier présent ne suffit pas : un clip noir, figé ou trop court ne
-    tient pas à l'écran. On regarde donc son état réel, pas son existence — et
-    les variantes déjà récoltées comptent, pour ne pas regénérer ce qui attend
-    seulement d'être attribué.
-    """
+def _valider_visuel(src: Path) -> list[str]:
     from . import verif
     from .utils import est_video
 
-    src = visuals.source(projet, beat_id)
-    if src is None:
-        return True, "aucun plan"
+    if not src.exists() or src.stat().st_size == 0:
+        return ["fichier vide ou absent"]
 
     alertes = []
     if est_video(src):
@@ -372,10 +364,43 @@ def _a_besoin(projet: Path, beat_id: str) -> tuple[bool, str]:
                     alertes.append(f"image noire (luminance {stat.mean[0]:.0f})")
         except Exception:
             alertes.append("image illisible")
+    return alertes
 
-    if alertes:
+
+def _a_besoin(projet: Path, beat_id: str) -> tuple[bool, str]:
+    """Ce beat a-t-il déjà une scène exploitable ?
+
+    Un fichier présent ne suffit pas : un clip noir, figé ou trop court ne
+    tient pas à l'écran. On regarde donc son état réel, pas son existence — et
+    les variantes déjà récoltées comptent, pour ne pas regénérer ce qui attend
+    seulement d'être attribué.
+    """
+    src = visuals.source(projet, beat_id)
+    if src is not None:
+        alertes = _valider_visuel(src)
+        if not alertes:
+            return False, src.name
+
+    # Si aucun visuel installé ou s'il est invalide, vérifier si une variante
+    # exploitable a déjà été récoltée pour ce beat dans variantes/
+    dossier_var = dossier_variantes(projet)
+    EXTS = (".mp4", ".webm", ".mov", ".jpg", ".jpeg", ".png", ".webp")
+    variantes = sorted(
+        [f for f in dossier_var.glob(f"{beat_id}_*") if f.is_file() and not f.name.startswith("_") and f.suffix.lower() in EXTS] +
+        [f for f in dossier_var.glob(f"{beat_id}.*") if f.is_file() and not f.name.startswith("_") and f.suffix.lower() in EXTS]
+    )
+    for var in variantes:
+        alertes_var = _valider_visuel(var)
+        if not alertes_var:
+            try:
+                installer(projet, beat_id, var.name)
+                return False, f"variante {var.name} installée"
+            except Exception:
+                return False, f"variante {var.name} disponible"
+
+    if src is not None and alertes:
         return True, "à refaire : " + ", ".join(alertes)
-    return False, src.name
+    return True, "aucun plan"
 
 
 def dossier_variantes(projet: Path) -> Path:
@@ -901,6 +926,11 @@ def recolter_projet(projet: Path, script: dict, nom_site: str = "vibes",
                 fichiers, connus = recolter(driver, site, prompts[beat], dossier, beat, connus)
                 _memoriser(connus)
                 resultat[beat] = [f.name for f in fichiers]
+                if fichiers:
+                    try:
+                        installer(projet, beat, fichiers[0].name)
+                    except Exception as e_inst:
+                        info(f"installation immédiate {beat} : {e_inst}")
                 bip("etape")
                 break
             except Exception as e:
