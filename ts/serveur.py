@@ -206,6 +206,10 @@ def _etat_projet(slug: str) -> dict:
     for f in sorted(x for x in (projet / "variantes").glob("*")
                     if x.suffix.lower() in (".mp4", ".jpg", ".png", ".webp")):
         variantes.setdefault(f.stem.rsplit("_", 1)[0], []).append(f.name)
+    try:
+        prompts_dict = dict(generation._prompts(projet, script))
+    except Exception:
+        prompts_dict = {}
     beats = []
     for beat in script["beats"]:
         audio = voice.chemin(projet, beat["id"])
@@ -213,6 +217,7 @@ def _etat_projet(slug: str) -> dict:
         d_audio = duree_ou_none(audio)
         beats.append({
             **beat,
+            "prompt_ia": prompts_dict.get(beat["id"], ""),
             "audio": f"{d_audio:.1f}s" if d_audio else None,
             "audio_synthetique": beat["id"] in synthetiques,
             "variante_retenue": beat.get("variante"),
@@ -799,6 +804,18 @@ class Handler(BaseHTTPRequestHandler):
                 slug = m.group(1)
                 return self._json(
                     {"tache": lancer(f"montage · {slug}", lambda: _monter(slug), slug)})
+
+            if m := re.fullmatch(r"/api/projets/([\w.-]+)/variantes/importer", chemin):
+                slug = m.group(1)
+                projet = PROJETS / slug
+                nom = self.headers.get("X-Nom-Fichier", "clip.mp4")
+                donnees = self._corps()
+                if not donnees:
+                    raise Echec("Fichier vide.")
+                dossier_var = generation.dossier_variantes(projet)
+                cible = dossier_var / nom
+                cible.write_bytes(donnees)
+                return self._json({"ok": True, "fichier": nom})
 
             if m := re.fullmatch(r"/api/projets/([\w.-]+)/beats/([\w.-]+)/(audio|visuel)", chemin):
                 return self._deposer(*m.groups())

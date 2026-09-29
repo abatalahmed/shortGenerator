@@ -415,6 +415,8 @@ function rendre() {
         <button class="mini" id="btn-navigateur">Ouvrir le navigateur</button>
         <button class="mini" id="btn-variantes">Générer les plans manquants</button>
         <button class="mini" id="btn-attribuer">Attribuer les plans</button>
+        <button class="mini" id="btn-copier-tous-prompts" title="Copier tous les prompts anglais de la vidéo">📋 Copier tous les prompts</button>
+        <button class="mini" id="btn-importer-clips" title="Importer plusieurs clips vidéo (.mp4) générés manuellement">📥 Importer des clips</button>
       </div>
       <div id="alerte-studio-bloque" class="banniere-blocage" style="display:none;margin-top:10px"></div>
     </div>
@@ -620,6 +622,49 @@ function rendre() {
                 { site: $("#site-gen").value, mode: "image" });
   $("#btn-attribuer").onclick = () =>
     lancerTache(`/api/projets/${courant}/attribuer`, "Attribution des plans", {});
+  const btnCopierTous = $("#btn-copier-tous-prompts");
+  if (btnCopierTous) {
+    btnCopierTous.onclick = async () => {
+      if (!etat || !etat.beats) return;
+      const textePrompts = etat.beats.map(b => `## ${b.id} (${b.role})\n${b.prompt_ia || b.visuel || b.texte}\n`).join("\n");
+      await navigator.clipboard.writeText(textePrompts);
+      const avant = btnCopierTous.textContent;
+      btnCopierTous.textContent = "✓ 17 prompts copiés !";
+      setTimeout(() => { btnCopierTous.textContent = avant; }, 2500);
+    };
+  }
+  const btnImporterClips = $("#btn-importer-clips");
+  if (btnImporterClips) {
+    btnImporterClips.onclick = () => {
+      const input = document.createElement("input");
+      input.type = "file";
+      input.multiple = true;
+      input.accept = "video/*,image/*";
+      input.onchange = async () => {
+        const fichiers = [...input.files];
+        if (!fichiers.length) return;
+        btnImporterClips.disabled = true;
+        try {
+          for (let i = 0; i < fichiers.length; i++) {
+            btnImporterClips.textContent = `Envoi (${i + 1}/${fichiers.length})…`;
+            await fetch(`/api/projets/${courant}/variantes/importer`, {
+              method: "POST",
+              headers: { "X-Nom-Fichier": fichiers[i].name },
+              body: fichiers[i],
+            });
+          }
+          btnImporterClips.textContent = "✓ Fichiers reçus ! Attribution…";
+          await lancerTache(`/api/projets/${courant}/attribuer`, "Attribution automatique des clips", {});
+        } catch (err) {
+          alert("Erreur lors de l'import : " + err.message);
+        } finally {
+          btnImporterClips.disabled = false;
+          btnImporterClips.textContent = "📥 Importer des clips";
+        }
+      };
+      input.click();
+    };
+  }
   $("#principal").querySelectorAll("[data-choix]").forEach(b => b.onclick = async () => {
     b.disabled = true;
     try {
@@ -740,6 +785,7 @@ function rendreBeat(b) {
                      style="height:32px;width:190px;vertical-align:middle"></audio>
                    <button class="mini" data-action="del-audio" data-beat="${b.id}">✕ voix</button>` : ""}
       <span style="flex:1"></span>
+      <button class="mini" data-action="copier-prompt" data-beat="${b.id}" title="Copier le prompt IA optimisé">📋 Copier prompt</button>
       <button class="mini" data-action="visuel" data-beat="${b.id}">Déposer un plan</button>
       ${b.visuel_fichier ? `<button class="mini" data-action="del-visuel" data-beat="${b.id}">✕ plan</button>` : ""}
       <button class="mini" data-action="generer" data-beat="${b.id}">Générer ce plan</button>
@@ -807,6 +853,14 @@ async function actionBeat(action, beat, bouton) {
       etat = await api(`/api/projets/${courant}/beats/${beat}/${action.slice(4)}`,
         { method: "DELETE" });
       rendre(); chargerListe();
+    } else if (action === "copier-prompt") {
+      const b = (etat.beats || []).find(x => x.id === beat);
+      const p = (b && (b.prompt_ia || b.visuel || b.texte)) || "";
+      if (!p) return alert("Aucun prompt disponible.");
+      await navigator.clipboard.writeText(p);
+      const avant = bouton.textContent;
+      bouton.textContent = "✓ Copié !";
+      setTimeout(() => { bouton.textContent = avant; }, 2000);
     } else if (action === "generer") {
       await lancerTache(`/api/projets/${courant}/variantes`, `Génération · ${beat}`,
                         { site: $("#site-gen").value, mode: "image", beats: [beat] });
