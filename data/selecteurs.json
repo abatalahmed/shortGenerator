@@ -51,5 +51,26 @@
       "elements_erreur": "div.pos_absolute svg:has(path[d^='M18.88 11.882'])",
       "attente_secondes": 240
     }
+  },
+  "aistudio": {
+    "nom": "Google AI Studio (Veo)",
+    "url": "https://aistudio.google.com/prompts/1DUmoAkjjXwGTw819265iyudB8-6JqWFP?project=gen-lang-client-0035613285",
+    "invite": "textarea.textarea, textarea[placeholder*='video' i], textarea.cdk-textarea-autosize",
+    "envoyer": "button.ctrl-enter-submits, button.ms-button-primary",
+    "video_prete": "video",
+    "source_video": "video",
+    "delai_generation": 900,
+    "profil": "chrome-flow",
+    "port": 9223,
+    "marqueur_generation": "Cancel",
+    "marqueurs_attente": [
+      "Cancel",
+      "Generating",
+      "Running",
+      "mat-progress-bar"
+    ],
+    "recolte": "video",
+    "extension": ".mp4",
+    "motif_projet": "aistudio.google.com"
   }
 }
