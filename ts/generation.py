@@ -197,11 +197,15 @@ def _scenes_anglaises(projet: Path, scenes: dict[str, str], noms: dict[str, str]
             reponse = script_gen.demander_json(TRADUCTION, demande)
         except Echec as e:
             # Le filtre de Gemini se déclenche sur les scènes d'enfant, même
-            # anodines (vu aussi sur l'attribution). Le CLI Claude les traite :
-            # on bascule plutôt que de bloquer toute la série.
+            # anodines (vu aussi sur l'attribution). On bascule d'abord sur Sonnet
+            # via Antigravity (agy:sonnet), puis sur le CLI Claude en dernier recours.
             info(f"traduction refusée par le moteur par défaut ({str(e).splitlines()[0][:70]}…) "
-                 "— nouvel essai avec le CLI Claude")
-            reponse = script_gen.demander_json(TRADUCTION, demande, modele="claude:sonnet")
+                 "— nouvel essai avec Sonnet (Antigravity)")
+            try:
+                reponse = script_gen.demander_json(TRADUCTION, demande, modele="agy:sonnet")
+            except Echec as e_sonnet:
+                info(f"agy:sonnet a échoué ({str(e_sonnet).splitlines()[0][:70]}…) — essai CLI Claude")
+                reponse = script_gen.demander_json(TRADUCTION, demande, modele="claude:sonnet")
         plans = reponse.get("shots") or {}
         for b in manquants:
             if plans.get(b):
